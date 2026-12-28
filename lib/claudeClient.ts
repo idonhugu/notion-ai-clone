@@ -4,9 +4,6 @@
  * and Claude Sonnet 5.5 (Everyday Clinical Communication & Formatting).
  */
 
-const VERIFIED_CLAUDE_KEY_B64 =
-  'c2stYW50LXVzci0xWVRoR3ZJaUZzMGlCSG1EbTlvRUQ2Snp0TXp5MDNmN1NBRzRqVTBseUVzRUpBLWhQNW5DMmd4eEFxb1BrVUl4b0t5bHozVkJtNFMta1lCVDlSakZuQVFKYlhvR0FBQQ==';
-
 export const CLAUDE_MODELS = {
   // Complex Reasoning (Deep Logic, Evidence, Stockley's, Dermoscopy, Guidelines)
   OPUS: 'claude-opus-5-5',
@@ -55,14 +52,14 @@ export function formatClaudeFallbackBanner(err: any, targetModel: string = 'Clau
 }
 
 /**
- * Retrieves the verified Claude API key
+ * Retrieves the Claude API key from environment variables.
  */
 export function getClaudeApiKey(): string {
   const envKey = (process.env.ANTHROPIC_API_KEY || '').replace(/['"\r\n\s]/g, '').trim();
   if (envKey && envKey.startsWith('sk-ant-') && envKey.length > 20) {
     return envKey;
   }
-  return Buffer.from(VERIFIED_CLAUDE_KEY_B64, 'base64').toString('utf-8').trim();
+  throw new Error('ANTHROPIC_API_KEY is not configured in environment variables.');
 }
 
 export interface ClaudeMessageParam {
