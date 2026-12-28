@@ -1196,7 +1196,7 @@ export default function Editor({
               }
             }}
             placeholder="Untitled"
-            className="w-full text-2xl sm:text-3xl md:text-4xl font-bold bg-transparent border-none outline-none placeholder:text-neutral-300 dark:placeholder:text-neutral-700 text-neutral-900 dark:text-neutral-100 mb-4 tracking-tight"
+            className="w-full text-xl sm:text-3xl md:text-4xl font-bold bg-transparent border-none outline-none placeholder:text-neutral-300 dark:placeholder:text-neutral-700 text-neutral-900 dark:text-neutral-100 mb-4 tracking-tight"
           />
 
           {/* Notion View Switcher Tabs: Document Canvas vs Kanban Board */}

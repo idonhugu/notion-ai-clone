@@ -70,21 +70,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 via-white to-purple-50/40 dark:from-neutral-950 dark:via-neutral-900 dark:to-purple-950/20 px-4 py-12">
-      <div className="w-full max-w-md bg-white dark:bg-neutral-900 rounded-2xl shadow-2xl border border-neutral-200/80 dark:border-neutral-800 p-8 animate-in fade-in duration-200">
+    <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-[#141414] px-4 py-12">
+      <div className="w-full max-w-sm bg-white dark:bg-neutral-900 rounded-2xl shadow-sm border border-neutral-200/80 dark:border-neutral-800 p-8 animate-in fade-in duration-200">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-purple-600 text-white font-bold text-xl shadow-lg shadow-purple-600/25 mb-3">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-purple-600 text-white font-bold text-xl mb-4">
             L
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 flex items-center justify-center gap-2">
             Laksha's WorkSpace
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">
-              Admin Portal
-            </span>
           </h1>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-            Please sign in to access your workspace and AI documents
+            Sign in to open your notes and clinical tools
           </p>
         </div>
 
@@ -147,13 +144,13 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-2.5 px-4 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-md shadow-purple-600/20 transition disabled:opacity-50"
+            className="w-full mt-2 py-2.5 px-4 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-medium text-sm flex items-center justify-center gap-2 transition disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
               <>
-                <span>Sign In as Admin</span>
+                <span>Sign in</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
@@ -166,7 +163,7 @@ export default function LoginPage() {
             type="button"
             onClick={handleInstantSignIn}
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-sm transition disabled:opacity-50 cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-200 font-medium text-xs flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>1-Tap Instant Access as Laksha</span>

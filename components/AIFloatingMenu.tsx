@@ -128,7 +128,7 @@ export function AIFloatingMenu({
         top: `${Math.max(10, position.top - 60)}px`,
         left: `${Math.min(window.innerWidth - 440, Math.max(20, position.left))}px`,
       }}
-      className="fixed z-50 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-2xl p-1.5 transition-all max-w-lg w-max select-none"
+      className="fixed z-50 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-lg p-1.5 transition-all max-w-lg w-max select-none"
     >
       {/* If no stream running yet, show clean action pills */}
       {!activeAction ? (
@@ -198,7 +198,7 @@ export function AIFloatingMenu({
               </button>
 
               {isColorOpen && (
-                <div className="absolute left-0 top-8 z-50 w-60 bg-white dark:bg-[#202020] border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-2xl p-2 animate-in fade-in duration-100">
+                <div className="absolute left-0 top-8 z-50 w-60 bg-white dark:bg-[#202020] border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-lg p-2 animate-in fade-in duration-100">
                   <div className="flex items-center rounded-lg bg-neutral-100 dark:bg-neutral-800 p-0.5 mb-2 text-xs">
                     <button
                       type="button"
@@ -224,7 +224,7 @@ export function AIFloatingMenu({
                     </button>
                   </div>
 
-                  <div className="max-h-52 overflow-y-auto space-y-0.5">
+                  <div className="max-h-52 overflow-y-auto overscroll-contain space-y-0.5">
                     {colorTab === 'text' ? (
                       NOTION_COLORS.map((col) => (
                         <button
@@ -372,7 +372,7 @@ export function AIFloatingMenu({
               }}
               className="flex items-center gap-1 px-2 py-1 text-xs text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-md transition"
             >
-              <Languages className="w-3 h-3 text-indigo-500" />
+              <Languages className="w-3 h-3 text-purple-500" />
               <span>Translate</span>
               <ChevronDown className="w-3 h-3 text-neutral-400" />
             </button>
@@ -420,7 +420,7 @@ export function AIFloatingMenu({
               {error}
             </div>
           ) : (
-            <div className="max-h-52 overflow-y-auto p-2 bg-neutral-50 dark:bg-neutral-950 rounded text-xs text-neutral-800 dark:text-neutral-200 font-sans whitespace-pre-wrap border border-neutral-200/50 dark:border-neutral-800 leading-relaxed">
+            <div className="max-h-52 overflow-y-auto overscroll-contain p-2 bg-neutral-50 dark:bg-neutral-950 rounded text-xs text-neutral-800 dark:text-neutral-200 font-sans whitespace-pre-wrap border border-neutral-200/50 dark:border-neutral-800 leading-relaxed">
               {streamedText || (
                 <div className="flex items-center gap-2 text-neutral-400">
                   <Loader2 className="w-3 h-3 animate-spin" />

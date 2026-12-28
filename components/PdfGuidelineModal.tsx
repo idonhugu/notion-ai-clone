@@ -896,11 +896,11 @@ export function PdfGuidelineModal({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-4xl h-[92vh] max-h-[860px] bg-white dark:bg-[#1c1c1c] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100 font-sans">
+      <div className="relative w-full max-w-4xl h-[92vh] max-h-[860px] bg-white dark:bg-[#1c1c1c] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100 font-sans">
         {/* Header */}
         <div className="px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between bg-neutral-50/80 dark:bg-neutral-900/60">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-600/20 flex-shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center flex-shrink-0">
               <Stethoscope className="w-4 h-4" />
             </div>
             <div>
@@ -928,7 +928,7 @@ export function PdfGuidelineModal({
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-5">
           {/* STEP 1: Input Selectors (Upload Document, Paste Lecture Notes, or Pick Workspace Page) */}
           {!analysisResult && !isAnalyzing && (
             <div className="space-y-4">
@@ -1083,7 +1083,7 @@ export function PdfGuidelineModal({
                       Have a raw dump of conference notes, CPD learnings, or lecture notes written in a workspace page (such as Clinical Pearls Dump or One Day Essentials)? Select it below to analyze and distribute all points into the relevant condition headings!
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto p-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto overscroll-contain p-1">
                       {workspaceDocs.map((doc) => {
                         const isSelected = selectedWorkspaceDocId === doc.id;
                         return (
@@ -1341,7 +1341,7 @@ export function PdfGuidelineModal({
                     </button>
 
                     {isDropdownOpen && (
-                      <div className="absolute right-0 top-14 z-50 w-80 bg-white dark:bg-[#222] rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-2 space-y-2 animate-in fade-in duration-100">
+                      <div className="absolute right-0 top-14 z-50 w-80 bg-white dark:bg-[#222] rounded-xl shadow-lg border border-neutral-200 dark:border-neutral-800 p-2 space-y-2 animate-in fade-in duration-100">
                         <div className="relative">
                           <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-2.5" />
                           <input
@@ -1353,7 +1353,7 @@ export function PdfGuidelineModal({
                           />
                         </div>
 
-                        <div className="max-h-56 overflow-y-auto space-y-0.5">
+                        <div className="max-h-56 overflow-y-auto overscroll-contain space-y-0.5">
                           <button
                             type="button"
                             onClick={() => {
@@ -1518,7 +1518,7 @@ export function PdfGuidelineModal({
           {/* STEP 3: SUCCESS CONFIRMATION SCREEN */}
           {batchApplySuccess && (
             <div className="flex flex-col items-center justify-center py-12 text-center space-y-4 animate-in zoom-in-95 duration-200">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shadow-md shadow-emerald-500/20">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shadow-md">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div className="max-w-md space-y-1">
