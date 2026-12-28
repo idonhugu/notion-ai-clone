@@ -7,15 +7,14 @@ import { WorkspaceLayout } from '@/components/WorkspaceLayout';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Document } from '@/lib/types';
 import { fetchDocumentById } from '@/lib/api/documents';
-import { Loader2, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { PageSkeleton } from '@/components/PageSkeleton';
 
 const Editor = nextDynamic(() => import('@/components/Editor'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-screen items-center justify-center bg-white dark:bg-[#191919]">
-      <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
-    </div>
+    <PageSkeleton />
   ),
 });
 
@@ -72,9 +71,7 @@ function DocumentContent() {
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-white dark:bg-[#191919]">
-        <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
-      </div>
+      <PageSkeleton />
     );
   }
 
@@ -124,9 +121,7 @@ export default function DocumentPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-white dark:bg-[#191919]">
-          <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
-        </div>
+        <PageSkeleton />
       }
     >
       <DocumentContent />

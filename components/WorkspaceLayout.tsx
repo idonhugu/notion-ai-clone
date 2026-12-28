@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Sidebar } from './Sidebar';
+import { CommandMenu } from './CommandMenu';
+import { WorkspaceContext } from './WorkspaceContext';
 import { ClinicalToolsProvider } from './ClinicalToolsContext';
 import { Document } from '@/lib/types';
 import { useRouter } from 'next/navigation';
@@ -13,6 +15,7 @@ import {
   DEFAULT_STARTER_DOC,
   safeSetStorage,
   toLightDoc,
+  createDocument,
 } from '@/lib/api/documents';
 
 interface WorkspaceLayoutProps {
@@ -30,6 +33,19 @@ export function WorkspaceLayout({
   const [userEmail, setUserEmail] = useState<string | null>('Laksha');
   const [loading, setLoading] = useState(true);
   const router = useRouter();
+
+  const [isCommandOpen, setIsCommandOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Load user info & documents with multi-device Supabase Realtime & mobile auto-sync
   useEffect(() => {
@@ -213,6 +229,22 @@ export function WorkspaceLayout({
     });
   };
 
+  const activeDocuments = documents.filter((d) => !d.is_archived);
+
+  const createPage = async () => {
+    const created = await createDocument({
+      title: 'Untitled',
+      content: [],
+      parent_id: null,
+      is_favorite: false,
+      is_archived: false,
+      icon: '📄',
+      cover_image: null,
+    });
+    handleDocumentCreated(created);
+    router.push(`/doc/${created.id}`);
+  };
+
   return (
     <ClinicalToolsProvider
       initialDocContext={{
@@ -229,10 +261,26 @@ export function WorkspaceLayout({
           onPermanentDeleteDocument={handlePermanentDelete}
           onToggleFavorite={handleToggleFavorite}
           userEmail={userEmail}
+          onOpenSearch={() => setIsCommandOpen(true)}
         />
         <main className="flex-1 overflow-y-auto relative bg-white dark:bg-[#191919]">
-          {children}
+          <WorkspaceContext.Provider
+            value={{
+              documents,
+              loading,
+              openCommandMenu: () => setIsCommandOpen(true),
+              createPage,
+            }}
+          >
+            {children}
+          </WorkspaceContext.Provider>
         </main>
+        <CommandMenu
+          open={isCommandOpen}
+          onOpenChange={setIsCommandOpen}
+          documents={activeDocuments}
+          onCreatePage={createPage}
+        />
       </div>
     </ClinicalToolsProvider>
   );
