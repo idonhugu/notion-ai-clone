@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Plus,
+  Home,
   Search,
   ChevronRight,
   ChevronDown,
@@ -24,7 +25,7 @@ import {
 import { Document, DocumentNode } from '@/lib/types';
 import { createClient } from '@/lib/supabase/client';
 import { createDocument } from '@/lib/api/documents';
-import { SearchModal } from './SearchModal';
+import { useModKey } from '@/lib/useModKey';
 import { TemplatesModal, Template } from './TemplatesModal';
 import { TrashModal } from './TrashModal';
 import { useClinicalTools } from './ClinicalToolsContext';
@@ -38,6 +39,7 @@ interface SidebarProps {
   onPermanentDeleteDocument?: (id: string) => void;
   onToggleFavorite?: (id: string, isFav: boolean) => void;
   userEmail?: string | null;
+  onOpenSearch: () => void;
 }
 
 export function Sidebar({
@@ -48,11 +50,12 @@ export function Sidebar({
   onPermanentDeleteDocument,
   onToggleFavorite,
   userEmail,
+  onOpenSearch,
 }: SidebarProps) {
+  const mod = useModKey();
   const [isOpen, setIsOpen] = useState(true);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [expandedNodes, setExpandedNodes] = useState<Record<string, boolean>>({});
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isTemplatesOpen, setIsTemplatesOpen] = useState(false);
   const [isTrashOpen, setIsTrashOpen] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -82,18 +85,6 @@ export function Sidebar({
   const navRow =
     'w-full flex items-center gap-2.5 px-2 h-8 rounded-md text-[13px] text-left text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer';
   const groupLabel = 'px-2 mb-1 text-xs font-medium text-neutral-500';
-
-  // Listen for Cmd+K keyboard shortcut
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setIsSearchOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
   const toggleExpand = (id: string, e: React.MouseEvent) => {
     e.preventDefault();
@@ -295,14 +286,26 @@ export function Sidebar({
 
       {/* Main Navigation Actions */}
       <div className="px-2 pt-2 space-y-px">
+        <Link
+          href="/"
+          onClick={() => setIsMobileOpen(false)}
+          aria-current={pathname === '/' ? 'page' : undefined}
+          className={`${navRow} ${pathname === '/' ? 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 font-medium' : ''}`}
+        >
+          <Home className="w-4 h-4" />
+          <span>Home</span>
+        </Link>
         <button type="button" onClick={() => handleCreateDocument()} className={navRow}>
           <Plus className="w-4 h-4" />
           <span>New page</span>
         </button>
-        <button type="button" onClick={() => setIsSearchOpen(true)} className={navRow}>
+        <button type="button" onClick={() => {
+            setIsMobileOpen(false);
+            onOpenSearch();
+          }} className={navRow}>
           <Search className="w-4 h-4" />
           <span className="flex-1">Search</span>
-          <kbd className="text-[11px] font-sans text-neutral-400">⌘K</kbd>
+          <kbd className="text-[11px] font-sans text-neutral-400">{mod}K</kbd>
         </button>
         <button type="button" onClick={() => setIsTemplatesOpen(true)} className={navRow}>
           <LayoutTemplate className="w-4 h-4" />
@@ -435,13 +438,6 @@ export function Sidebar({
           <LogOut className="w-3.5 h-3.5" />
         </button>
       </div>
-
-      {/* Search Modal */}
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        documents={activeDocuments}
-      />
 
       {/* Templates Modal */}
       <TemplatesModal

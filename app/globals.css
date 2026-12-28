@@ -11,6 +11,35 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-sans: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* One accent: a deep iris */
+  --color-purple-50: #f3f1fd;
+  --color-purple-100: #e8e4fb;
+  --color-purple-200: #d3ccf7;
+  --color-purple-300: #b4a9f0;
+  --color-purple-400: #9384e8;
+  --color-purple-500: #7461df;
+  --color-purple-600: #5b43d6;
+  --color-purple-700: #4b35b8;
+  --color-purple-800: #3d2c92;
+  --color-purple-900: #302471;
+  --color-purple-950: #1d1647;
+
+  /* Neutrals leaning slightly cool, towards the accent */
+  --color-neutral-50: #f8f8fb;
+  --color-neutral-100: #f1f1f6;
+  --color-neutral-200: #e4e4ec;
+  --color-neutral-300: #d0d0dc;
+  --color-neutral-400: #9d9dae;
+  --color-neutral-500: #6b6b7e;
+  --color-neutral-600: #50505f;
+  --color-neutral-700: #3b3b48;
+  --color-neutral-800: #27272f;
+  --color-neutral-900: #1a1a21;
+  --color-neutral-950: #101015;
 }
 
 html.dark {
@@ -30,7 +59,7 @@ html:not(.dark) {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family: var(--font-sans);
 }
 
 /* Custom Minimal Notion-style Scrollbars */
@@ -145,8 +174,8 @@ body {
 .bn-block-content[data-content-type="heading"][data-level="2"] { --level: 1.375em; }
 .bn-block-content[data-content-type="heading"][data-level="3"] { --level: 1.15em; }
 
-:root { --accent: #7c3aed; }
-html.dark { --accent: #a78bfa; color-scheme: dark; }
+:root { --accent: #5b43d6; }
+html.dark { --accent: #9384e8; color-scheme: dark; }
 
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 input, textarea { caret-color: var(--accent); }
@@ -163,3 +192,31 @@ input, textarea { caret-color: var(--accent); }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Command menu (cmdk) */
+.command-overlay { position: fixed; inset: 0; z-index: 60; background: rgb(16 16 21 / 0.45); }
+.command-content {
+  position: fixed; z-index: 61; top: 12vh; left: 50%; translate: -50% 0;
+  width: min(40rem, calc(100vw - 1.5rem));
+  overflow: hidden; border-radius: 0.875rem;
+  background: var(--background); color: var(--foreground);
+  border: 1px solid var(--color-neutral-300);
+  box-shadow: 0 24px 48px -16px rgb(16 16 21 / 0.35);
+}
+.dark .command-content { background: var(--color-neutral-900); border-color: var(--color-neutral-700); }
+.command-content [cmdk-input] {
+  width: 100%; height: 3.5rem; padding: 0 1.125rem; background: transparent; outline: none;
+  border-bottom: 1px solid var(--color-neutral-200); font-size: 1rem;
+}
+.dark .command-content [cmdk-input] { border-color: var(--color-neutral-800); }
+.command-content [cmdk-list] { max-height: min(24rem, 60vh); overflow-y: auto; overscroll-behavior: contain; padding: 0.375rem; }
+.command-content [cmdk-group-heading] { padding: 0.5rem 0.75rem 0.25rem; font-size: 0.75rem; color: var(--color-neutral-500); }
+.command-content [cmdk-item] {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; padding: 0 0.75rem;
+  border-radius: 0.5rem; font-size: 0.875rem; cursor: pointer;
+}
+.command-content [cmdk-item][data-selected="true"] { background: var(--color-purple-100); color: var(--color-purple-900); }
+.dark .command-content [cmdk-item][data-selected="true"] { background: var(--color-purple-950); color: var(--color-purple-100); }
+.command-content [cmdk-empty] { padding: 2rem; text-align: center; font-size: 0.875rem; color: var(--color-neutral-500); }
+.command-hint { font-size: 0.75rem; opacity: 0.65; }
+@media (max-width: 40rem) { .command-hint { display: none; } }
