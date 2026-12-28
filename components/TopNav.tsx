@@ -24,14 +24,9 @@ import {
   MoreHorizontal,
   HelpCircle,
   CopyPlus,
-  BookOpen,
-  ShieldAlert,
-  Eye,
-  MessageSquare,
-  Smartphone,
-  Monitor,
-  FlaskConical,
+  LayoutGrid,
 } from 'lucide-react';
+import { CLINICAL_TOOLS, type ClinicalToolKey } from '@/lib/clinicalToolNav';
 import { useTheme } from './ThemeProvider';
 import { Document } from '@/lib/types';
 import { NOTION_FONTS, NotionFontStyle } from '@/lib/notionStyles';
@@ -112,6 +107,25 @@ export function TopNav({
   const [copiedLink, setCopiedLink] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const toolActions: Record<ClinicalToolKey, (() => void) | undefined> = {
+    evidence: onOpenEvidence,
+    interactions: onOpenInteractions,
+    pathology: onOpenPathology,
+    guidelines: onOpenPdfGuideline,
+    derm: onOpenDermEvidence,
+    accurx: onOpenAccurx,
+    explainer: onOpenPatientExplainer,
+  };
+  const closeMenus = () => {
+    setIsToolsOpen(false);
+    setIsShareOpen(false);
+    setIsMoreOpen(false);
+  };
+  const anyMenuOpen = isToolsOpen || isShareOpen || isMoreOpen;
+  const iconButton =
+    'w-8 h-8 items-center justify-center rounded-md text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer';
+
   const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
   const handleCopyLink = () => {
@@ -129,13 +143,16 @@ export function TopNav({
   };
 
   return (
-    <header className="sticky top-0 z-30 flex flex-col bg-white/90 dark:bg-[#191919]/90 backdrop-blur-md border-b border-neutral-100 dark:border-neutral-800/80 transition-colors">
-      <div className="flex items-center justify-between px-3 md:px-6 py-2">
+    <header
+      onKeyDown={(e) => e.key === 'Escape' && closeMenus()}
+      className="sticky top-0 z-30 flex flex-col bg-white/90 dark:bg-[#191919]/90 backdrop-blur-md border-b border-neutral-200/70 dark:border-neutral-800 transition-colors">
+      {anyMenuOpen && <div aria-hidden="true" className="fixed inset-0 h-screen z-30" onClick={closeMenus} />}
+      <div className="flex items-center justify-between gap-2 px-3 md:px-4 h-12">
         {/* Left: Breadcrumbs & Save Indicator */}
-        <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-neutral-500 dark:text-neutral-400 min-w-0 shrink pr-2 pl-9 md:pl-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-neutral-500 dark:text-neutral-400 min-w-0 flex-1 pl-9 md:pl-0">
         <Link
           href="/"
-          className="hover:text-neutral-900 dark:hover:text-neutral-100 transition truncate hidden sm:inline"
+          className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors flex-shrink-0 hidden sm:inline"
         >
           Workspace
         </Link>
@@ -177,10 +194,9 @@ export function TopNav({
           )}
           {(saveStatus === 'saved' || saveStatus === 'local') && (
             <>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               <span className="text-neutral-500 dark:text-neutral-400 font-medium hidden xs:inline">Synced</span>
-              <span className="text-neutral-400 dark:text-neutral-500 text-[10px] hidden sm:inline">• tap to refresh</span>
-            </>
+                          </>
           )}
           {saveStatus === 'error' && (
             <>
@@ -192,121 +208,66 @@ export function TopNav({
       </div>
 
       {/* Right: Actions */}
-      <div className="flex items-center gap-1 sm:gap-1.5 max-w-full overflow-x-auto no-scrollbar py-0.5 flex-shrink-0">
-        {/* Word count pill */}
-        <div className="hidden md:flex items-center gap-1 px-2 py-1 rounded text-[11px] text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 transition select-none flex-shrink-0">
-          <Clock className="w-3 h-3" />
-          <span>{wordCount} words • {readingTime} min read</span>
+      <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              const next = !isToolsOpen;
+              closeMenus();
+              setIsToolsOpen(next);
+            }}
+            aria-expanded={isToolsOpen}
+            className="flex items-center gap-1.5 h-8 px-2.5 rounded-md text-[13px] font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+          >
+            <LayoutGrid className="w-4 h-4" />
+            <span>Tools</span>
+          </button>
+          {isToolsOpen && (
+            <div className="fixed sm:absolute inset-x-2 sm:inset-x-auto sm:right-0 top-12 sm:top-10 z-40 sm:w-72 max-h-[70vh] overflow-y-auto overscroll-contain p-1.5 rounded-xl bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 shadow-lg animate-in fade-in duration-100">
+              {CLINICAL_TOOLS.map(({ key, label, hint, icon: Icon }) => {
+                const run = toolActions[key];
+                if (!run) return null;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      closeMenus();
+                      run();
+                    }}
+                    className="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+                  >
+                    <Icon className="w-4 h-4 flex-shrink-0 text-neutral-500 dark:text-neutral-400" />
+                    <span className="min-w-0">
+                      <span className="block text-[13px] text-neutral-900 dark:text-neutral-100">{label}</span>
+                      <span className="block text-xs text-neutral-500">{hint}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {/* Ask AI Copilot button with active state & gradient accent */}
         <button
+          type="button"
           onClick={onToggleSidecar || onOpenAI}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition shadow-sm flex-shrink-0 ${
-            isSidecarOpen
-              ? 'bg-purple-600 text-white shadow-purple-500/20 shadow-md'
-              : 'text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/50 border border-purple-200/60 dark:border-purple-800/60'
+          aria-pressed={isSidecarOpen}
+          className={`flex items-center gap-1.5 h-8 px-3 rounded-md text-[13px] font-medium text-white transition-colors cursor-pointer ${
+            isSidecarOpen ? 'bg-purple-800' : 'bg-purple-600 hover:bg-purple-700'
           }`}
           title="Open Laksha's AI Copilot"
         >
-          <Sparkles className={`w-3.5 h-3.5 ${isSidecarOpen ? 'text-white' : 'text-purple-600 dark:text-purple-400 animate-pulse'}`} />
+          <Sparkles className="w-4 h-4" />
           <span>Ask AI</span>
         </button>
-
-        {/* Evidence Decision Support (Heidi Evidence / NICE / BNF) */}
-        {onOpenEvidence && (
-          <button
-            onClick={onOpenEvidence}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200/60 dark:border-emerald-800/60 transition shadow-xs flex-shrink-0"
-            title="Open Clinical Evidence & Decision Support (Cmd+E)"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span className="hidden sm:inline">Evidence (Heidi)</span>
-            <span className="inline sm:hidden text-[11px]">Evidence</span>
-          </button>
-        )}
-
-        {/* Stockley's Drug Interactions Checker */}
-        {onOpenInteractions && (
-          <button
-            onClick={onOpenInteractions}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200/60 dark:border-amber-800/60 transition shadow-xs flex-shrink-0"
-            title="Open Stockley's Drug Interactions Checker (Cmd+I)"
-          >
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span className="hidden sm:inline">Interactions</span>
-          </button>
-        )}
-
-        {/* Pathology Analyser BSG / NICE */}
-        {onOpenPathology && (
-          <button
-            onClick={onOpenPathology}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 border border-sky-200/60 dark:border-sky-800/60 transition shadow-xs flex-shrink-0"
-            title="Open 🧪 Pathology Analyser BSG / NICE (Cmd+Shift+B)"
-          >
-            <FlaskConical className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-            <span className="hidden sm:inline">🧪 Pathology (BSG/NICE)</span>
-            <span className="inline sm:hidden text-[11px]">Bloods</span>
-          </button>
-        )}
-
-        {/* Guidelines & Conference Intelligence Analyzer */}
-        {onOpenPdfGuideline && (
-          <button
-            onClick={onOpenPdfGuideline}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/50 border border-purple-200/60 dark:border-purple-800/60 transition shadow-xs flex-shrink-0"
-            title="Analyze Guidelines, Slides & Conferences into Common Presentations (Cmd+U)"
-          >
-            <FileText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-            <span className="hidden lg:inline">Guidelines & Conferences</span>
-            <span className="inline lg:hidden text-[11px]">Sync</span>
-          </button>
-        )}
-
-        {/* Derm AI & Photo Evidence Analyzer */}
-        {onOpenDermEvidence && (
-          <button
-            onClick={onOpenDermEvidence}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200/60 dark:border-rose-800/60 transition shadow-xs flex-shrink-0"
-            title="Derm AI & Photo Analysis (Cmd+Shift+D)"
-          >
-            <Eye className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-            <span className="hidden sm:inline">Derm AI</span>
-          </button>
-        )}
-
-        {/* Accurx / SMS Snippet Library */}
-        {onOpenAccurx && (
-          <button
-            onClick={onOpenAccurx}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-200/60 dark:border-blue-800/60 transition shadow-xs flex-shrink-0"
-            title="Accurx & SMS Snippets Library with NHS PILs (Cmd+Shift+A)"
-          >
-            <Smartphone className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span className="hidden sm:inline">Accurx SMS</span>
-            <span className="inline sm:hidden text-[11px]">SMS</span>
-          </button>
-        )}
-
-        {/* Patient Visual Explainer ("Turn the Screen" Mode) */}
-        {onOpenPatientExplainer && (
-          <button
-            onClick={onOpenPatientExplainer}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border border-indigo-200/60 dark:border-indigo-800/60 transition shadow-xs flex-shrink-0"
-            title="Turn Screen to Patient: High-Res Visual Explainer Mode (Cmd+Shift+P)"
-          >
-            <Monitor className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span className="hidden sm:inline">Turn Screen</span>
-            <span className="inline sm:hidden text-[11px]">Show Patient</span>
-          </button>
-        )}
 
         {/* Shortcuts Cheat Sheet trigger */}
         {onOpenShortcuts && (
           <button
             onClick={onOpenShortcuts}
-            className="p-1.5 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition hidden sm:flex"
+            className={`hidden lg:flex ${iconButton}`}
             title="Keyboard shortcuts & Markdown cheat sheet (Cmd + /)"
           >
             <HelpCircle className="w-4 h-4" />
@@ -316,7 +277,7 @@ export function TopNav({
         {/* Full-width toggle */}
         <button
           onClick={onToggleFullWidth}
-          className="p-1.5 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition hidden sm:flex"
+          className={`hidden lg:flex ${iconButton}`}
           title={isFullWidth ? 'Standard width (720px)' : 'Full width canvas'}
         >
           {isFullWidth ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -325,31 +286,33 @@ export function TopNav({
         {/* Theme toggle: Light / Dark */}
         <button
           onClick={toggleTheme}
-          className="p-1.5 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+          className={`hidden sm:flex ${iconButton}`}
           title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           {theme === 'dark' ? (
-            <Sun className="w-4 h-4 text-amber-400" />
+            <Sun className="w-4 h-4" />
           ) : (
-            <Moon className="w-4 h-4 text-neutral-600" />
+            <Moon className="w-4 h-4" />
           )}
         </button>
 
         {/* Favorite toggle */}
         <button
           onClick={onToggleFavorite}
-          className={`p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition ${
-            isFavorite ? 'text-amber-400 fill-amber-400' : 'text-neutral-400 hover:text-neutral-600'
-          }`}
+          className={`hidden sm:flex ${iconButton}`}
           title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
         >
-          <Star className={`w-4 h-4 ${isFavorite ? 'fill-amber-400' : ''}`} />
+          <Star className={`w-4 h-4 ${isFavorite ? 'fill-amber-400 text-amber-400' : ''}`} />
         </button>
 
         {/* Share Button & Popover */}
-        <div className="relative">
+        <div className="relative hidden sm:block">
           <button
-            onClick={() => setIsShareOpen(!isShareOpen)}
+            onClick={() => {
+              const next = !isShareOpen;
+              closeMenus();
+              setIsShareOpen(next);
+            }}
             className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
           >
             <Share2 className="w-3.5 h-3.5 text-neutral-500" />
@@ -357,7 +320,7 @@ export function TopNav({
           </button>
 
           {isShareOpen && (
-            <div className="absolute right-0 top-9 z-40 w-72 bg-white dark:bg-[#202020] rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-3 animate-in fade-in duration-100">
+            <div className="absolute right-0 top-9 z-40 w-72 bg-white dark:bg-[#202020] rounded-xl shadow-lg border border-neutral-200 dark:border-neutral-800 p-3 animate-in fade-in duration-100">
               <div className="text-xs font-semibold text-neutral-800 dark:text-neutral-200 mb-2">
                 Share this page
               </div>
@@ -383,14 +346,37 @@ export function TopNav({
         {/* More actions menu */}
         <div className="relative">
           <button
-            onClick={() => setIsMoreOpen(!isMoreOpen)}
-            className="p-1.5 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            onClick={() => {
+              const next = !isMoreOpen;
+              closeMenus();
+              setIsMoreOpen(next);
+            }}
+            aria-label="More actions"
+            className={`flex ${iconButton}`}
           >
             <MoreHorizontal className="w-4 h-4" />
           </button>
 
           {isMoreOpen && (
-            <div className="absolute right-0 top-9 z-40 w-56 bg-white dark:bg-[#202020] rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-2 text-xs text-neutral-700 dark:text-neutral-200 animate-in fade-in duration-100">
+            <div className="absolute right-0 top-10 z-40 w-56 max-h-[75vh] overflow-y-auto overscroll-contain bg-white dark:bg-[#202020] rounded-xl shadow-lg border border-neutral-200 dark:border-neutral-800 p-2 text-xs text-neutral-700 dark:text-neutral-200 animate-in fade-in duration-100">
+              <div className="flex items-center gap-1.5 px-2 py-1.5 text-neutral-500">
+                <Clock className="w-3.5 h-3.5" />
+                <span className="tabular-nums">{wordCount} words, {readingTime} min read</span>
+              </div>
+              <div className="sm:hidden">
+                <button type="button" onClick={toggleTheme} className="w-full px-2 py-1.5 rounded-md text-left hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                  {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+                </button>
+                <button type="button" onClick={onToggleFavorite} className="w-full px-2 py-1.5 rounded-md text-left hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                  {isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                </button>
+                <button type="button" onClick={handleCopyLink} className="w-full px-2 py-1.5 rounded-md text-left hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                  {copiedLink ? 'Link copied' : 'Copy page link'}
+                </button>
+              </div>
+
+              <div className="h-[1px] bg-neutral-100 dark:bg-neutral-800 my-1" />
+
               {/* Style / Font family section (Notion style) */}
               <div className="px-1.5 py-1 text-[10px] uppercase font-bold text-neutral-400">
                 Style
@@ -513,146 +499,6 @@ export function TopNav({
 
               <div className="h-[1px] bg-neutral-100 dark:bg-neutral-800 my-1" />
 
-              {/* Clinical AI Decision Support Tools */}
-              <div className="px-1.5 py-1 text-[10px] uppercase font-bold text-neutral-400">
-                Clinical Tools
-              </div>
-
-              {onOpenPatientExplainer && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenPatientExplainer();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <Monitor className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                    <span>Turn Screen (Patient Mode)</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
-                    Patient
-                  </span>
-                </button>
-              )}
-
-              {onOpenAccurx && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenAccurx();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-700 dark:text-blue-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <Smartphone className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                    <span>Accurx SMS Library & PILs</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
-                    SMS
-                  </span>
-                </button>
-              )}
-
-              {onOpenPdfGuideline && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenPdfGuideline();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-purple-50 dark:hover:bg-purple-950/40 text-purple-700 dark:text-purple-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                    <span>Guidelines & Conferences</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300">
-                    Sync
-                  </span>
-                </button>
-              )}
-
-              {onOpenInteractions && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenInteractions();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-800 dark:text-amber-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                    <span>Stockley&apos;s Interactions</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
-                    BNF
-                  </span>
-                </button>
-              )}
-
-              {onOpenEvidence && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenEvidence();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span>Clinical Evidence & Decision</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
-                    Heidi
-                  </span>
-                </button>
-              )}
-
-              {onOpenPathology && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenPathology();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-sky-50 dark:hover:bg-sky-950/40 text-sky-700 dark:text-sky-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <FlaskConical className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-                    <span>🧪 Pathology Analyser BSG / NICE</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300">
-                    Lab Triage
-                  </span>
-                </button>
-              )}
-
-              {onOpenDermEvidence && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenDermEvidence();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-700 dark:text-rose-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <Eye className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                    <span>Derm AI & Photos</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">
-                    BAD
-                  </span>
-                </button>
-              )}
-
-              <div className="h-[1px] bg-neutral-100 dark:bg-neutral-800 my-1" />
-
               <button
                 onClick={() => {
                   onExportMarkdown();
@@ -709,79 +555,6 @@ export function TopNav({
       </div>
     </div>
 
-      {/* Mobile Quick Clinical Strip (< 640px) */}
-      <div className="flex sm:hidden items-center gap-1.5 px-3 py-1.5 bg-neutral-50/90 dark:bg-[#151515]/90 border-t border-neutral-100 dark:border-neutral-800/60 overflow-x-auto no-scrollbar">
-        {onOpenEvidence && (
-          <button
-            type="button"
-            onClick={onOpenEvidence}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <BookOpen className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-            <span>Evidence</span>
-          </button>
-        )}
-        {onOpenInteractions && (
-          <button
-            type="button"
-            onClick={onOpenInteractions}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <ShieldAlert className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-            <span>Interactions</span>
-          </button>
-        )}
-        {onOpenPathology && (
-          <button
-            type="button"
-            onClick={onOpenPathology}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <FlaskConical className="w-3 h-3 text-sky-600 dark:text-sky-400" />
-            <span>🧪 Bloods</span>
-          </button>
-        )}
-        {onOpenPdfGuideline && (
-          <button
-            type="button"
-            onClick={onOpenPdfGuideline}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 border border-purple-200/80 dark:border-purple-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <FileText className="w-3 h-3 text-purple-600 dark:text-purple-400" />
-            <span>Sync Conf/PDF</span>
-          </button>
-        )}
-        {onOpenDermEvidence && (
-          <button
-            type="button"
-            onClick={onOpenDermEvidence}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <Eye className="w-3 h-3 text-rose-600 dark:text-rose-400" />
-            <span>Derm AI</span>
-          </button>
-        )}
-        {onOpenAccurx && (
-          <button
-            type="button"
-            onClick={onOpenAccurx}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <Smartphone className="w-3 h-3 text-blue-600 dark:text-blue-400" />
-            <span>Accurx SMS</span>
-          </button>
-        )}
-        {onOpenPatientExplainer && (
-          <button
-            type="button"
-            onClick={onOpenPatientExplainer}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <Monitor className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
-            <span>Turn Screen</span>
-          </button>
-        )}
-      </div>
     </header>
   );
 }

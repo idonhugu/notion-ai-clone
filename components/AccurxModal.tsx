@@ -365,11 +365,11 @@ ${aiStreamedOutput}
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-5xl h-[92vh] max-h-[880px] bg-white dark:bg-[#1c1c1c] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100 font-sans">
+      <div className="relative w-full max-w-5xl h-[92vh] max-h-[880px] bg-white dark:bg-[#1c1c1c] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100 font-sans">
         {/* MODAL HEADER */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/50 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/70 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-purple-600 dark:text-purple-400 shadow-2xs">
               <Smartphone className="w-4 h-4" />
             </div>
             <div>
@@ -377,7 +377,7 @@ ${aiStreamedOutput}
                 <h2 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100">
                   Accurx & SMS Snippet Library
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60">
                   BAD · RCOG · NHS Leaflets
                 </span>
               </div>
@@ -399,7 +399,7 @@ ${aiStreamedOutput}
                     : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
                 }`}
               >
-                <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+                <BookOpen className="w-3.5 h-3.5 text-purple-500" />
                 <span>Library ({ACCURX_SNIPPETS.length})</span>
               </button>
 
@@ -429,7 +429,7 @@ ${aiStreamedOutput}
         </div>
 
         {/* MODAL BODY */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4">
           {/* TAB 1: CURATED SNIPPET LIBRARY */}
           {activeTab === 'library' && (
             <div className="space-y-4">
@@ -443,7 +443,7 @@ ${aiStreamedOutput}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search templates, symptoms, drugs (e.g. cough, ramipril, eczema)..."
-                    className="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-purple-500"
                   />
                   {searchQuery && (
                     <button
@@ -466,7 +466,7 @@ ${aiStreamedOutput}
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
                     placeholder="[Patient Name]"
-                    className="w-28 px-2 py-1 rounded-md text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-28 px-2 py-1 rounded-md text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-purple-500"
                     title="Replaces [Patient] in templates"
                   />
                   <input
@@ -474,7 +474,7 @@ ${aiStreamedOutput}
                     value={clinicianName}
                     onChange={(e) => setClinicianName(e.target.value)}
                     placeholder="[Dr Name]"
-                    className="w-28 px-2 py-1 rounded-md text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-28 px-2 py-1 rounded-md text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-purple-500"
                     title="Replaces [Dr Name] in templates"
                   />
                   <input
@@ -482,7 +482,7 @@ ${aiStreamedOutput}
                     value={surgeryName}
                     onChange={(e) => setSurgeryName(e.target.value)}
                     placeholder="[Surgery Name]"
-                    className="w-32 px-2 py-1 rounded-md text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-32 px-2 py-1 rounded-md text-xs bg-white dark:bg-[#222] border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-1 focus:ring-purple-500"
                     title="Replaces [Surgery Name] in templates"
                   />
                 </div>
@@ -504,9 +504,9 @@ ${aiStreamedOutput}
                   } else if (auth.startsWith('Versus')) {
                     selectedStyle = 'bg-teal-600 text-white shadow-2xs';
                   } else if (auth.startsWith('Asthma')) {
-                    selectedStyle = 'bg-sky-600 text-white shadow-2xs';
+                    selectedStyle = 'bg-purple-600 text-white shadow-2xs';
                   } else if (auth === 'NHS UK') {
-                    selectedStyle = 'bg-blue-600 text-white shadow-2xs';
+                    selectedStyle = 'bg-purple-600 text-white shadow-2xs';
                   }
 
                   return (
@@ -523,8 +523,8 @@ ${aiStreamedOutput}
                       {auth.startsWith('BAD') && <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />}
                       {auth.startsWith('RCOG') && <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />}
                       {auth.startsWith('Versus') && <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />}
-                      {auth.startsWith('Asthma') && <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />}
-                      {auth === 'NHS UK' && <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />}
+                      {auth.startsWith('Asthma') && <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />}
+                      {auth === 'NHS UK' && <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />}
                       <span>{auth}</span>
                     </button>
                   );
@@ -545,7 +545,7 @@ ${aiStreamedOutput}
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                         isSelected
-                          ? 'bg-blue-600 text-white shadow-2xs'
+                          ? 'bg-purple-600 text-white shadow-2xs'
                           : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
                       }`}
                     >
@@ -627,14 +627,14 @@ ${aiStreamedOutput}
                               </span>
                             )}
                             {snippet.authority === 'Asthma + Lung UK' && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/80 flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/80 flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
                                 Asthma + Lung UK
                               </span>
                             )}
                             {(!snippet.authority || snippet.authority === 'NHS') && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/80 flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/80 flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
                                 NHS Leaflet
                               </span>
                             )}
@@ -668,7 +668,7 @@ ${aiStreamedOutput}
                             href={snippet.pilUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer pointer-events-auto"
+                            className="inline-flex items-center gap-1 font-semibold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer pointer-events-auto"
                             onClick={(e) => {
                               e.stopPropagation();
                               window.open(snippet.pilUrl, '_blank', 'noopener,noreferrer');
@@ -714,7 +714,7 @@ ${aiStreamedOutput}
                               href={snippet.pilUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-blue-50 dark:hover:bg-blue-950/40 transition cursor-pointer pointer-events-auto"
+                              className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-purple-50 dark:hover:bg-purple-950/40 transition cursor-pointer pointer-events-auto"
                               title={`Open ${snippet.pilTitle} (${snippet.authority || 'NHS'})`}
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -749,7 +749,7 @@ ${aiStreamedOutput}
                               className={`flex items-center gap-1.5 px-3.5 py-1 rounded-lg text-xs font-bold transition shadow-2xs ${
                                 isCopied
                                   ? 'bg-emerald-600 text-white'
-                                  : 'bg-blue-600 hover:bg-blue-700 text-white'
+                                  : 'bg-purple-600 hover:bg-purple-700 text-white'
                               }`}
                               title="Copy SMS to clipboard for Accurx / Chain SMS"
                             >
@@ -899,7 +899,7 @@ ${aiStreamedOutput}
                         Generated Accurx Template & Leaflet
                       </span>
                       {parsedAiSms && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold">
                           {parsedAiSms.length} chars · {getSmsSegments(parsedAiSms).segments} SMS
                         </span>
                       )}
@@ -911,7 +911,7 @@ ${aiStreamedOutput}
                           href={extractedPilUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900 transition cursor-pointer"
+                          className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 hover:bg-purple-100 dark:hover:bg-purple-900 transition cursor-pointer"
                           title="Open verified leaflet in new tab"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -926,7 +926,7 @@ ${aiStreamedOutput}
                       <button
                         type="button"
                         onClick={handleCopyAiSms}
-                        className="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition shadow-2xs"
+                        className="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white transition shadow-2xs"
                       >
                         {copiedId === 'ai-generated' ? (
                           <Check className="w-3.5 h-3.5" />
@@ -966,7 +966,7 @@ ${aiStreamedOutput}
         {/* MODAL FOOTER */}
         <div className="flex items-center justify-between px-5 py-3 border-t border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40 text-[11px] text-neutral-500 dark:text-neutral-400">
           <div className="flex items-center gap-1.5">
-            <Info className="w-3.5 h-3.5 text-blue-500" />
+            <Info className="w-3.5 h-3.5 text-purple-500" />
             <span>
               All PIL URLs verified against official BAD (British Association of Dermatologists), RCOG (Obstetricians & Gynaecologists), Versus Arthritis, and NHS UK clinical guidance.
             </span>
@@ -999,7 +999,7 @@ function renderTextWithClickableLinks(text: string): React.ReactNode {
           href={cleanUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 cursor-pointer inline-flex items-center gap-0.5 pointer-events-auto"
+          className="text-purple-600 dark:text-purple-400 font-semibold underline hover:text-purple-700 cursor-pointer inline-flex items-center gap-0.5 pointer-events-auto"
           onClick={(e) => {
             e.stopPropagation();
             window.open(cleanUrl, '_blank', 'noopener,noreferrer');
@@ -1032,11 +1032,11 @@ function formatAccurxHtml(rawMarkdown: string): string {
   // Format code blocks (SMS message & EHR snippet)
   html = html.replace(
     /```(?:text)?\n([\s\S]*?)\n```/g,
-    '<div class="my-2.5 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/80 font-sans text-xs text-blue-950 dark:text-blue-200 select-all leading-relaxed whitespace-pre-wrap">$1</div>'
+    '<div class="my-2.5 p-3 rounded-xl bg-purple-50/70 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800/80 font-sans text-xs text-purple-950 dark:text-purple-200 select-all leading-relaxed whitespace-pre-wrap">$1</div>'
   );
 
   // Format Headings
-  html = html.replace(/^### (.*$)/gim, '<h3 class="text-xs font-bold text-blue-700 dark:text-blue-300 mt-3.5 mb-1 flex items-center gap-1.5">$1</h3>');
+  html = html.replace(/^### (.*$)/gim, '<h3 class="text-xs font-bold text-purple-700 dark:text-purple-300 mt-3.5 mb-1 flex items-center gap-1.5">$1</h3>');
   html = html.replace(/^## (.*$)/gim, '<h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 mt-4 mb-2">$1</h2>');
 
   // Format Issuing Authority lines with badge styling
@@ -1054,11 +1054,11 @@ function formatAccurxHtml(rawMarkdown: string): string {
   );
   html = html.replace(
     /\*\*Issuing Authority:\*\*\s*(Asthma \+ Lung UK[^\n<]*)/gi,
-    '**Issuing Authority:** <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">$1</span>'
+    '**Issuing Authority:** <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">$1</span>'
   );
   html = html.replace(
     /\*\*Issuing Authority:\*\*\s*(NHS[^\n<]*)/gi,
-    '**Issuing Authority:** <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">$1</span>'
+    '**Issuing Authority:** <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">$1</span>'
   );
 
   // Format bold
@@ -1067,17 +1067,17 @@ function formatAccurxHtml(rawMarkdown: string): string {
   // Format markdown links [Label](url) as clickable badges
   html = html.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-blue-100/80 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-semibold hover:underline text-[11px] transition cursor-pointer">$1 ↗</a>'
+    '<a href="$2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-purple-100/80 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 font-semibold hover:underline text-[11px] transition cursor-pointer">$1 ↗</a>'
   );
 
   // Format bare URLs not already in href
   html = html.replace(
     /(?<!href=")(https?:\/\/[^\s\)\>\]]+)/g,
-    '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 inline-flex items-center gap-0.5">$1 ↗</a>'
+    '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-purple-600 dark:text-purple-400 font-semibold underline hover:text-purple-700 inline-flex items-center gap-0.5">$1 ↗</a>'
   );
 
   // Format bullet items
-  html = html.replace(/^\- (.*$)/gim, '<div class="flex items-start gap-2 my-1"><span class="text-blue-500 font-bold">&bull;</span><span>$1</span></div>');
+  html = html.replace(/^\- (.*$)/gim, '<div class="flex items-start gap-2 my-1"><span class="text-purple-500 font-bold">&bull;</span><span>$1</span></div>');
 
   return html;
 }

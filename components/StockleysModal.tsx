@@ -262,11 +262,11 @@ ${interaction.emisSnippet}
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-4xl h-[90vh] max-h-[840px] bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100">
+      <div className="relative w-full max-w-4xl h-[90vh] max-h-[840px] bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100">
         {/* Header */}
         <div className="px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between bg-neutral-50/80 dark:bg-neutral-900/60">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-500/20">
+            <div className="w-8 h-8 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center">
               <ShieldAlert className="w-4 h-4" />
             </div>
             <div>
@@ -425,7 +425,7 @@ ${interaction.emisSnippet}
         )}
 
         {/* Body / Results Content */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
           {drugs.length < 2 ? (
             <div className="flex flex-col items-center justify-center h-full py-12 text-center text-neutral-400 space-y-3">
               <ShieldAlert className="w-12 h-12 text-amber-400/60" />

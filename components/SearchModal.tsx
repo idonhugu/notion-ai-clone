@@ -70,7 +70,7 @@ export function SearchModal({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-150">
       <div
-        className="relative w-full max-w-xl bg-white dark:bg-[#202020] rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden"
+        className="relative w-full max-w-xl bg-white dark:bg-[#202020] rounded-xl shadow-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden"
         onKeyDown={handleKeyDown}
       >
         {/* Search Input Bar */}
@@ -96,7 +96,7 @@ export function SearchModal({
         </div>
 
         {/* Results list */}
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div className="max-h-80 overflow-y-auto overscroll-contain p-2">
           {filteredDocs.length === 0 ? (
             <div className="p-8 text-center text-sm text-neutral-400">
               No pages match &ldquo;{query}&rdquo;

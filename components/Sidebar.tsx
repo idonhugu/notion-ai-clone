@@ -19,12 +19,7 @@ import {
   LayoutTemplate,
   Archive,
   RefreshCw,
-  BookOpen,
-  ShieldAlert,
-  Eye,
-  Smartphone,
   MessageSquare,
-  Monitor,
 } from 'lucide-react';
 import { Document, DocumentNode } from '@/lib/types';
 import { createClient } from '@/lib/supabase/client';
@@ -33,6 +28,7 @@ import { SearchModal } from './SearchModal';
 import { TemplatesModal, Template } from './TemplatesModal';
 import { TrashModal } from './TrashModal';
 import { useClinicalTools } from './ClinicalToolsContext';
+import { CLINICAL_TOOLS, type ClinicalToolKey } from '@/lib/clinicalToolNav';
 
 interface SidebarProps {
   documents: Document[];
@@ -70,7 +66,22 @@ export function Sidebar({
     openDermEvidence,
     openAccurx,
     openPatientExplainer,
+    openPathology,
   } = useClinicalTools();
+
+  const toolActions: Record<ClinicalToolKey, () => void> = {
+    evidence: openEvidence,
+    interactions: openInteractions,
+    pathology: openPathology,
+    guidelines: () => openPdfGuideline(),
+    derm: openDermEvidence,
+    accurx: openAccurx,
+    explainer: openPatientExplainer,
+  };
+
+  const navRow =
+    'w-full flex items-center gap-2.5 px-2 h-8 rounded-md text-[13px] text-left text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer';
+  const groupLabel = 'px-2 mb-1 text-xs font-medium text-neutral-500';
 
   // Listen for Cmd+K keyboard shortcut
   useEffect(() => {
@@ -173,9 +184,9 @@ export function Sidebar({
     const isExpanded = !!expandedNodes[node.id];
 
     return (
-      <div key={node.id} className="select-none text-xs">
+      <div key={node.id} className="select-none text-[13px]">
         <div
-          className={`group flex items-center justify-between py-1 px-2 rounded-md transition cursor-pointer my-0.5 ${
+          className={`group flex items-center justify-between min-h-8 px-2 rounded-md transition cursor-pointer my-0.5 ${
             isActive
               ? 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 font-medium'
               : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800/60 hover:text-neutral-900 dark:hover:text-neutral-200'
@@ -208,7 +219,7 @@ export function Sidebar({
           </div>
 
           {/* Action buttons on hover */}
-          <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
             {/* Add subpage */}
             <button
               onClick={(e) => {
@@ -273,9 +284,6 @@ export function Sidebar({
           <span className="font-semibold text-sm text-neutral-900 dark:text-neutral-100">
             Laksha&apos;s WorkSpace
           </span>
-          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">
-            Gemini
-          </span>
         </Link>
         <button
           onClick={() => setIsMobileOpen(false)}
@@ -286,32 +294,22 @@ export function Sidebar({
       </div>
 
       {/* Main Navigation Actions */}
-      <div className="p-2 space-y-0.5">
-        {/* Quick Search */}
-        <button
-          onClick={() => setIsSearchOpen(true)}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition"
-        >
-          <div className="flex items-center gap-2">
-            <Search className="w-3.5 h-3.5 text-neutral-400" />
-            <span>Search</span>
-          </div>
-          <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-neutral-500">
-            ⌘K
-          </kbd>
+      <div className="px-2 pt-2 space-y-px">
+        <button type="button" onClick={() => handleCreateDocument()} className={navRow}>
+          <Plus className="w-4 h-4" />
+          <span>New page</span>
         </button>
-
-        {/* Templates button */}
-        <button
-          onClick={() => setIsTemplatesOpen(true)}
-          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition"
-        >
-          <LayoutTemplate className="w-3.5 h-3.5 text-purple-600" />
+        <button type="button" onClick={() => setIsSearchOpen(true)} className={navRow}>
+          <Search className="w-4 h-4" />
+          <span className="flex-1">Search</span>
+          <kbd className="text-[11px] font-sans text-neutral-400">⌘K</kbd>
+        </button>
+        <button type="button" onClick={() => setIsTemplatesOpen(true)} className={navRow}>
+          <LayoutTemplate className="w-4 h-4" />
           <span>Templates</span>
         </button>
-
-        {/* Sync Workspace button */}
         <button
+          type="button"
           onClick={() => {
             setIsSyncing(true);
             if (typeof window !== 'undefined') {
@@ -322,146 +320,39 @@ export function Sidebar({
             window.dispatchEvent(new CustomEvent('notion:sync_requested'));
             setTimeout(() => setIsSyncing(false), 800);
           }}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition"
+          className={navRow}
           title="Force-sync workspace with cloud database"
         >
-          <div className="flex items-center gap-2">
-            <RefreshCw className={`w-3.5 h-3.5 text-purple-500 ${isSyncing ? 'animate-spin' : ''}`} />
-            <span>Sync Workspace</span>
-          </div>
-          <span className="text-[10px] text-emerald-500 font-medium">Cloud</span>
-        </button>
-
-        {/* Clinical Evidence (Heidi Decision Support) */}
-        <button
-          type="button"
-          onClick={() => {
-            openEvidence();
-            setIsMobileOpen(false);
-          }}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition font-medium cursor-pointer"
-          title="Clinical Evidence & Decision Support (Cmd+E)"
-        >
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>Clinical Evidence</span>
-          </div>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 font-semibold">
-            Heidi
-          </span>
-        </button>
-
-        {/* Stockley's Drug Interactions Checker */}
-        <button
-          type="button"
-          onClick={() => {
-            openInteractions();
-            setIsMobileOpen(false);
-          }}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition font-medium cursor-pointer"
-          title="Stockley's Drug Interactions Checker (Cmd+I)"
-        >
-          <div className="flex items-center gap-2">
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Interactions Checker</span>
-          </div>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 font-semibold">
-            Stockley
-          </span>
-        </button>
-
-        {/* PDF Guideline Sync & Common Presentations Analyzer */}
-        <button
-          type="button"
-          onClick={() => {
-            openPdfGuideline();
-            setIsMobileOpen(false);
-          }}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40 transition font-medium cursor-pointer"
-          title="Analyze Guidelines, Slides & Conferences into Common Presentations (Cmd+U)"
-        >
-          <div className="flex items-center gap-2">
-            <FileText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-            <span>Guidelines & Conferences</span>
-          </div>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 font-semibold">
-            NICE / CPD
-          </span>
-        </button>
-
-        {/* Derm Evidence & Photo Analysis */}
-        <button
-          type="button"
-          onClick={() => {
-            openDermEvidence();
-            setIsMobileOpen(false);
-          }}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition font-medium cursor-pointer"
-          title="Derm AI & Photo Evidence Analyzer (Cmd+Shift+D)"
-        >
-          <div className="flex items-center gap-2">
-            <Eye className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-            <span>Derm Evidence & Photos</span>
-          </div>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 font-semibold">
-            BAD / 2WW
-          </span>
-        </button>
-
-        {/* Accurx / SMS Snippet Library */}
-        <button
-          type="button"
-          onClick={() => {
-            openAccurx();
-            setIsMobileOpen(false);
-          }}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-blue-700 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition font-medium cursor-pointer"
-          title="Accurx & SMS Snippets with Verified NHS PILs (Cmd+Shift+A)"
-        >
-          <div className="flex items-center gap-2">
-            <Smartphone className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>Accurx SMS & Leaflets</span>
-          </div>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-semibold">
-            NHS PILs
-          </span>
-        </button>
-
-        {/* Patient Visual Explainer ("Turn the Screen" Mode) */}
-        <button
-          type="button"
-          onClick={() => {
-            openPatientExplainer();
-            setIsMobileOpen(false);
-          }}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition font-medium cursor-pointer"
-          title="Turn Screen to Patient: High-Res Visual Explainer Mode (Cmd+Shift+P)"
-        >
-          <div className="flex items-center gap-2">
-            <Monitor className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span>Patient Explainer</span>
-          </div>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 font-semibold">
-            Show Patient
-          </span>
-        </button>
-
-        {/* New Page button */}
-        <button
-          onClick={() => handleCreateDocument()}
-          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition font-medium"
-        >
-          <Plus className="w-3.5 h-3.5 text-neutral-400" />
-          <span>New Page</span>
+          <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
+          <span>Sync</span>
         </button>
       </div>
 
       {/* Scrollable Tree Section */}
-      <div className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
+      <div className="flex-1 overflow-y-auto overscroll-contain px-2 pt-5 pb-3 space-y-5">
+        <nav aria-label="Clinical tools" className="space-y-px">
+          <div className={groupLabel}>Clinical tools</div>
+          {CLINICAL_TOOLS.map(({ key, label, hint, icon: Icon }) => (
+            <button
+              key={key}
+              type="button"
+              title={hint}
+              onClick={() => {
+                toolActions[key]();
+                setIsMobileOpen(false);
+              }}
+              className={navRow}
+            >
+              <Icon className="w-4 h-4 flex-shrink-0" />
+              <span className="truncate">{label}</span>
+            </button>
+          ))}
+        </nav>
+
         {/* Favorites section */}
         {favorites.length > 0 && (
           <div>
-            <div className="px-2 mb-1 text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
+            <div className="px-2 mb-1 text-xs font-medium text-neutral-500">
               Favorites
             </div>
             {favorites.map((fav) => (
@@ -469,7 +360,7 @@ export function Sidebar({
                 key={`fav_${fav.id}`}
                 href={`/doc/${fav.id}`}
                 onClick={() => setIsMobileOpen(false)}
-                className={`flex items-center justify-between py-1 px-2 rounded-md text-xs transition ${
+                className={`flex items-center justify-between h-8 px-2 rounded-md text-[13px] transition-colors ${
                   pathname === `/doc/${fav.id}`
                     ? 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 font-medium'
                     : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800/60'
@@ -488,7 +379,7 @@ export function Sidebar({
         {/* Workspace Pages Tree */}
         <div>
           <div className="flex items-center justify-between px-2 mb-1">
-            <span className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
+            <span className="text-xs font-medium text-neutral-500">
               Pages
             </span>
             <button
@@ -533,9 +424,6 @@ export function Sidebar({
         <div className="truncate max-w-[150px]">
           <div className="font-semibold text-neutral-800 dark:text-neutral-200 truncate flex items-center gap-1.5">
             <span>{userEmail || 'Laksha'}</span>
-            <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold">
-              Admin
-            </span>
           </div>
           <div className="text-[10px] text-neutral-400">Laksha&apos;s WorkSpace</div>
         </div>

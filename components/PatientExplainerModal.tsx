@@ -258,12 +258,12 @@ export function PatientExplainerModal({
           isFullscreen
             ? 'h-screen max-h-screen rounded-none'
             : 'max-w-6xl h-[94vh] max-h-[920px] rounded-2xl'
-        } bg-white dark:bg-[#1a1a1a] shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100 font-sans transition-all`}
+        } bg-white dark:bg-[#1a1a1a] shadow-lg border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100 font-sans transition-all`}
       >
         {/* MODAL HEADER */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-600/20 shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center shrink-0">
               <Monitor className="w-4 h-4" />
             </div>
             <div>
@@ -375,7 +375,7 @@ export function PatientExplainerModal({
                 </div>
 
                 {/* Topics List */}
-                <div className="flex-1 overflow-y-auto divide-y divide-neutral-100 dark:divide-neutral-800/60 max-h-48 md:max-h-full">
+                <div className="flex-1 overflow-y-auto overscroll-contain divide-y divide-neutral-100 dark:divide-neutral-800/60 max-h-48 md:max-h-full">
                   {filteredTopics.map((topic) => {
                     const isSelected = topic.id === activeTopic.id;
                     return (
@@ -415,7 +415,7 @@ export function PatientExplainerModal({
               </div>
 
               {/* MAIN PATIENT-FACING DISPLAY STAGE */}
-              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-white dark:bg-[#1a1a1a]">
+              <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 bg-white dark:bg-[#1a1a1a]">
                 {/* Visual Explainer Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-100 dark:border-neutral-800">
                   <div>
@@ -585,7 +585,7 @@ export function PatientExplainerModal({
             </>
           ) : (
             /* TAB 2: ASK AI TO GENERATE BESPOKE PATIENT EXPLAINER */
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-white dark:bg-[#1a1a1a]">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 bg-white dark:bg-[#1a1a1a]">
               <div>
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-amber-500" />
@@ -676,7 +676,7 @@ export function PatientExplainerModal({
               {aiStreamedOutput && (
                 <div
                   ref={aiOutputRef}
-                  className="p-5 rounded-2xl bg-neutral-50/70 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-800 space-y-4 max-h-[460px] overflow-y-auto"
+                  className="p-5 rounded-2xl bg-neutral-50/70 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-800 space-y-4 max-h-[460px] overflow-y-auto overscroll-contain"
                 >
                   <div className="flex items-center justify-between pb-3 border-b border-neutral-200/80 dark:border-neutral-800">
                     <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">

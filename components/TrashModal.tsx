@@ -29,7 +29,7 @@ export function TrashModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#202020] rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+      <div className="relative w-full max-w-lg bg-white dark:bg-[#202020] rounded-xl shadow-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-800">
           <div className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export function TrashModal({
         </div>
 
         {/* List */}
-        <div className="max-h-72 overflow-y-auto p-2">
+        <div className="max-h-72 overflow-y-auto overscroll-contain p-2">
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-xs text-neutral-400">
               {query ? 'No matching pages in trash' : 'Trash is empty'}

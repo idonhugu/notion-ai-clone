@@ -263,7 +263,7 @@ export function EditorToolbar({
           </button>
 
           {isColorOpen && (
-            <div className="absolute left-0 top-8 z-50 w-64 bg-white dark:bg-[#202020] border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-2xl p-2 animate-in fade-in duration-100">
+            <div className="absolute left-0 top-8 z-50 w-64 bg-white dark:bg-[#202020] border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-lg p-2 animate-in fade-in duration-100">
               {/* Tab Selector: Text vs Background */}
               <div className="flex items-center rounded-lg bg-neutral-100 dark:bg-neutral-800 p-0.5 mb-2 text-xs">
                 <button
@@ -291,7 +291,7 @@ export function EditorToolbar({
               </div>
 
               {/* Color Options List */}
-              <div className="max-h-56 overflow-y-auto space-y-0.5">
+              <div className="max-h-56 overflow-y-auto overscroll-contain space-y-0.5">
                 {colorTab === 'text' ? (
                   NOTION_COLORS.map((col) => (
                     <button

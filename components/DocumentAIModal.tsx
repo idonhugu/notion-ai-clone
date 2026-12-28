@@ -167,11 +167,11 @@ export function DocumentAIModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1e1e1e] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1e1e1e] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="p-3.5 sm:p-4 border-b border-neutral-200/80 dark:border-neutral-800 bg-[#fbfbfa] dark:bg-[#1a1a1a] flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 pr-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shadow-xs flex-shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center flex-shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -251,7 +251,7 @@ export function DocumentAIModal({
         </div>
 
         {/* Content Preview Area with generous minimum height */}
-        <div className="flex-1 min-h-[340px] max-h-[65vh] overflow-y-auto p-4 sm:p-5 space-y-3 font-sans">
+        <div className="flex-1 min-h-[340px] max-h-[65vh] overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-3 font-sans">
           {error && (
             <div className="p-3.5 text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 rounded-xl border border-red-200 dark:border-red-900 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />

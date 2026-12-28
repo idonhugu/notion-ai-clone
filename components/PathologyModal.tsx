@@ -273,7 +273,7 @@ FILING NOTE: [Your concise note here]`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-2xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden text-neutral-900 dark:text-neutral-100">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden text-neutral-900 dark:text-neutral-100">
         
         {/* HEADER */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60">
@@ -378,17 +378,17 @@ FILING NOTE: [Your concise note here]`;
             onClick={() => setActiveTab('ai_queue')}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-t-lg text-xs font-semibold whitespace-nowrap transition border-b-2 ${
               activeTab === 'ai_queue'
-                ? 'border-indigo-600 text-indigo-700 dark:text-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/30'
+                ? 'border-purple-600 text-purple-700 dark:text-purple-400 bg-purple-50/60 dark:bg-purple-950/30'
                 : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
             }`}
           >
-            <FileText className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <FileText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
             <span>✨ AI Queue Parser</span>
           </button>
         </div>
 
         {/* MODAL BODY */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
           
           {/* TAB 1: ABNORMAL LFTS & FIB-4 */}
           {activeTab === 'lfts' && (
@@ -1170,7 +1170,7 @@ FILING NOTE: [Your concise note here]`;
                   type="button"
                   disabled={isAiLoading || !rawLabText.trim()}
                   onClick={handleRunAiLabAnalysis}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 transition shadow-xs cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-700 disabled:opacity-50 transition shadow-xs cursor-pointer"
                 >
                   {isAiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   <span>{isAiLoading ? 'Analyzing Lab Queue...' : 'Analyse Lab Queue (BSG / NICE)'}</span>
@@ -1179,9 +1179,9 @@ FILING NOTE: [Your concise note here]`;
               </div>
 
               {aiAnalysisResult && (
-                <div className="p-4 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/20 text-xs space-y-2">
-                  <h4 className="font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+                <div className="p-4 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-purple-950/20 text-xs space-y-2">
+                  <h4 className="font-bold text-purple-900 dark:text-purple-200 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-purple-600" />
                     <span>AI Pathology Assessment:</span>
                   </h4>
                   <div className="prose prose-xs dark:prose-invert max-w-none whitespace-pre-line text-neutral-700 dark:text-neutral-300 font-sans">

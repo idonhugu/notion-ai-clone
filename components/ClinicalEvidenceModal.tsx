@@ -420,11 +420,11 @@ ${calcResult.details.map((d) => `  - ${d}`).join('\n')}
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-4xl h-[90vh] max-h-[820px] bg-white dark:bg-[#1c1c1c] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100">
+      <div className="relative w-full max-w-4xl h-[90vh] max-h-[820px] bg-white dark:bg-[#1c1c1c] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100">
         {/* Top Header */}
         <div className="px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between bg-neutral-50/70 dark:bg-neutral-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-600/20">
+            <div className="w-8 h-8 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
@@ -517,7 +517,7 @@ ${calcResult.details.map((d) => `  - ${d}`).join('\n')}
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto overscroll-contain">
           {activeTab === 'evidence' && (
             <div className="p-5 space-y-4">
               {/* Search Bar */}
@@ -658,7 +658,7 @@ ${calcResult.details.map((d) => `  - ${d}`).join('\n')}
                     <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/80 space-y-3.5 animate-in fade-in duration-150">
                       <div className="flex items-center justify-between pb-2 border-b border-amber-200/60 dark:border-amber-800/60">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-lg bg-amber-500 text-white flex items-center justify-center shadow-2xs">
+                          <div className="w-6 h-6 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center">
                             <Lightbulb className="w-3.5 h-3.5" />
                           </div>
                           <div>
@@ -703,7 +703,7 @@ ${calcResult.details.map((d) => `  - ${d}`).join('\n')}
                           </span>
                         </div>
 
-                        <div className="space-y-1.5 max-h-48 overflow-y-auto">
+                        <div className="space-y-1.5 max-h-48 overflow-y-auto overscroll-contain">
                           {learningPoints.map((point, idx) => (
                             <div
                               key={idx}

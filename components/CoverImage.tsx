@@ -37,7 +37,7 @@ export function CoverImage({ url, onUpdate, editable = true }: CoverImageProps) 
   }
 
   return (
-    <div className="relative w-full h-[220px] md:h-[260px] group overflow-hidden select-none bg-neutral-100 dark:bg-neutral-900">
+    <div className="relative w-full h-[120px] md:h-[168px] group overflow-hidden select-none bg-neutral-100 dark:bg-neutral-900">
       <img
         src={url}
         alt="Document Cover"

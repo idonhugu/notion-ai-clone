@@ -56,7 +56,7 @@ export function PdfPreviewModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-5xl h-[88vh] flex flex-col bg-white dark:bg-[#1f1f1f] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+      <div className="relative w-full max-w-5xl h-[88vh] flex flex-col bg-white dark:bg-[#1f1f1f] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden">
         {/* Header Bar */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/80">
           <div className="flex items-center gap-2.5 min-w-0 pr-3">

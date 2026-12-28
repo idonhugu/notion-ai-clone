@@ -135,7 +135,7 @@ export function AIInlineMenu({
       {/* Header bar */}
       <div className="p-3 border-b border-purple-100 dark:border-purple-950/60 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-md bg-purple-600 text-white flex items-center justify-center shadow-sm">
+          <div className="w-6 h-6 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center">
             <Sparkles className="w-3.5 h-3.5 animate-pulse" />
           </div>
           <span className="text-xs font-semibold text-purple-900 dark:text-purple-300">
@@ -217,7 +217,7 @@ export function AIInlineMenu({
 
         {/* Streaming output display */}
         {(streamedResponse || isLoading) && (
-          <div className="mt-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/60 dark:bg-neutral-900/60 p-3 max-h-72 overflow-y-auto">
+          <div className="mt-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/60 dark:bg-neutral-900/60 p-3 max-h-72 overflow-y-auto overscroll-contain">
             <div className="text-xs text-purple-700 dark:text-purple-400 font-medium mb-1.5 flex items-center gap-1.5">
               {isLoading && <Loader2 className="w-3 h-3 animate-spin" />}
               {isLoading ? 'Generating response in real-time...' : 'Generated Content:'}
