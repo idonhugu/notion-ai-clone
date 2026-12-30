@@ -63,7 +63,6 @@ export function Sidebar({
   const router = useRouter();
   const supabase = createClient();
   const {
-    openEvidence,
     openInteractions,
     openPdfGuideline,
     openDermEvidence,
@@ -73,7 +72,6 @@ export function Sidebar({
   } = useClinicalTools();
 
   const toolActions: Record<ClinicalToolKey, () => void> = {
-    evidence: openEvidence,
     interactions: openInteractions,
     pathology: openPathology,
     guidelines: () => openPdfGuideline(),

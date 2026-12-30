@@ -194,7 +194,6 @@ export function PresentationView({
   const [passmedCopied, setPassmedCopied] = useState(false);
 
   const {
-    openEvidence,
     openInteractions,
     openAccurx,
     openPatientExplainer,
@@ -356,13 +355,6 @@ export function PresentationView({
 
         {/* Compact Contextual Tool Triggers */}
         <div className="flex flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
-          <button
-            onClick={openEvidence}
-            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            Ask Clinical Evidence
-          </button>
           <button
             onClick={openInteractions}
             className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition"

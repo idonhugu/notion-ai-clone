@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   ShieldAlert,
   FlaskConical,
   FileText,
@@ -10,7 +9,6 @@ import {
 } from 'lucide-react';
 
 export type ClinicalToolKey =
-  | 'evidence'
   | 'interactions'
   | 'pathology'
   | 'guidelines'
@@ -24,7 +22,6 @@ export const CLINICAL_TOOLS: {
   hint: string;
   icon: LucideIcon;
 }[] = [
-  { key: 'evidence', label: 'Clinical evidence', hint: 'Heidi, NICE, BNF', icon: BookOpen },
   { key: 'interactions', label: 'Drug interactions', hint: 'Stockley', icon: ShieldAlert },
   { key: 'pathology', label: 'Pathology results', hint: 'BSG, NICE', icon: FlaskConical },
   { key: 'guidelines', label: 'Guidelines and conferences', hint: 'NICE, CPD', icon: FileText },

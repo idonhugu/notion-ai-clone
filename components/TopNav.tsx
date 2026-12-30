@@ -199,19 +199,6 @@ export function TopNav({
           <span>Ask AI</span>
         </button>
 
-        {/* Evidence Decision Support (Heidi Evidence / NICE / BNF) */}
-        {onOpenEvidence && (
-          <button
-            onClick={onOpenEvidence}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200/60 dark:border-emerald-800/60 transition shadow-xs flex-shrink-0"
-            title="Open Clinical Evidence & Decision Support (Cmd+E)"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span className="hidden sm:inline">Evidence (Heidi)</span>
-            <span className="inline sm:hidden text-[11px]">Evidence</span>
-          </button>
-        )}
-
         {/* Stockley's Drug Interactions Checker */}
         {onOpenInteractions && (
           <button
@@ -576,25 +563,6 @@ export function TopNav({
                   </div>
                   <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
                     BNF
-                  </span>
-                </button>
-              )}
-
-              {onOpenEvidence && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenEvidence();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span>Clinical Evidence & Decision</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
-                    Heidi
                   </span>
                 </button>
               )}

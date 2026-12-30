@@ -4,7 +4,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Search,
-  BookOpen,
   FlaskConical,
   TestTubes,
   FileText,
@@ -46,7 +45,6 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
   const [masteryMap, setMasteryMap] = useState<Record<string, MasteryStatus>>({});
 
   const {
-    openEvidence,
     openInteractions,
     openPathology,
     openPdfGuideline,
@@ -123,13 +121,6 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
   }, [presentations, masteryMap]);
 
   const pinnedTools = [
-    {
-      id: 'evidence',
-      short: 'Evidence',
-      icon: BookOpen,
-      tint: 'text-[#0F766E] dark:text-teal-300',
-      onClick: openEvidence,
-    },
     {
       id: 'interactions',
       short: 'Interactions',

@@ -6,7 +6,6 @@ import { useClinicalTools } from './ClinicalToolsContext';
 export function useToolActions(): Record<ClinicalToolKey, () => void> {
   const t = useClinicalTools();
   return {
-    evidence: t.openEvidence,
     interactions: t.openInteractions,
     pathology: t.openPathology,
     guidelines: () => t.openPdfGuideline(),

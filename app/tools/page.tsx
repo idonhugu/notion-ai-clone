@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  BookOpen,
   FlaskConical,
   TestTubes,
   FileText,
@@ -24,7 +23,6 @@ import { GP_HUB_ID, stripEmojis } from '@/lib/clinicalTaxonomy';
 
 function ToolsContent({ documents }: { documents: Document[] }) {
   const {
-    openEvidence,
     openInteractions,
     openPathology,
     openPdfGuideline,
@@ -35,14 +33,6 @@ function ToolsContent({ documents }: { documents: Document[] }) {
   } = useClinicalTools();
 
   const tools = [
-    {
-      title: 'Clinical Evidence',
-      desc: 'UK primary care Q&A grounded in NICE CKS, plus bedside clinical calculators.',
-      shortcut: '⌘E',
-      icon: BookOpen,
-      tint: 'bg-teal-50 text-[#0F766E] dark:bg-teal-950/60 dark:text-teal-300',
-      onClick: openEvidence,
-    },
     {
       title: 'Drug Interactions',
       desc: "Stockley's & BNF-aligned interaction checks with clinical severity and monitoring.",

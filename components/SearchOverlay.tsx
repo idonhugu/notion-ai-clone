@@ -6,7 +6,6 @@ import {
   Search,
   X,
   ArrowRight,
-  BookOpen,
   FlaskConical,
   TestTubes,
   FileText,
@@ -42,7 +41,6 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const {
-    openEvidence,
     openInteractions,
     openPathology,
     openPdfGuideline,
@@ -55,7 +53,6 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
 
   const tools = useMemo(
     () => [
-      { id: 'tool-ev', title: 'Clinical Evidence', sub: 'NICE & CKS Q&A + calculators', icon: BookOpen, action: openEvidence },
       { id: 'tool-int', title: 'Drug Interactions', sub: "Stockley's / BNF interaction checker", icon: FlaskConical, action: openInteractions },
       { id: 'tool-path', title: 'Pathology Analyser', sub: 'LFTs, FIB-4, iron, CKD, TFT triage', icon: TestTubes, action: openPathology },
       { id: 'tool-pdf', title: 'Guidelines Sync', sub: 'Analyse PDFs & conference notes', icon: FileText, action: () => openPdfGuideline(null) },
@@ -63,7 +60,7 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
       { id: 'tool-sms', title: 'Accurx SMS', sub: 'Ready-to-copy templates & NHS PILs', icon: MessageSquareText, action: openAccurx },
       { id: 'tool-exp', title: 'Patient Explainer', sub: 'Visual "turn the screen" handouts', icon: Users, action: openPatientExplainer },
     ],
-    [openEvidence, openInteractions, openPathology, openPdfGuideline, openDermEvidence, openAccurx, openPatientExplainer]
+    [openInteractions, openPathology, openPdfGuideline, openDermEvidence, openAccurx, openPatientExplainer]
   );
 
   useEffect(() => {
