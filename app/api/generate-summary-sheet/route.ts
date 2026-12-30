@@ -60,6 +60,84 @@ function extractNotesPlainText(content: any[]): string {
   return lines.join('\n').trim();
 }
 
+function extractAndParseJson(rawText: string): any {
+  const attempts: string[] = [];
+  const trimmed = rawText.trim();
+
+  // 1. Direct parse
+  attempts.push(trimmed);
+
+  // 2. Strip markdown code fences (```json ... ``` or ``` ... ```)
+  const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenceMatch?.[1]) {
+    attempts.push(fenceMatch[1].trim());
+  }
+  const stripped = trimmed
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  attempts.push(stripped);
+
+  // 3. Slice from first '{' to last '}'
+  const firstBrace = stripped.indexOf('{');
+  const lastBrace = stripped.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    attempts.push(stripped.slice(firstBrace, lastBrace + 1));
+  }
+
+  for (const candidate of attempts) {
+    if (!candidate) continue;
+    try {
+      return JSON.parse(candidate);
+    } catch {}
+    // Try removing trailing commas before } or ]
+    try {
+      const noTrailingCommas = candidate.replace(/,(\s*[}\]])/g, '$1');
+      return JSON.parse(noTrailingCommas);
+    } catch {}
+  }
+
+  // 4. Final salvage pass for truncated JSON: slice from first '{', strip trailing partial token, close open brackets/braces
+  if (firstBrace !== -1) {
+    let partial = stripped.slice(firstBrace).replace(/,(\s*)$/, '').replace(/,\s*"[^"]*"?\s*:?\s*[^,}\]]*$/, '');
+    let inString = false;
+    let escaped = false;
+    const stack: string[] = [];
+    for (let i = 0; i < partial.length; i++) {
+      const ch = partial[i];
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        inString = !inString;
+        continue;
+      }
+      if (inString) continue;
+      if (ch === '{') stack.push('}');
+      else if (ch === '[') stack.push(']');
+      else if ((ch === '}' || ch === ']') && stack.length > 0 && stack[stack.length - 1] === ch) {
+        stack.pop();
+      }
+    }
+    if (inString) partial += '"';
+    partial = partial.replace(/,(\s*)$/, '');
+    while (stack.length > 0) {
+      partial += stack.pop();
+    }
+    partial = partial.replace(/,(\s*[}\]])/g, '$1');
+    try {
+      return JSON.parse(partial);
+    } catch {}
+  }
+
+  return null;
+}
+
 export async function GET(req: NextRequest) {
   try {
     const id = req.nextUrl.searchParams.get('id')?.trim();
@@ -243,7 +321,7 @@ ${existingNotes || '(No existing notes yet — build cleanly from the attached R
       },
       body: JSON.stringify({
         model: SUMMARY_MODEL,
-        max_tokens: 8000,
+        max_tokens: 16000,
         messages: [
           {
             role: 'user',
@@ -267,23 +345,34 @@ ${existingNotes || '(No existing notes yet — build cleanly from the attached R
     }
 
     const claudeJson = await claudeRes.json();
-    const rawText = (claudeJson.content || [])
-      .filter((b: any) => b.type === 'text')
+    const stopReason = claudeJson?.stop_reason || 'unknown';
+    const blocks = Array.isArray(claudeJson?.content) ? claudeJson.content : [];
+    const blockTypes = blocks.map((b: any) => b?.type || 'unknown').join(',');
+    const rawText = blocks
+      .filter((b: any) => b?.type === 'text')
       .map((b: any) => b.text || '')
       .join('')
       .trim();
 
-    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-    const cleanJsonStr = jsonMatch
-      ? jsonMatch[0]
-      : rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+    const parsed = extractAndParseJson(rawText);
 
-    let parsed: any;
-    try {
-      parsed = JSON.parse(cleanJsonStr);
-    } catch {
+    if (!parsed || typeof parsed !== 'object') {
+      const snippet = rawText.slice(0, 260).replace(/\s+/g, ' ');
+      console.error('[generate-summary-sheet] JSON parse failed', {
+        stopReason,
+        blockTypes,
+        textLen: rawText.length,
+        head: rawText.slice(0, 300),
+        tail: rawText.slice(-300),
+      });
       return NextResponse.json(
-        { error: 'Could not parse structured Summary Sheet JSON from Claude response.' },
+        {
+          error:
+            stopReason === 'max_tokens'
+              ? 'Claude response was truncated (hit max_tokens). Try a tighter crop of the Red Whale sheet.'
+              : `Could not parse structured Summary Sheet JSON (stop_reason=${stopReason}, types=${blockTypes}, len=${rawText.length}). Preview: "${snippet}"`,
+          stop_reason: stopReason,
+        },
         { status: 500 }
       );
     }
