@@ -35,6 +35,7 @@ import {
 } from '@/lib/clinicalTaxonomy';
 import { SpecialtyGlyph } from './SpecialtyIcon';
 import { QuickExternalLinksStrip } from './QuickExternalLinks';
+import { MedicalNewsCard } from './MedicalNewsCard';
 import { useClinicalTools } from './ClinicalToolsContext';
 
 interface HomeDashboardProps {
@@ -328,6 +329,9 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
         {/* Subtle Borderless External Quick Links */}
         <QuickExternalLinksStrip />
       </section>
+
+      {/* Calm Sage/Buttercream UK Medical News & Guideline Radar Card */}
+      <MedicalNewsCard />
 
       {/* Borderless Horizontal Specialties Tab Bar + Soft Sage AKT Progress Bar */}
       <section aria-label="Filter by specialty" className="space-y-1.5">
