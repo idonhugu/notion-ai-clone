@@ -60,7 +60,6 @@ export default function Editor({
   const {
     openEvidence,
     openInteractions,
-    openPdfGuideline,
     openDermEvidence,
     openAccurx,
     openPatientExplainer,
@@ -1127,7 +1126,6 @@ export default function Editor({
         onManualSync={handleManualSync}
         onOpenEvidence={openEvidence}
         onOpenInteractions={openInteractions}
-        onOpenPdfGuideline={() => openPdfGuideline()}
         onOpenDermEvidence={openDermEvidence}
         onOpenAccurx={openAccurx}
         onOpenPatientExplainer={openPatientExplainer}

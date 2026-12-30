@@ -64,7 +64,6 @@ export function Sidebar({
   const supabase = createClient();
   const {
     openInteractions,
-    openPdfGuideline,
     openDermEvidence,
     openAccurx,
     openPatientExplainer,
@@ -74,7 +73,6 @@ export function Sidebar({
   const toolActions: Record<ClinicalToolKey, () => void> = {
     interactions: openInteractions,
     pathology: openPathology,
-    guidelines: () => openPdfGuideline(),
     derm: openDermEvidence,
     accurx: openAccurx,
     explainer: openPatientExplainer,

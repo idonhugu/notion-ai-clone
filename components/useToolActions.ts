@@ -8,7 +8,6 @@ export function useToolActions(): Record<ClinicalToolKey, () => void> {
   return {
     interactions: t.openInteractions,
     pathology: t.openPathology,
-    guidelines: () => t.openPdfGuideline(),
     derm: t.openDermEvidence,
     accurx: t.openAccurx,
     explainer: t.openPatientExplainer,

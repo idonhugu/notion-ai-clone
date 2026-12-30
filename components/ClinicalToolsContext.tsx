@@ -12,7 +12,6 @@ import { useRouter } from 'next/navigation';
 import { AttachedFile } from '@/lib/types';
 import { ClinicalEvidenceModal } from './ClinicalEvidenceModal';
 import { StockleysModal } from './StockleysModal';
-import { PdfGuidelineModal } from './PdfGuidelineModal';
 import { DermEvidenceModal } from './DermEvidenceModal';
 import { AccurxModal } from './AccurxModal';
 import { PatientExplainerModal } from './PatientExplainerModal';
@@ -30,7 +29,6 @@ interface ClinicalToolsContextValue {
   // Modal states
   isEvidenceOpen: boolean;
   isInteractionsOpen: boolean;
-  isPdfGuidelineOpen: boolean;
   isDermEvidenceOpen: boolean;
   isAccurxOpen: boolean;
   isPatientExplainerOpen: boolean;
@@ -42,8 +40,6 @@ interface ClinicalToolsContextValue {
   closeEvidence: () => void;
   openInteractions: () => void;
   closeInteractions: () => void;
-  openPdfGuideline: (preloadedFile?: AttachedFile | null) => void;
-  closePdfGuideline: () => void;
   openDermEvidence: () => void;
   closeDermEvidence: () => void;
   openAccurx: () => void;
@@ -84,8 +80,6 @@ export function ClinicalToolsProvider({
 
   const [isEvidenceOpen, setIsEvidenceOpen] = useState(false);
   const [isInteractionsOpen, setIsInteractionsOpen] = useState(false);
-  const [isPdfGuidelineOpen, setIsPdfGuidelineOpen] = useState(false);
-  const [preloadedPdfFile, setPreloadedPdfFile] = useState<AttachedFile | null>(null);
   const [isDermEvidenceOpen, setIsDermEvidenceOpen] = useState(false);
   const [isAccurxOpen, setIsAccurxOpen] = useState(false);
   const [isPatientExplainerOpen, setIsPatientExplainerOpen] = useState(false);
@@ -107,13 +101,11 @@ export function ClinicalToolsProvider({
   const closeAllModals = useCallback(() => {
     setIsEvidenceOpen(false);
     setIsInteractionsOpen(false);
-    setIsPdfGuidelineOpen(false);
     setIsDermEvidenceOpen(false);
     setIsAccurxOpen(false);
     setIsPatientExplainerOpen(false);
     setIsPathologyOpen(false);
     setIsShortcutsOpen(false);
-    setPreloadedPdfFile(null);
   }, []);
 
   // Modal open / close handlers
@@ -128,19 +120,6 @@ export function ClinicalToolsProvider({
     setIsInteractionsOpen(true);
   }, [closeAllModals]);
   const closeInteractions = useCallback(() => setIsInteractionsOpen(false), []);
-
-  const openPdfGuideline = useCallback(
-    (file?: AttachedFile | null) => {
-      closeAllModals();
-      setPreloadedPdfFile(file || null);
-      setIsPdfGuidelineOpen(true);
-    },
-    [closeAllModals]
-  );
-  const closePdfGuideline = useCallback(() => {
-    setIsPdfGuidelineOpen(false);
-    setPreloadedPdfFile(null);
-  }, []);
 
   const openDermEvidence = useCallback(() => {
     closeAllModals();
@@ -194,9 +173,6 @@ export function ClinicalToolsProvider({
       } else if (isCmdOrCtrl && e.key.toLowerCase() === 'i') {
         e.preventDefault();
         openInteractions();
-      } else if (isCmdOrCtrl && e.key.toLowerCase() === 'u') {
-        e.preventDefault();
-        openPdfGuideline(null);
       } else if (isCmdOrCtrl && e.shiftKey && e.key.toLowerCase() === 'd') {
         e.preventDefault();
         openDermEvidence();
@@ -221,10 +197,6 @@ export function ClinicalToolsProvider({
 
     const handleOpenEvidenceEvent = () => openEvidence();
     const handleOpenInteractionsEvent = () => openInteractions();
-    const handleOpenPdfGuidelineEvent = (e: Event) => {
-      const custom = e as CustomEvent<AttachedFile | undefined>;
-      openPdfGuideline(custom?.detail || null);
-    };
     const handleOpenDermEvent = () => openDermEvidence();
     const handleOpenAccurxEvent = () => openAccurx();
     const handleOpenPatientExplainerEvent = () => openPatientExplainer();
@@ -241,7 +213,6 @@ export function ClinicalToolsProvider({
     window.addEventListener('keydown', handleGlobalShortcuts);
     window.addEventListener('notion:open_evidence_modal', handleOpenEvidenceEvent);
     window.addEventListener('notion:open_stockleys_modal', handleOpenInteractionsEvent);
-    window.addEventListener('notion:open_pdf_guideline_modal', handleOpenPdfGuidelineEvent);
     window.addEventListener('notion:open_derm_evidence_modal', handleOpenDermEvent);
     window.addEventListener('notion:open_accurx_modal', handleOpenAccurxEvent);
     window.addEventListener('notion:open_patient_explainer_modal', handleOpenPatientExplainerEvent);
@@ -253,7 +224,6 @@ export function ClinicalToolsProvider({
       window.removeEventListener('keydown', handleGlobalShortcuts);
       window.removeEventListener('notion:open_evidence_modal', handleOpenEvidenceEvent);
       window.removeEventListener('notion:open_stockleys_modal', handleOpenInteractionsEvent);
-      window.removeEventListener('notion:open_pdf_guideline_modal', handleOpenPdfGuidelineEvent);
       window.removeEventListener('notion:open_derm_evidence_modal', handleOpenDermEvent);
       window.removeEventListener('notion:open_accurx_modal', handleOpenAccurxEvent);
       window.removeEventListener('notion:open_patient_explainer_modal', handleOpenPatientExplainerEvent);
@@ -261,7 +231,7 @@ export function ClinicalToolsProvider({
       window.removeEventListener('notion:open_shortcuts_modal', handleOpenShortcutsEvent);
       window.removeEventListener('notion:active_doc_changed', handleActiveDocChanged);
     };
-  }, [openEvidence, openInteractions, openPdfGuideline, openDermEvidence, openAccurx, openPatientExplainer, openPathology, openShortcuts]);
+  }, [openEvidence, openInteractions, openDermEvidence, openAccurx, openPatientExplainer, openPathology, openShortcuts]);
 
   // 2. Universal Native Link Click Capture
   // Guarantees all links (internal /doc/... or external https://...) are 100% clickable,
@@ -305,7 +275,6 @@ export function ClinicalToolsProvider({
       value={{
         isEvidenceOpen,
         isInteractionsOpen,
-        isPdfGuidelineOpen,
         isDermEvidenceOpen,
         isAccurxOpen,
         isPatientExplainerOpen,
@@ -315,8 +284,6 @@ export function ClinicalToolsProvider({
         closeEvidence,
         openInteractions,
         closeInteractions,
-        openPdfGuideline,
-        closePdfGuideline,
         openDermEvidence,
         closeDermEvidence,
         openAccurx,
@@ -359,20 +326,6 @@ export function ClinicalToolsProvider({
           currentDocTitle={activeDocContext.title}
           currentDocContext={activeDocContext.contentMarkdown}
           onInsertIntoPage={insertIntoActiveDoc}
-        />
-      </ErrorBoundary>
-
-      {/* PDF Guideline Sync & Common Presentations Analyzer Modal */}
-      <ErrorBoundary fallbackTitle="PDF Guideline & Conference Sync Error">
-        <PdfGuidelineModal
-          isOpen={isPdfGuidelineOpen}
-          onClose={closePdfGuideline}
-          preloadedFile={preloadedPdfFile}
-          onPresentationUpdated={(id) => {
-            if (id) {
-              window.dispatchEvent(new CustomEvent('notion:force_doc_sync', { detail: { id } }));
-            }
-          }}
         />
       </ErrorBoundary>
 

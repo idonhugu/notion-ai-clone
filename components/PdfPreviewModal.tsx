@@ -8,7 +8,6 @@ import {
   FileText,
   Sparkles,
   BookOpen,
-  Stethoscope,
   MessageSquare,
 } from 'lucide-react';
 import { AttachedFile } from '@/lib/types';
@@ -102,23 +101,6 @@ export function PdfPreviewModal({
               >
                 <BookOpen className="w-3.5 h-3.5 text-neutral-500" />
                 <span>Notes</span>
-              </button>
-            )}
-
-            {isPdf && (
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  window.dispatchEvent(
-                    new CustomEvent('notion:open_pdf_guideline_modal', { detail: file })
-                  );
-                }}
-                className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200/60 dark:border-emerald-800/60 transition"
-                title="Sync clinical guidelines to Common Presentations"
-              >
-                <Stethoscope className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Sync to Pres</span>
               </button>
             )}
 

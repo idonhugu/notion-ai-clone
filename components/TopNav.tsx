@@ -59,7 +59,6 @@ interface TopNavProps {
   onManualSync?: () => void;
   onOpenEvidence?: () => void;
   onOpenInteractions?: () => void;
-  onOpenPdfGuideline?: () => void;
   onOpenDermEvidence?: () => void;
   onOpenAccurx?: () => void;
   onOpenPatientExplainer?: () => void;
@@ -95,7 +94,6 @@ export function TopNav({
   onManualSync,
   onOpenEvidence,
   onOpenInteractions,
-  onOpenPdfGuideline,
   onOpenDermEvidence,
   onOpenAccurx,
   onOpenPatientExplainer,
@@ -221,19 +219,6 @@ export function TopNav({
             <FlaskConical className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
             <span className="hidden sm:inline">🧪 Pathology (BSG/NICE)</span>
             <span className="inline sm:hidden text-[11px]">Bloods</span>
-          </button>
-        )}
-
-        {/* Guidelines & Conference Intelligence Analyzer */}
-        {onOpenPdfGuideline && (
-          <button
-            onClick={onOpenPdfGuideline}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/50 border border-purple-200/60 dark:border-purple-800/60 transition shadow-xs flex-shrink-0"
-            title="Analyze Guidelines, Slides & Conferences into Common Presentations (Cmd+U)"
-          >
-            <FileText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-            <span className="hidden lg:inline">Guidelines & Conferences</span>
-            <span className="inline lg:hidden text-[11px]">Sync</span>
           </button>
         )}
 
@@ -529,25 +514,6 @@ export function TopNav({
                 </button>
               )}
 
-              {onOpenPdfGuideline && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenPdfGuideline();
-                    setIsMoreOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-purple-50 dark:hover:bg-purple-950/40 text-purple-700 dark:text-purple-300 transition text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                    <span>Guidelines & Conferences</span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300">
-                    Sync
-                  </span>
-                </button>
-              )}
-
               {onOpenInteractions && (
                 <button
                   type="button"
@@ -693,16 +659,6 @@ export function TopNav({
           >
             <FlaskConical className="w-3 h-3 text-sky-600 dark:text-sky-400" />
             <span>🧪 Bloods</span>
-          </button>
-        )}
-        {onOpenPdfGuideline && (
-          <button
-            type="button"
-            onClick={onOpenPdfGuideline}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 border border-purple-200/80 dark:border-purple-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
-          >
-            <FileText className="w-3 h-3 text-purple-600 dark:text-purple-400" />
-            <span>Sync Conf/PDF</span>
           </button>
         )}
         {onOpenDermEvidence && (

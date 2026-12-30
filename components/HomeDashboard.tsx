@@ -6,7 +6,6 @@ import {
   Search,
   FlaskConical,
   TestTubes,
-  FileText,
   Camera,
   MessageSquareText,
   Users,
@@ -47,7 +46,6 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
   const {
     openInteractions,
     openPathology,
-    openPdfGuideline,
     openDermEvidence,
     openAccurx,
     openPatientExplainer,
@@ -134,13 +132,6 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
       icon: TestTubes,
       tint: 'text-sky-600 dark:text-sky-300',
       onClick: openPathology,
-    },
-    {
-      id: 'guidelines',
-      short: 'Guidelines',
-      icon: FileText,
-      tint: 'text-amber-600 dark:text-amber-300',
-      onClick: () => openPdfGuideline(null),
     },
     {
       id: 'derm',

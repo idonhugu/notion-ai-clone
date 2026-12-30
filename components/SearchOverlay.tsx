@@ -8,7 +8,6 @@ import {
   ArrowRight,
   FlaskConical,
   TestTubes,
-  FileText,
   Camera,
   MessageSquareText,
   Users,
@@ -43,7 +42,6 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
   const {
     openInteractions,
     openPathology,
-    openPdfGuideline,
     openDermEvidence,
     openAccurx,
     openPatientExplainer,
@@ -55,12 +53,11 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
     () => [
       { id: 'tool-int', title: 'Drug Interactions', sub: "Stockley's / BNF interaction checker", icon: FlaskConical, action: openInteractions },
       { id: 'tool-path', title: 'Pathology Analyser', sub: 'LFTs, FIB-4, iron, CKD, TFT triage', icon: TestTubes, action: openPathology },
-      { id: 'tool-pdf', title: 'Guidelines Sync', sub: 'Analyse PDFs & conference notes', icon: FileText, action: () => openPdfGuideline(null) },
       { id: 'tool-derm', title: 'Derm Photos', sub: 'Lesion description & photo review', icon: Camera, action: openDermEvidence },
       { id: 'tool-sms', title: 'Accurx SMS', sub: 'Ready-to-copy templates & NHS PILs', icon: MessageSquareText, action: openAccurx },
       { id: 'tool-exp', title: 'Patient Explainer', sub: 'Visual "turn the screen" handouts', icon: Users, action: openPatientExplainer },
     ],
-    [openInteractions, openPathology, openPdfGuideline, openDermEvidence, openAccurx, openPatientExplainer]
+    [openInteractions, openPathology, openDermEvidence, openAccurx, openPatientExplainer]
   );
 
   useEffect(() => {

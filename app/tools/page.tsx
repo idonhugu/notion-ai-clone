@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   FlaskConical,
   TestTubes,
-  FileText,
   Camera,
   MessageSquareText,
   Users,
@@ -26,7 +25,6 @@ function ToolsContent({ documents }: { documents: Document[] }) {
   const {
     openInteractions,
     openPathology,
-    openPdfGuideline,
     openDermEvidence,
     openAccurx,
     openPatientExplainer,
@@ -49,14 +47,6 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       icon: TestTubes,
       tint: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
       onClick: openPathology,
-    },
-    {
-      title: 'Guidelines Sync',
-      desc: 'Upload PDFs or conference notes and extract updates directly into GP presentations.',
-      shortcut: '⌘U',
-      icon: FileText,
-      tint: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
-      onClick: () => openPdfGuideline(null),
     },
     {
       title: 'Derm Photos',
@@ -136,7 +126,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
         <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-[#0F766E] dark:group-hover:text-teal-400 flex-shrink-0" />
       </Link>
 
-      {/* Bento Grid of All 7 Clinical Tools */}
+      {/* Bento Grid of Clinical Tools */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {tools.map((tool) => {
           const Icon = tool.icon;
