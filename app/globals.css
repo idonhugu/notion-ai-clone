@@ -173,3 +173,46 @@ h3,
 .pb-safe {
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
 }
+
+/* Clean revision-sheet print stylesheet */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1A221F !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+  }
+
+  header,
+  nav,
+  aside,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding-bottom: 0 !important;
+  }
+
+  section,
+  article,
+  li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  section {
+    box-shadow: none !important;
+    border-color: #D5E0DB !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+}

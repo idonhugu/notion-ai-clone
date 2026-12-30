@@ -211,8 +211,19 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
-      {/* Personalised Soft Pastel Hero + Search */}
+    <div className="relative overflow-x-clip">
+      {/* Ultra-subtle ambient radial pastel wash behind hero & search bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[min(1150px,130vw)] h-[460px] -z-10 opacity-85 dark:opacity-25 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(ellipse 52% 48% at 50% 24%, rgba(127, 175, 155, 0.24) 0%, rgba(232, 243, 238, 0.18) 38%, rgba(237, 232, 248, 0.16) 64%, rgba(248, 225, 231, 0.12) 82%, transparent 100%)',
+        }}
+      />
+
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+        {/* Personalised Soft Pastel Hero + Search */}
       <section className="pt-1 text-center space-y-3.5">
         <div className="max-w-2xl mx-auto space-y-1.5">
           {greeting && (
@@ -563,6 +574,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
           </div>
         )}
       </section>
+      </div>
     </div>
   );
 }

@@ -161,14 +161,14 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs flex items-start justify-center pt-[8vh] px-3 sm:px-4"
+      className="fixed inset-0 z-50 bg-[#2A3330]/15 dark:bg-black/60 backdrop-blur-md flex items-start justify-center pt-[8vh] px-3 sm:px-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Search presentations, drugs, or 2WW criteria"
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#1C2421] rounded-2xl shadow-2xl border border-[#DCE7E2] dark:border-[#2C3833]/80 overflow-hidden"
+        className="w-full max-w-2xl bg-white/95 dark:bg-[#1C2421]/95 backdrop-blur-sm rounded-2xl shadow-[0_20px_60px_rgba(42,51,48,0.16)] border border-[#E4EDE8] dark:border-[#2A3631] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input */}
@@ -247,20 +247,23 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
                       }`}
                     >
                       <SpecialtyIconBox specialtyId={specId} size="sm" />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-[14.5px] font-medium truncate">
+                      <div className="flex-1 min-w-0 flex items-center gap-2">
+                        <span className="text-[14.5px] font-medium text-[#2A3330] dark:text-[#E8EFEC] truncate">
                           {stripEmojis(doc.title)}
-                        </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400">
+                        </span>
+                        <span
+                          className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-medium whitespace-nowrap flex-shrink-0 ${meta.badgeClass}`}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${meta.dotColorClass}`} />
                           {meta.label}
-                        </div>
+                        </span>
                       </div>
                       <span
                         className={`w-2.5 h-2.5 rounded-full ring-2 flex-shrink-0 ${getMasteryDotClass(
                           mastery
                         )}`}
                       />
-                      <ArrowRight className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-[#7FAF9B] flex-shrink-0" />
                     </button>
                   );
                 })}
