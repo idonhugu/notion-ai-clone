@@ -62,6 +62,7 @@ export interface ParsedPresentation {
   flashcards: FlashcardItem[];
   mcqs: McqItem[];
   matchingAccurx: AccurxSnippet[];
+  sources: string | null;
   rawBlockCount: number;
 }
 
@@ -225,12 +226,20 @@ export function parsePresentation(title: string, content: any[]): ParsedPresenta
 
   const customSections: CustomSection[] = [];
   const conferencePearls: string[] = [];
+  let sources: string | null = null;
 
   let currentStdKey: string | null = null;
   let currentCustom: CustomSection | null = null;
 
   for (const block of blocks) {
-    if (!block || block.type === 'quote' || block.type === 'divider') continue;
+    if (!block || block.type === 'divider') continue;
+    if (block.type === 'quote') {
+      const qt = getBlockText(block);
+      if (/^Sources:/i.test(qt)) {
+        sources = qt.trim();
+      }
+      continue;
+    }
     const text = getBlockText(block);
     if (!text) continue;
 
@@ -490,6 +499,7 @@ export function parsePresentation(title: string, content: any[]): ParsedPresenta
     flashcards,
     mcqs,
     matchingAccurx: matchAccurxSnippets(cleanTitle),
+    sources,
     rawBlockCount: blocks.length,
   };
 }

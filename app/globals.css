@@ -68,6 +68,16 @@ html:not(.dark) {
   color: #2A3330;
 }
 
+::selection {
+  background-color: #D8EBE3;
+  color: #2A3330;
+}
+
+html.dark ::selection {
+  background-color: #2F493F;
+  color: #E8EFEC;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);

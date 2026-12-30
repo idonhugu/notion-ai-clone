@@ -251,9 +251,9 @@ export function AppShell({
             <nav className="hidden md:flex items-center gap-1">
               <Link
                 href="/"
-                className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
+                className={`inline-flex items-center gap-1.5 px-3.5 min-h-[36px] rounded-full text-[13.5px] font-medium transition ${
                   isHome
-                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    ? 'bg-[#E6F3EE] text-[#2B5446] dark:bg-[#22332C] dark:text-[#CBE6DA]'
                     : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
@@ -262,9 +262,9 @@ export function AppShell({
               </Link>
               <Link
                 href="/tools"
-                className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
+                className={`inline-flex items-center gap-1.5 px-3.5 min-h-[36px] rounded-full text-[13.5px] font-medium transition ${
                   isTools
-                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    ? 'bg-[#E6F3EE] text-[#2B5446] dark:bg-[#22332C] dark:text-[#CBE6DA]'
                     : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
@@ -273,9 +273,9 @@ export function AppShell({
               </Link>
               <Link
                 href="/guidelines"
-                className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
+                className={`inline-flex items-center gap-1.5 px-3.5 min-h-[36px] rounded-full text-[13.5px] font-medium transition ${
                   isGuidelines
-                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    ? 'bg-[#E6F3EE] text-[#2B5446] dark:bg-[#22332C] dark:text-[#CBE6DA]'
                     : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
@@ -284,9 +284,9 @@ export function AppShell({
               </Link>
               <Link
                 href="/akt"
-                className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
+                className={`inline-flex items-center gap-1.5 px-3.5 min-h-[36px] rounded-full text-[13.5px] font-medium transition ${
                   isAkt
-                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    ? 'bg-[#E6F3EE] text-[#2B5446] dark:bg-[#22332C] dark:text-[#CBE6DA]'
                     : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >

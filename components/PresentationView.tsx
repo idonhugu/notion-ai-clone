@@ -28,6 +28,9 @@ import {
   ClipboardList,
   Layers,
   Hash,
+  BookMarked,
+  GitBranch,
+  History,
 } from 'lucide-react';
 import { Document } from '@/lib/types';
 import { parsePresentation, extractDosePills } from '@/lib/presentationParser';
@@ -101,6 +104,47 @@ function CopyButton({
   );
 }
 
+const CITATION_REGEX = /(\[(?:NICE\s+[A-Z0-9–-]+|BNF(?:\s+for\s+Children)?|BAD|PCDS|RCOG|FSRH|UKHSA|SIGN|BTS(?:\/NICE\/SIGN)?|BSG|BASHH|BSR|ESC|RCGP|MHRA|Personal\s*\/\s*Conference\s*Note|Conference\s*Pearl|[^[\]]{2,32}(?:\s+Conference|\s+Guidelines?))\])/g;
+
+function getCitationPillClass(rawTag: string): string {
+  const inner = rawTag.toLowerCase();
+  if (inner.includes('personal') || inner.includes('conference')) {
+    return 'bg-[#EDE8F8] text-[#4E3F73] border-[#D8CEEE] dark:bg-[#2C263B] dark:text-[#DFD7F5] dark:border-[#463C5E]';
+  }
+  if (inner.includes('ng12')) {
+    return 'bg-[#F8E1E7] text-[#7A3446] border-[#EAC6D0] dark:bg-[#3A252B] dark:text-[#F4CFD9] dark:border-[#57353F]';
+  }
+  if (inner.includes('bnf')) {
+    return 'bg-[#E3F2EC] text-[#2B5446] border-[#CBE4DA] dark:bg-[#22332C] dark:text-[#98C7B4] dark:border-[#355246]';
+  }
+  return 'bg-[#F1F6F3] text-[#424D49] border-[#DCE7E2] dark:bg-[#222C28] dark:text-[#A3B3AC] dark:border-[#2F3D37]';
+}
+
+function CitedText({ text }: { text: string }) {
+  if (!text || !text.includes('[')) return <>{text}</>;
+  const parts = text.split(CITATION_REGEX);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 1 && part.startsWith('[') && part.endsWith(']')) {
+          const label = part.slice(1, -1).trim();
+          return (
+            <span
+              key={i}
+              className={`inline-flex items-center px-1.5 py-0.2 rounded-full border text-[10.5px] font-medium leading-[1.45] whitespace-nowrap align-middle ml-1 ${getCitationPillClass(
+                label
+              )}`}
+            >
+              {label}
+            </span>
+          );
+        }
+        return <React.Fragment key={i}>{part}</React.Fragment>;
+      })}
+    </>
+  );
+}
+
 function AccordionCard({
   title,
   subtitle,
@@ -111,7 +155,7 @@ function AccordionCard({
 }: {
   title: string;
   subtitle?: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   defaultOpen?: boolean;
   badge?: string | number;
   children: React.ReactNode;
@@ -119,15 +163,15 @@ function AccordionCard({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <section className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm overflow-hidden">
+    <section className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="w-full px-4 sm:px-5 py-3.5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition"
+        className="w-full px-4 sm:px-5 py-3.5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-[#F3F8F5]/70 dark:hover:bg-[#222C28]/60 transition"
         aria-expanded={open}
       >
         <div className="flex items-center gap-3 min-w-0">
           <span className="w-9 h-9 rounded-lg bg-[#E6F3EE] dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0">
-            <Icon className="w-[18px] h-[18px]" />
+            <Icon className="w-[18px] h-[18px]" strokeWidth={1.75} />
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -383,20 +427,20 @@ export function PresentationView({
       {/* PINNED RED FLAGS / 2WW ALERT CARD (BOTH MODES) */}
       {parsed.redFlags.length > 0 && (
         <section
-          className="bg-red-50 dark:bg-red-950/35 border border-red-200/80 dark:border-red-900/60 border-l-4 border-l-red-500 rounded-xl p-4 sm:p-5 shadow-sm"
+          className="bg-[#FDF2F4] dark:bg-[#2E1E22] border border-[#F0D6DC] dark:border-[#4B2F37] border-l-[3px] border-l-[#C97B92] rounded-2xl p-4 sm:p-5 shadow-[0_2px_12px_rgba(42,51,48,0.04)]"
           aria-label="Red Flags and 2WW Criteria"
         >
           <div className="flex items-center gap-2 mb-2.5">
-            <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0" />
-            <h2 className="text-[14.5px] font-bold text-red-900 dark:text-red-200 tracking-tight">
+            <AlertTriangle className="w-[18px] h-[18px] text-[#7A3446] dark:text-[#E8A5B8] flex-shrink-0" strokeWidth={1.75} />
+            <h2 className="text-[14.5px] font-bold text-[#7A3446] dark:text-[#F4CFD9] tracking-tight">
               Red Flags &amp; 2WW / Not to Miss
             </h2>
           </div>
-          <ul className="space-y-1.5 text-[14.5px] leading-relaxed text-red-950/90 dark:text-red-100/90">
+          <ul className="space-y-1.5 text-[14.5px] leading-relaxed text-[#4F2530] dark:text-[#F3DCE2]">
             {parsed.redFlags.map((flag, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-2.5 flex-shrink-0" />
-                <span>{flag}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C97B92] mt-2.5 flex-shrink-0" />
+                <span><CitedText text={flag} /></span>
               </li>
             ))}
           </ul>
@@ -477,14 +521,15 @@ export function PresentationView({
             <div className="space-y-4 pt-1">
               {parsed.history.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                  <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                    <History className="w-3.5 h-3.5" strokeWidth={1.75} />
                     History
                   </h4>
-                  <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
+                  <ul className="space-y-2 text-[15px] text-[#2A3330] dark:text-[#E8EFEC]">
                     {parsed.history.map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400 mt-2.5 flex-shrink-0" />
-                        <span>{item}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#7FAF9B] mt-2.5 flex-shrink-0" />
+                        <span><CitedText text={item} /></span>
                       </li>
                     ))}
                   </ul>
@@ -492,15 +537,16 @@ export function PresentationView({
               )}
 
               {parsed.examination.length > 0 && (
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800/70">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                <div className="pt-3 border-t border-[#EDF3F0] dark:border-[#26312D]">
+                  <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                    <Stethoscope className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Examination
                   </h4>
-                  <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
+                  <ul className="space-y-2 text-[15px] text-[#2A3330] dark:text-[#E8EFEC]">
                     {parsed.examination.map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#E0F0FA]/800 mt-2.5 flex-shrink-0" />
-                        <span>{item}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#6EA4C9] mt-2.5 flex-shrink-0" />
+                        <span><CitedText text={item} /></span>
                       </li>
                     ))}
                   </ul>
@@ -508,15 +554,16 @@ export function PresentationView({
               )}
 
               {parsed.investigations.length > 0 && (
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800/70">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                <div className="pt-3 border-t border-[#EDF3F0] dark:border-[#26312D]">
+                  <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                    <FlaskConical className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Investigations
                   </h4>
-                  <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
+                  <ul className="space-y-2 text-[15px] text-[#2A3330] dark:text-[#E8EFEC]">
                     {parsed.investigations.map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#EDE8F8]/800 mt-2.5 flex-shrink-0" />
-                        <span>{item}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#8D7BC0] mt-2.5 flex-shrink-0" />
+                        <span><CitedText text={item} /></span>
                       </li>
                     ))}
                   </ul>
@@ -524,17 +571,18 @@ export function PresentationView({
               )}
 
               {parsed.differentials.length > 0 && (
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800/70">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                <div className="pt-3 border-t border-[#EDF3F0] dark:border-[#26312D]">
+                  <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
+                    <GitBranch className="w-3.5 h-3.5" strokeWidth={1.75} />
                     Differentials
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {parsed.differentials.map((ddx, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1.5 rounded-lg text-[13.5px] bg-slate-50 dark:bg-slate-800/70 border border-[#DCE7E2] dark:border-[#2C3833] text-slate-700 dark:text-slate-200"
+                        className="px-3 py-1.5 rounded-lg text-[13.5px] bg-[#F8FAF9] dark:bg-[#222C28] border border-[#E4EDE8] dark:border-[#2A3631] text-[#2A3330] dark:text-[#E8EFEC]"
                       >
-                        {ddx}
+                        <CitedText text={ddx} />
                       </span>
                     ))}
                   </div>
@@ -575,8 +623,8 @@ export function PresentationView({
                           <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-1">
                             Step {s.step} · {s.label}
                           </div>
-                          <p className="text-[15px] text-slate-800 dark:text-slate-100 leading-relaxed">
-                            {s.text}
+                          <p className="text-[15px] text-[#2A3330] dark:text-[#E8EFEC] leading-relaxed">
+                            <CitedText text={s.text} />
                           </p>
                           <DosePills doses={s.doses} />
                         </div>
@@ -603,8 +651,8 @@ export function PresentationView({
                     key={i}
                     className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60"
                   >
-                    <p className="text-[14.5px] text-slate-800 dark:text-slate-100 leading-relaxed">
-                      {item}
+                    <p className="text-[14.5px] text-[#2A3330] dark:text-[#E8EFEC] leading-relaxed">
+                      <CitedText text={item} />
                     </p>
                     <DosePills doses={extractDosePills(item)} />
                   </div>
@@ -620,7 +668,7 @@ export function PresentationView({
             </AccordionCard>
           )}
 
-          {/* Safety-Netting & Follow-Up */}
+          {/* Safety-Netting & Follow-Up Soft Baby-Blue Callout */}
           {(parsed.safetyNetting.length > 0 || parsed.followUp.length > 0) && (
             <AccordionCard
               title="Safety-Netting & Follow-Up"
@@ -628,32 +676,34 @@ export function PresentationView({
               icon={ShieldAlert}
               defaultOpen={false}
             >
-              <div className="space-y-4 pt-1">
+              <div className="space-y-3 pt-1">
                 {parsed.safetyNetting.length > 0 && (
-                  <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                  <div className="rounded-xl bg-[#F0F7FC] dark:bg-[#1C2A35] border border-[#D4E6F3] dark:border-[#2E4454] border-l-[3px] border-l-[#6EA4C9] p-4">
+                    <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2B5472] dark:text-[#9FCBE8] mb-2">
+                      <ShieldAlert className="w-3.5 h-3.5" strokeWidth={1.75} />
                       Safety-Netting
                     </h4>
-                    <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
+                    <ul className="space-y-2 text-[15px] text-[#2A3330] dark:text-[#E2EFF8]">
                       {parsed.safetyNetting.map((s, i) => (
                         <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FDF3D7]/800 mt-2.5 flex-shrink-0" />
-                          <span>{s}</span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#6EA4C9] mt-2.5 flex-shrink-0" />
+                          <span><CitedText text={s} /></span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
                 {parsed.followUp.length > 0 && (
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800/70">
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                  <div className="rounded-xl bg-[#F0F7FC] dark:bg-[#1C2A35] border border-[#D4E6F3] dark:border-[#2E4454] border-l-[3px] border-l-[#6EA4C9] p-4">
+                    <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2B5472] dark:text-[#9FCBE8] mb-2">
+                      <CalendarClock className="w-3.5 h-3.5" strokeWidth={1.75} />
                       Follow-Up
                     </h4>
-                    <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
+                    <ul className="space-y-2 text-[15px] text-[#2A3330] dark:text-[#E2EFF8]">
                       {parsed.followUp.map((f, i) => (
                         <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#3D6A58] mt-2.5 flex-shrink-0" />
-                          <span>{f}</span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#7FAF9B] mt-2.5 flex-shrink-0" />
+                          <span><CitedText text={f} /></span>
                         </li>
                       ))}
                     </ul>
@@ -672,11 +722,11 @@ export function PresentationView({
               defaultOpen={false}
               badge={parsed.referral.length}
             >
-              <ul className="space-y-2 pt-1 text-[15px] text-slate-800 dark:text-slate-200">
+              <ul className="space-y-2 pt-1 text-[15px] text-[#2A3330] dark:text-[#E8EFEC]">
                 {parsed.referral.map((r, i) => (
                   <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#F8E1E7]/800 mt-2.5 flex-shrink-0" />
-                    <span>{r}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C97B92] mt-2.5 flex-shrink-0" />
+                    <span><CitedText text={r} /></span>
                   </li>
                 ))}
               </ul>
@@ -701,8 +751,8 @@ export function PresentationView({
                     <ul className="space-y-2 text-[14.5px] text-slate-800 dark:text-slate-200">
                       {cs.items.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
-                          <span className="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2.5 flex-shrink-0" />
-                          <span>{item}</span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#7FAF9B] mt-2.5 flex-shrink-0" />
+                          <span><CitedText text={item} /></span>
                         </li>
                       ))}
                     </ul>
@@ -1051,6 +1101,16 @@ export function PresentationView({
             </section>
           )}
         </div>
+      )}
+
+      {/* Quiet Compact Sources Footer Strip */}
+      {parsed.sources && (
+        <footer className="mt-6 pt-3.5 border-t border-[#E4EDE8] dark:border-[#2A3631]">
+          <div className="flex items-start gap-2 text-[12px] text-[#5C6B66] dark:text-[#8E9F98] leading-relaxed">
+            <BookMarked className="w-3.5 h-3.5 mt-0.5 text-[#7FAF9B] flex-shrink-0" strokeWidth={1.75} />
+            <span>{parsed.sources}</span>
+          </div>
+        </footer>
       )}
     </div>
   );

@@ -326,11 +326,35 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
 
           <Link
             href="/akt"
-            className="inline-flex items-center gap-2.5 text-xs font-medium text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] transition"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] transition"
             title={`${masteryCounts.pct}% of presentations marked confident`}
           >
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <GraduationCap className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" />
+            {/* Tiny circular sage progress ring */}
+            <svg className="w-5 h-5 -rotate-90 flex-shrink-0" viewBox="0 0 20 20" aria-hidden="true">
+              <circle
+                cx="10"
+                cy="10"
+                r="7.5"
+                fill="none"
+                strokeWidth="2.5"
+                className="stroke-[#E6F3EE] dark:stroke-[#22332C]"
+              />
+              <circle
+                cx="10"
+                cy="10"
+                r="7.5"
+                fill="none"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 7.5}
+                strokeDashoffset={
+                  2 * Math.PI * 7.5 * (1 - Math.min(100, Math.max(0, masteryCounts.pct)) / 100)
+                }
+                className="stroke-[#7FAF9B] dark:stroke-[#8EC0AC] transition-all duration-300"
+              />
+            </svg>
+            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+              <GraduationCap className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
               <span>
                 AKT:{' '}
                 <strong className="font-semibold text-[#2A3330] dark:text-[#E8EFEC] tabular-nums">
@@ -339,27 +363,21 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                 confident
               </span>
             </span>
-            <span className="w-24 sm:w-28 h-2 rounded-full bg-[#E6F3EE] dark:bg-[#22332C] border border-[#DCE7E2] dark:border-[#30453C] overflow-hidden flex-shrink-0">
-              <span
-                className="block h-full rounded-full bg-[#7FAF9B] dark:bg-[#8EC0AC] transition-all duration-300"
-                style={{ width: `${Math.min(100, Math.max(0, masteryCounts.pct))}%` }}
-              />
-            </span>
           </Link>
         </div>
 
-        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#DCE7E2] dark:border-[#2C3833] -mx-3 px-3 sm:mx-0 sm:px-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-3 px-3 sm:mx-0 sm:px-0">
           <button
             onClick={() => setSelectedSpecialty('all')}
-            className={`relative flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] text-[13.5px] transition whitespace-nowrap border-b-2 -mb-px cursor-pointer ${
+            className={`relative flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full text-[13px] transition-all duration-150 whitespace-nowrap cursor-pointer ${
               selectedSpecialty === 'all'
-                ? 'border-[#7FAF9B] dark:border-[#8EC0AC] text-[#2A3330] dark:text-[#E8EFEC] font-semibold'
-                : 'border-transparent text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] font-medium'
+                ? 'bg-[#E6F3EE] dark:bg-[#22332C] text-[#2B5446] dark:text-[#CBE6DA] font-semibold border border-[#C4DDD3] dark:border-[#355246] shadow-[0_2px_8px_rgba(42,51,48,0.04)]'
+                : 'border border-transparent text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] font-medium'
             }`}
           >
             <SpecialtyGlyph specialtyId="all" className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" />
             <span>All</span>
-            <span className="text-[11.5px] text-[#6E7D77] dark:text-[#7D9189] font-normal ml-0.5">
+            <span className="text-[11.5px] opacity-70 font-normal ml-0.5">
               {presentations.length}
             </span>
           </button>
@@ -371,10 +389,10 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
               <button
                 key={spec.id}
                 onClick={() => setSelectedSpecialty(isActive ? 'all' : spec.id)}
-                className={`relative flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] text-[13.5px] transition whitespace-nowrap border-b-2 -mb-px cursor-pointer ${
+                className={`relative flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full text-[13px] transition-all duration-150 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? spec.activeTabClass
-                    : 'border-transparent text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] font-medium'
+                    ? `${spec.badgeClass} font-semibold border shadow-[0_2px_8px_rgba(42,51,48,0.04)]`
+                    : 'border border-transparent text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] font-medium'
                 }`}
               >
                 <SpecialtyGlyph
@@ -385,7 +403,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                 />
                 <span>{spec.label}</span>
                 {count > 0 && (
-                  <span className="text-[11.5px] text-[#6E7D77] dark:text-[#7D9189] font-normal ml-0.5">
+                  <span className="text-[11.5px] opacity-70 font-normal ml-0.5">
                     {count}
                   </span>
                 )}
