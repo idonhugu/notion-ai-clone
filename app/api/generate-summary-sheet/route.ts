@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
 
 const SUMMARY_MODEL = 'claude-sonnet-5-5';
-const MAX_VERCEL_SAFE_BYTES = 4.2 * 1024 * 1024; // stay safely inside Vercel's 4.5 MB body limit
+const MAX_VERCEL_SAFE_BYTES = 4.2 * 1024 * 1024;
 
 function getServerSupabase() {
   const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
@@ -47,15 +47,10 @@ function extractNotesPlainText(content: any[]): string {
       ? b.content.map((c: any) => (typeof c?.text === 'string' ? c.text : '')).join('').trim()
       : '';
     if (!text) continue;
-    if (b.type === 'heading') {
-      lines.push(`\n## ${text}`);
-    } else if (b.type === 'bulletListItem') {
-      lines.push(`- ${text}`);
-    } else if (b.type === 'quote') {
-      lines.push(`> ${text}`);
-    } else {
-      lines.push(text);
-    }
+    if (b.type === 'heading') lines.push(`\n## ${text}`);
+    else if (b.type === 'bulletListItem') lines.push(`- ${text}`);
+    else if (b.type === 'quote') lines.push(`> ${text}`);
+    else lines.push(text);
   }
   return lines.join('\n').trim();
 }
@@ -63,22 +58,17 @@ function extractNotesPlainText(content: any[]): string {
 function extractAndParseJson(rawText: string): any {
   const attempts: string[] = [];
   const trimmed = rawText.trim();
-
-  // 1. Direct parse
   attempts.push(trimmed);
 
-  // 2. Strip markdown code fences (```json ... ``` or ``` ... ```)
   const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  if (fenceMatch?.[1]) {
-    attempts.push(fenceMatch[1].trim());
-  }
+  if (fenceMatch?.[1]) attempts.push(fenceMatch[1].trim());
+
   const stripped = trimmed
     .replace(/^```(?:json)?\s*/i, '')
     .replace(/\s*```$/i, '')
     .trim();
   attempts.push(stripped);
 
-  // 3. Slice from first '{' to last '}'
   const firstBrace = stripped.indexOf('{');
   const lastBrace = stripped.lastIndexOf('}');
   if (firstBrace !== -1 && lastBrace > firstBrace) {
@@ -90,16 +80,17 @@ function extractAndParseJson(rawText: string): any {
     try {
       return JSON.parse(candidate);
     } catch {}
-    // Try removing trailing commas before } or ]
     try {
-      const noTrailingCommas = candidate.replace(/,(\s*[}\]])/g, '$1');
-      return JSON.parse(noTrailingCommas);
+      return JSON.parse(candidate.replace(/,(\s*[}\]])/g, '$1'));
     } catch {}
   }
 
-  // 4. Final salvage pass for truncated JSON: slice from first '{', strip trailing partial token, close open brackets/braces
+  // Salvage truncated JSON cleanly
   if (firstBrace !== -1) {
-    let partial = stripped.slice(firstBrace).replace(/,(\s*)$/, '').replace(/,\s*"[^"]*"?\s*:?\s*[^,}\]]*$/, '');
+    let partial = stripped
+      .slice(firstBrace)
+      .replace(/,(\s*)$/, '')
+      .replace(/,\s*"[^"]*"?\s*:?\s*[^,}\]]*$/, '');
     let inString = false;
     let escaped = false;
     const stack: string[] = [];
@@ -126,9 +117,7 @@ function extractAndParseJson(rawText: string): any {
     }
     if (inString) partial += '"';
     partial = partial.replace(/,(\s*)$/, '');
-    while (stack.length > 0) {
-      partial += stack.pop();
-    }
+    while (stack.length > 0) partial += stack.pop();
     partial = partial.replace(/,(\s*[}\]])/g, '$1');
     try {
       return JSON.parse(partial);
@@ -144,7 +133,6 @@ export async function GET(req: NextRequest) {
     if (!id) {
       return NextResponse.json({ error: 'Missing presentation id' }, { status: 400 });
     }
-
     const supabase = getServerSupabase();
     const { data, error } = await supabase
       .from('documents')
@@ -154,16 +142,13 @@ export async function GET(req: NextRequest) {
 
     if (error) {
       if (isMissingColumnError(error)) {
-        return NextResponse.json({
-          summary_sheet: null,
-          migrationRequired: true,
-        });
+        return NextResponse.json({ summary_sheet: null, migrationRequired: true });
       }
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
     return NextResponse.json({
-      summary_sheet: data?.summary_sheet || null,
+      summary_sheet: data?.summary_sheet ? normalizeSummarySheet(data.summary_sheet) : null,
       migrationRequired: false,
     });
   } catch (err: any) {
@@ -179,61 +164,69 @@ export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
     const presentationId = String(formData.get('presentationId') || '').trim();
-    const file = formData.get('file');
+    const maybeFile = formData.get('file');
+    const file = maybeFile instanceof File && maybeFile.size > 0 ? maybeFile : null;
 
     if (!presentationId) {
       return NextResponse.json({ error: 'Missing presentationId' }, { status: 400 });
     }
-    if (!(file instanceof File)) {
-      return NextResponse.json(
-        { error: 'Please attach a Red Whale GEMS image (.png, .jpg, .webp) or PDF.' },
-        { status: 400 }
-      );
-    }
-    if (file.size === 0 || file.size > SUMMARY_SHEET_MAX_BYTES) {
-      return NextResponse.json(
-        { error: 'File must be non-empty and under 20 MB.' },
-        { status: 400 }
-      );
-    }
-    if (file.size > MAX_VERCEL_SAFE_BYTES) {
-      return NextResponse.json(
-        {
-          error: `File is too large (${(file.size / (1024 * 1024)).toFixed(
-            1
-          )} MB). Please upload a smaller PDF or screenshot (max ~4.2 MB).`,
-        },
-        { status: 413 }
-      );
-    }
 
-    const lowerName = file.name.toLowerCase();
-    let mediaType: 'image/png' | 'image/jpeg' | 'image/webp' | 'application/pdf' | null = null;
-    if (file.type === 'application/pdf' || lowerName.endsWith('.pdf')) {
-      mediaType = 'application/pdf';
-    } else if (file.type === 'image/png' || lowerName.endsWith('.png')) {
-      mediaType = 'image/png';
-    } else if (
-      file.type === 'image/jpeg' ||
-      file.type === 'image/jpg' ||
-      lowerName.endsWith('.jpg') ||
-      lowerName.endsWith('.jpeg')
-    ) {
-      mediaType = 'image/jpeg';
-    } else if (file.type === 'image/webp' || lowerName.endsWith('.webp')) {
-      mediaType = 'image/webp';
-    }
+    let mediaBlock: any = null;
+    let mediaType = 'notes-only';
+    let fileBytes = 0;
 
-    if (!mediaType) {
-      return NextResponse.json(
-        { error: 'Unsupported file type. Upload a PNG, JPG, WEBP, or PDF file.' },
-        { status: 400 }
-      );
-    }
+    if (file) {
+      if (file.size > SUMMARY_SHEET_MAX_BYTES) {
+        return NextResponse.json(
+          { error: 'File must be under 20 MB.' },
+          { status: 400 }
+        );
+      }
+      if (file.size > MAX_VERCEL_SAFE_BYTES) {
+        return NextResponse.json(
+          {
+            error: `File is ${(file.size / (1024 * 1024)).toFixed(
+              1
+            )} MB (exceeds Vercel's ~4.5 MB limit). Upload a smaller image or screenshot.`,
+          },
+          { status: 413 }
+        );
+      }
 
-    // Read file strictly into transient memory — never persisted to disk or storage
-    const arrayBuffer = await file.arrayBuffer();
-    const base64Data = Buffer.from(arrayBuffer).toString('base64');
+      const lower = file.name.toLowerCase();
+      if (file.type === 'application/pdf' || lower.endsWith('.pdf')) {
+        mediaType = 'application/pdf';
+      } else if (file.type === 'image/png' || lower.endsWith('.png')) {
+        mediaType = 'image/png';
+      } else if (
+        file.type === 'image/jpeg' ||
+        file.type === 'image/jpg' ||
+        lower.endsWith('.jpg') ||
+        lower.endsWith('.jpeg')
+      ) {
+        mediaType = 'image/jpeg';
+      } else if (file.type === 'image/webp' || lower.endsWith('.webp')) {
+        mediaType = 'image/webp';
+      } else {
+        return NextResponse.json(
+          { error: 'Unsupported file type. Upload a PNG, JPG, WEBP, or PDF.' },
+          { status: 400 }
+        );
+      }
+
+      fileBytes = file.size;
+      const base64Data = Buffer.from(await file.arrayBuffer()).toString('base64');
+      mediaBlock =
+        mediaType === 'application/pdf'
+          ? {
+              type: 'document',
+              source: { type: 'base64', media_type: 'application/pdf', data: base64Data },
+            }
+          : {
+              type: 'image',
+              source: { type: 'base64', media_type: mediaType, data: base64Data },
+            };
+    }
 
     const tDbFetchStart = Date.now();
     const supabase = getServerSupabase();
@@ -254,57 +247,88 @@ export async function POST(req: NextRequest) {
     const existingNotes = extractNotesPlainText(doc.content || []).slice(0, 8000);
     const apiKey = getClaudeApiKey();
 
-    const promptText = `You are a senior UK GP building a concise, scannable, single-page Summary Sheet for "${doc.title}".
+    const promptText = `You are a senior UK GP designing a 1-page Red Whale GEMS-style visual Summary Sheet for "${doc.title}".
 
-Merge:
-1. The attached Red Whale GEMS sheet (extract its flowchart, cut-offs, doses, special groups, red flags).
-2. Existing notes below (fold in every unique pearl, dosing detail, and conference note).
+${
+  mediaBlock
+    ? 'Inputs: (1) Attached Red Whale GEMS sheet + (2) existing Supabase notes below. Merge and deduplicate BOTH into dynamic visual panels.'
+    : 'Input: Existing Supabase notes below. Distil into the sharpest dynamic visual panels using current UK guidance (NICE CKS / NICE NG / BNF / specialty societies).'
+}
 
-Rules:
-- Concise & crisp so it fits cleanly on one printable revision sheet:
-  * 2–4 assessment_cards (3–4 short bullets each)
-  * 3–5 examine_for items
-  * 3–6 flowchart_steps (tone: "sage" | "blue" | "butter" | "blush" | "lavender")
-  * 2–4 special_groups bullets
-  * 3–5 red_flags bullets
-  * 3–5 safety_netting_and_pearls bullets
-  * 2–5 short source labels (NO URLs, NO invented dates)
-- ZERO "Previous / Manual Notes" or "[Previous · ...]" tags.
-- Use brief inline tags only where helpful: [NICE CKS], [NICE NG12], [BNF], [BAD], [RCOG], [UKHSA], [Red Whale GEMS], [Personal / Conference Note].
-- Return ONLY valid JSON (no markdown fences, no commentary):
+Choose the BEST 3 to 5 panels in logical reading order from these 5 panel types:
+1. "assessment_grid": 3–5 compact side-by-side header cards + optional horizontal "examine_for" + right-hand "action_pill".
+2. "branching_flowchart": decision tree for diagnosis/triage (e.g. FeNO/spirometry, FIT/age split, wells score) with 2–4 nodes, short "branches" ("If yes"/"If no"/"If normal"), and vertical "outcome_bar" ("Confirmed"/"Refer 2WW").
+3. "stepwise_staircase": horizontal escalation flow (Step 1 → Step 2 → Step 3 → Refer) with optional 2-path "fork" (e.g. Adults vs Children, First-line vs Alternative).
+4. "severity_matrix": 3-column comparison ONLY when clinically relevant (e.g. acute exacerbations, cellulitis, dehydration, anaemia) with tiers "mild" | "severe" | "urgent".
+5. "pearls_strip": footer callouts with "special_groups", "red_flags", and "pearls" (ALWAYS include this panel last).
+
+STYLE RULES:
+- ULTRA-CONCISE telegraphic phrases — exact numbers, thresholds & UK BNF doses, NO paragraphs!
+- Weave in unique conference/personal pearls inline — ZERO "Previous / Manual Notes" or "[Previous · ...]" tags.
+- Use brief citation pills where helpful: [NICE CKS], [NICE NG12], [BNF], [BAD], [RCOG], [UKHSA], ${
+      mediaBlock ? '[Red Whale GEMS], ' : ''
+    }[Personal / Conference Note].
+- Allowed tones: "sage" | "butter" | "blush" | "blue" | "lavender".
+- NO URLs, NO invented publication dates.
+
+Return ONLY valid JSON matching this schema (no markdown fences, no commentary):
 {
-  "guideline_tag": "e.g. BTS/NICE/SIGN 2024 · NG245",
+  "guideline_tag": "Short UK tag e.g. NICE CKS · BNF / NG245",
   "title": "${doc.title}",
-  "assessment_cards": [{ "label": "Card Title", "points": ["Concise bullet [NICE CKS]"] }],
-  "examine_for": ["Focused bedside sign"],
-  "flowchart_steps": [{ "step": 1, "condition": "Node", "threshold": "Cut-off", "action": "Action [BNF]", "doses": ["Dose pill"], "outcome": "Outcome", "tone": "sage" }],
-  "special_groups": ["Pregnancy/paeds/renal caveat [BNF]"],
-  "red_flags": ["999 / same-day / 2WW [NICE NG12]"],
-  "safety_netting_and_pearls": ["Safety net & key pearl [Red Whale GEMS]"],
-  "sources": ["NICE CKS – ...", "BNF (...)", "Red Whale GEMS"]
+  "subtitle": "Ultra-short 1-line clinical tagline",
+  "panels": [
+    {
+      "type": "assessment_grid",
+      "title": "Assessment",
+      "cards": [{ "label": "Symptoms", "points": ["Telegraphic bullet [NICE CKS]"], "tone": "sage" }],
+      "examine_for": ["Sign 1", "Sign 2"],
+      "action_pill": "Short action"
+    },
+    {
+      "type": "branching_flowchart",
+      "title": "Diagnostic / Triage Pathway",
+      "nodes": [{
+        "title": "Initial Test",
+        "threshold": "Cut-off",
+        "tone": "blue",
+        "branches": [
+          { "label": "If positive", "detail": "Short action [NICE CKS]", "tone": "sage" },
+          { "label": "If normal", "detail": "Next step", "tone": "butter" }
+        ],
+        "outcome_bar": { "label": "Confirmed", "tone": "sage" }
+      }]
+    },
+    {
+      "type": "stepwise_staircase",
+      "title": "Stepwise Management",
+      "steps": [{ "step": 1, "label": "First-line", "action": "Short Rx [BNF]", "doses": ["Drug + dose"], "badge": "Review 4w", "tone": "sage" }],
+      "fork": { "title": "Alternative / Special Pathway", "paths": [{ "label": "Paeds / Alt", "items": ["Short item"], "tone": "lavender" }] }
+    },
+    {
+      "type": "severity_matrix",
+      "title": "Severity Assessment",
+      "columns": [
+        { "tier": "mild", "label": "Mild / Moderate", "criteria": ["..."], "observations": ["..."], "management": ["..."] },
+        { "tier": "severe", "label": "Severe", "criteria": ["..."], "observations": ["..."], "management": ["..."] },
+        { "tier": "urgent", "label": "Life-threatening / Urgent", "criteria": ["..."], "observations": ["..."], "management": ["..."] }
+      ]
+    },
+    {
+      "type": "pearls_strip",
+      "special_groups": ["Pregnancy/paeds/renal [BNF]"],
+      "red_flags": ["999 / 2WW [NICE NG12]"],
+      "pearls": ["Safety-net & key pearl"]
+    }
+  ],
+  "sources": ["NICE CKS – ...", "BNF (...)"${mediaBlock ? ', "Red Whale GEMS"' : ''}]
 }
 
 EXISTING NOTES:
-${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
+${existingNotes || '(None yet — build concisely from current UK guidance & attached sheet.)'}`;
 
-    const mediaBlock =
-      mediaType === 'application/pdf'
-        ? {
-            type: 'document',
-            source: {
-              type: 'base64',
-              media_type: 'application/pdf',
-              data: base64Data,
-            },
-          }
-        : {
-            type: 'image',
-            source: {
-              type: 'base64',
-              media_type: mediaType,
-              data: base64Data,
-            },
-          };
+    const contentBlocks: any[] = mediaBlock
+      ? [mediaBlock, { type: 'text', text: promptText }]
+      : [{ type: 'text', text: promptText }];
 
     const tClaudeStart = Date.now();
     const claudeRes = await fetch('https://api.anthropic.com/v1/messages', {
@@ -316,16 +340,9 @@ ${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
       },
       body: JSON.stringify({
         model: SUMMARY_MODEL,
-        max_tokens: 3500,
-        output_config: {
-          effort: 'low',
-        },
-        messages: [
-          {
-            role: 'user',
-            content: [mediaBlock, { type: 'text', text: promptText }],
-          },
-        ],
+        max_tokens: 3800,
+        output_config: { effort: 'low' },
+        messages: [{ role: 'user', content: contentBlocks }],
       }),
     });
     const claudeMs = Date.now() - tClaudeStart;
@@ -354,7 +371,6 @@ ${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
       .trim();
 
     const parsed = extractAndParseJson(rawText);
-
     if (!parsed || typeof parsed !== 'object') {
       const snippet = rawText.slice(0, 260).replace(/\s+/g, ' ');
       console.error('[generate-summary-sheet] JSON parse failed', {
@@ -368,8 +384,8 @@ ${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
         {
           error:
             stopReason === 'max_tokens'
-              ? 'Claude response was truncated (hit max_tokens). Try a tighter crop of the Red Whale sheet.'
-              : `Could not parse structured Summary Sheet JSON (stop_reason=${stopReason}, types=${blockTypes}, len=${rawText.length}). Preview: "${snippet}"`,
+              ? 'Claude output hit max_tokens. Try refreshing or cropping the uploaded sheet.'
+              : `Could not parse Summary Sheet JSON (stop_reason=${stopReason}, types=${blockTypes}). Preview: "${snippet}"`,
           stop_reason: stopReason,
         },
         { status: 500 }
@@ -377,6 +393,12 @@ ${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
     }
 
     const summarySheet = normalizeSummarySheet(parsed);
+    if (summarySheet.panels.length === 0) {
+      return NextResponse.json(
+        { error: 'Summary Sheet returned no usable visual panels. Please retry.' },
+        { status: 500 }
+      );
+    }
 
     const tDbSaveStart = Date.now();
     const { error: saveErr } = await supabase
@@ -392,7 +414,8 @@ ${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
     console.log('[generate-summary-sheet] timing', {
       presentationId,
       mediaType,
-      fileBytes: file.size,
+      fileBytes,
+      panels: summarySheet.panels.map((p) => p.type),
       dbFetchMs,
       claudeMs,
       dbSaveMs,
@@ -407,7 +430,7 @@ ${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
         return NextResponse.json(
           {
             error:
-              'Database column `summary_sheet` is missing. Run supabase/migrations/20261230_summary_sheets.sql in your Supabase SQL Editor, then click Generate again.',
+              'Database column `summary_sheet` is missing. Run supabase/migrations/20261230_summary_sheets.sql in Supabase SQL Editor.',
             migrationRequired: true,
             summary_sheet: summarySheet,
           },
