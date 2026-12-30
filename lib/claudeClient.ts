@@ -72,7 +72,6 @@ export interface ClaudeCallParams {
   system?: string;
   messages: ClaudeMessageParam[];
   maxTokens?: number;
-  temperature?: number;
 }
 
 /**

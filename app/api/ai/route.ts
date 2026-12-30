@@ -761,7 +761,6 @@ Return strictly a valid JSON object matching this schema. Do NOT include markdow
             system: matchSystemPrompt,
             messages: claudeMessages,
             maxTokens: 3500,
-            temperature: 0.1,
           });
 
           // 4.5s race ensures the response finishes well before Vercel's 10s gateway timeout
@@ -1626,7 +1625,6 @@ ${includeSources && attachedBundleText ? sourcesInstruction : ''}`;
           model: targetClaudeModel,
           system: systemInstruction,
           messages: [{ role: 'user', content: claudeContentParts }],
-          temperature: 0.7,
         });
 
         return new Response(claudeStream, {
