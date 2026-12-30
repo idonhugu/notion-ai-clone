@@ -11,22 +11,20 @@ import {
   Smartphone,
   ShieldAlert,
   FileText,
-  RotateCcw,
   Loader2,
-  Stethoscope,
   BookOpen,
   Monitor,
   Maximize2,
   Minimize2,
   Send,
-  HelpCircle,
   CheckCircle2,
+  Lightbulb,
 } from 'lucide-react';
 import {
   PATIENT_EXPLAINER_TOPICS,
   PatientExplainerTopic,
 } from '@/lib/patientExplainers';
-import { PatientDiagram } from './PatientDiagrams';
+import { PatientVisualAid } from './PatientVisualAid';
 
 interface PatientExplainerModalProps {
   isOpen: boolean;
@@ -40,34 +38,39 @@ interface PatientExplainerModalProps {
 const PRESET_AI_PROMPTS = [
   {
     label: 'Statins with Normal Cholesterol',
-    prompt: 'Explain to a patient why they should take a statin for cardiovascular risk reduction / plaque fireproofing even if their cholesterol numbers are normal.',
+    prompt:
+      'Explain to a patient why they should take a statin for cardiovascular risk reduction / plaque fireproofing even if their cholesterol numbers are normal.',
   },
   {
-    label: 'Frozen Shoulder (Adhesive Capsulitis)',
-    prompt: 'Explain the 3 phases of frozen shoulder (freezing, frozen, thawing) and why exercises hurt initially but are crucial for capsule stretching.',
+    label: 'Frozen Shoulder',
+    prompt:
+      'Explain the 3 phases of frozen shoulder (freezing, frozen, thawing) and why exercises hurt initially but are crucial for capsule stretching.',
   },
   {
-    label: 'HRT Patches & Blood Clot Safety',
-    prompt: 'Explain how transdermal estrogen (patches/gel) bypasses the liver and does not increase blood clot risk compared to older oral tablets.',
+    label: 'HRT Patches & Clot Safety',
+    prompt:
+      'Explain how transdermal estrogen (patches/gel) bypasses the liver and does not increase blood clot risk compared to older oral tablets.',
   },
   {
-    label: 'Acid Reflux & PPI Stomach Healing',
-    prompt: 'Explain why stomach acid splashing into the esophagus causes heartburn, and how a 4-8 week course of omeprazole lets the lining heal like a blister healing.',
+    label: 'Acid Reflux & PPI Healing',
+    prompt:
+      'Explain why stomach acid splashing into the esophagus causes heartburn, and how a 4-8 week course of omeprazole lets the lining heal.',
   },
   {
     label: 'Inner Ear Crystals (BPPV)',
-    prompt: 'Explain BPPV: how microscopic calcium crystals dislodge into balance canals, causing brief spinning when turning in bed, and how the Epley manoeuvre rolls them back.',
+    prompt:
+      'Explain BPPV: how microscopic calcium crystals dislodge into balance canals, causing brief spinning when turning in bed, and how the Epley manoeuvre rolls them back.',
   },
   {
-    label: 'Subclinical Hypothyroidism Watchful Waiting',
-    prompt: 'Explain why slightly raised TSH with normal T4 often self-corrects and why repeating blood tests in 3 months is safer than rushing into lifelong thyroxine tablets.',
+    label: 'Subclinical Hypothyroidism',
+    prompt:
+      'Explain why slightly raised TSH with normal T4 often self-corrects and why repeating blood tests in 3 months is safer than rushing into lifelong thyroxine tablets.',
   },
 ];
 
 export function PatientExplainerModal({
   isOpen,
   onClose,
-  currentDocId,
   currentDocTitle = '',
   currentDocContext = '',
   onInsertIntoPage,
@@ -78,12 +81,10 @@ export function PatientExplainerModal({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
-  // Copy states
   const [copiedSmsId, setCopiedSmsId] = useState<string | null>(null);
   const [copiedNoteId, setCopiedNoteId] = useState<string | null>(null);
   const [insertedId, setInsertedId] = useState<string | null>(null);
 
-  // AI custom explainer generator states
   const [aiPrompt, setAiPrompt] = useState<string>('');
   const [isAiGenerating, setIsAiGenerating] = useState<boolean>(false);
   const [aiStreamedOutput, setAiStreamedOutput] = useState<string>('');
@@ -91,22 +92,17 @@ export function PatientExplainerModal({
   const abortControllerRef = useRef<AbortController | null>(null);
   const aiOutputRef = useRef<HTMLDivElement>(null);
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
-        if (isFullscreen) {
-          setIsFullscreen(false);
-        } else {
-          onClose();
-        }
+        if (isFullscreen) setIsFullscreen(false);
+        else onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, isFullscreen, onClose]);
 
-  // Contextual matching: if current document title matches a topic, select it
   useEffect(() => {
     if (isOpen && currentDocTitle) {
       const lower = currentDocTitle.toLowerCase();
@@ -120,13 +116,10 @@ export function PatientExplainerModal({
           (t.id.includes('eczema') && lower.includes('eczema')) ||
           (t.id.includes('asthma') && lower.includes('asthma'))
       );
-      if (match) {
-        setSelectedTopicId(match.id);
-      }
+      if (match) setSelectedTopicId(match.id);
     }
   }, [isOpen, currentDocTitle]);
 
-  // Filter topics
   const filteredTopics = useMemo(() => {
     let list = PATIENT_EXPLAINER_TOPICS;
     if (selectedCategory !== 'All') {
@@ -146,62 +139,53 @@ export function PatientExplainerModal({
     return list;
   }, [selectedCategory, searchQuery]);
 
-  const activeTopic = useMemo(() => {
-    return (
+  const activeTopic = useMemo(
+    () =>
       PATIENT_EXPLAINER_TOPICS.find((t) => t.id === selectedTopicId) ||
-      PATIENT_EXPLAINER_TOPICS[0]
-    );
-  }, [selectedTopicId]);
+      PATIENT_EXPLAINER_TOPICS[0],
+    [selectedTopicId]
+  );
 
-  const categories = useMemo(() => {
-    const set = new Set(PATIENT_EXPLAINER_TOPICS.map((t) => t.category));
-    return ['All', ...Array.from(set)];
-  }, []);
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(PATIENT_EXPLAINER_TOPICS.map((t) => t.category)))],
+    []
+  );
 
   const handleCopySms = (topic: PatientExplainerTopic) => {
-    if (typeof window !== 'undefined') {
-      navigator.clipboard.writeText(topic.smsSummary);
-      setCopiedSmsId(topic.id);
-      setTimeout(() => setCopiedSmsId(null), 2000);
-    }
+    navigator.clipboard.writeText(topic.smsSummary);
+    setCopiedSmsId(topic.id);
+    setTimeout(() => setCopiedSmsId(null), 2000);
   };
 
   const handleCopyNote = (topic: PatientExplainerTopic) => {
-    if (typeof window !== 'undefined') {
-      navigator.clipboard.writeText(topic.consultationNoteSnippet);
-      setCopiedNoteId(topic.id);
-      setTimeout(() => setCopiedNoteId(null), 2000);
-    }
+    navigator.clipboard.writeText(topic.consultationNoteSnippet);
+    setCopiedNoteId(topic.id);
+    setTimeout(() => setCopiedNoteId(null), 2000);
   };
 
   const handleInsertIntoDoc = (topic: PatientExplainerTopic) => {
     if (!onInsertIntoPage) return;
     const markdown = `
-> 🖥️ **Patient Visual Explainer Used in Consultation:**
+> **Patient Visual Explainer Used in Consultation:**
 > **Topic:** ${topic.title} (${topic.category})
 > **Lay Analogy:** "${topic.analogy.title}" — *${topic.analogy.tagline}*
 >
 > **Consultation Summary:**
 > ${topic.consultationNoteSnippet}
 >
-> 📱 *Patient SMS sent with verified NHS PIL: [${topic.pilTitle}](${topic.pilUrl})*
+> *Patient SMS sent with verified NHS PIL: [${topic.pilTitle}](${topic.pilUrl})*
 `;
     onInsertIntoPage(markdown);
     setInsertedId(topic.id);
     setTimeout(() => setInsertedId(null), 2500);
   };
 
-  // AI custom generator stream handler
   const handleGenerateCustomExplainer = async (promptToUse = aiPrompt) => {
     if (!promptToUse.trim() || isAiGenerating) return;
-
     setIsAiGenerating(true);
     setAiStreamedOutput('');
     setAiError(null);
-
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
+    abortControllerRef.current?.abort();
     abortControllerRef.current = new AbortController();
 
     try {
@@ -216,156 +200,141 @@ export function PatientExplainerModal({
         }),
         signal: abortControllerRef.current.signal,
       });
-
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
         throw new Error(errJson.error || `HTTP ${res.status} failed`);
       }
-
       const reader = res.body?.getReader();
       if (!reader) throw new Error('No streaming response body');
-
       const decoder = new TextDecoder();
       let accumulated = '';
-
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
-        const chunk = decoder.decode(value, { stream: true });
-        accumulated += chunk;
+        accumulated += decoder.decode(value, { stream: true });
         setAiStreamedOutput(accumulated);
-
-        if (aiOutputRef.current) {
-          aiOutputRef.current.scrollTop = aiOutputRef.current.scrollHeight;
-        }
+        if (aiOutputRef.current) aiOutputRef.current.scrollTop = aiOutputRef.current.scrollHeight;
       }
     } catch (err: any) {
       if (err.name === 'AbortError') return;
-      console.error('Custom explainer generation error:', err);
       setAiError(err.message || 'Failed to generate visual explainer.');
     } finally {
       setIsAiGenerating(false);
     }
   };
 
-  // All hooks must execute unconditionally before early return
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 bg-[#2A3330]/25 dark:bg-black/70 backdrop-blur-md animate-in fade-in duration-150">
       <div
         className={`relative w-full ${
           isFullscreen
             ? 'h-screen max-h-screen rounded-none'
-            : 'max-w-6xl h-[94vh] max-h-[920px] rounded-2xl'
-        } bg-white dark:bg-[#1a1a1a] shadow-lg border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden text-neutral-900 dark:text-neutral-100 font-sans transition-all`}
+            : 'max-w-6xl h-[94vh] max-h-[940px] rounded-2xl'
+        } bg-[#F8FAF9] dark:bg-[#141A18] shadow-[0_24px_70px_rgba(42,51,48,0.18)] border border-[#DCE7E2] dark:border-[#2C3833] flex flex-col overflow-hidden text-[#2A3330] dark:text-[#E8EFEC] font-sans transition-all`}
       >
-        {/* MODAL HEADER */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center shrink-0">
-              <Monitor className="w-4 h-4" />
+        {/* HEADER */}
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#E4EDE8] dark:border-[#2A3631] bg-white/90 dark:bg-[#18201D]/90 backdrop-blur-md shrink-0 gap-2">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C4DDD3] dark:border-[#355246] text-[#3D6A58] dark:text-[#98C7B4] flex items-center justify-center shrink-0">
+              <Monitor className="w-4 h-4" strokeWidth={1.75} />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100">
-                  Patient Visual Explainer Mode
+                <h2 className="font-display text-sm sm:text-base font-bold text-[#2A3330] dark:text-[#E8EFEC] truncate">
+                  Patient Explainer
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60">
+                <span className="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#EDE8F8] dark:bg-[#2C263B] text-[#4E3F73] dark:text-[#DFD7F5] border border-[#D8CEEE] dark:border-[#463C5E]">
                   Turn the Screen
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/80 hidden xs:inline-flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  Claude Opus 5.5
-                </span>
               </div>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 hidden sm:block">
-                Clear lay analogies and high-resolution anatomical diagrams to explain pathology in 30 seconds.
+              <p className="text-[11.5px] text-[#5C6B66] dark:text-[#8E9F98] hidden sm:block">
+                Calm diagrams, live sketching &amp; plain-English explanations for clinic
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* TABS SELECTOR */}
-            <div className="flex items-center p-0.5 bg-neutral-200/60 dark:bg-neutral-800 rounded-lg text-xs font-semibold">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center p-1 bg-[#E6F3EE]/80 dark:bg-[#222C28] border border-[#D3E4DC] dark:border-[#2F3D37] rounded-full text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setActiveTab('catalog')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition cursor-pointer ${
                   activeTab === 'catalog'
-                    ? 'bg-white dark:bg-[#252525] text-neutral-900 dark:text-neutral-100 shadow-2xs'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
+                    ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-xs'
+                    : 'text-[#5C6B66] dark:text-[#8E9F98] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
-                <BookOpen className="w-3.5 h-3.5 text-purple-500" />
-                <span>Show Patient ({PATIENT_EXPLAINER_TOPICS.length})</span>
+                <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span className="hidden xs:inline">Topics ({PATIENT_EXPLAINER_TOPICS.length})</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('ai_generator')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition cursor-pointer ${
                   activeTab === 'ai_generator'
-                    ? 'bg-white dark:bg-[#252525] text-neutral-900 dark:text-neutral-100 shadow-2xs'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
+                    ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-xs'
+                    : 'text-[#5C6B66] dark:text-[#8E9F98] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Ask AI to Generate (Claude Opus)</span>
+                <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span className="hidden xs:inline">Custom AI</span>
               </button>
             </div>
 
-            {/* FULLSCREEN "TURN THE SCREEN" TOGGLE */}
             <button
               type="button"
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition"
-              title={isFullscreen ? 'Exit Fullscreen' : 'Turn Screen Fullscreen Mode'}
+              className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#5C6B66] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] transition cursor-pointer"
+              title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Turn the Screen'}
             >
-              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              {isFullscreen ? (
+                <Minimize2 className="w-4 h-4" strokeWidth={1.75} />
+              ) : (
+                <Maximize2 className="w-4 h-4" strokeWidth={1.75} />
+              )}
             </button>
 
-            {/* CLOSE BUTTON */}
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+              className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#5C6B66] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] transition cursor-pointer"
               title="Close (Esc)"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
           </div>
         </div>
 
-        {/* MODAL BODY */}
+        {/* BODY */}
         <div className="flex-1 overflow-hidden flex flex-col md:flex-row">
           {activeTab === 'catalog' ? (
             <>
-              {/* TOPIC LIST SIDEBAR (Desktop Left, Mobile Collapsible) */}
-              <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 flex flex-col bg-neutral-50/50 dark:bg-[#161616] shrink-0">
-                {/* Search & Category Filter */}
-                <div className="p-3 border-b border-neutral-200/70 dark:border-neutral-800 space-y-2">
+              {/* SIDEBAR LIST */}
+              <aside className="w-full md:w-72 border-b md:border-b-0 md:border-r border-[#E4EDE8] dark:border-[#2A3631] flex flex-col bg-white/70 dark:bg-[#18201D] shrink-0">
+                <div className="p-3 border-b border-[#EDF3F0] dark:border-[#26312D] space-y-2">
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#7FAF9B]" />
                     <input
                       type="text"
-                      placeholder="Search condition or organ..."
+                      placeholder="Search condition..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs bg-white dark:bg-[#202020] border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-purple-500"
+                      className="w-full pl-8 pr-3 py-2 rounded-xl text-[13px] bg-[#F8FAF9] dark:bg-[#1C2421] border border-[#E4EDE8] dark:border-[#2A3631] text-[#2A3330] dark:text-[#E8EFEC] placeholder-[#7D8C87] focus:outline-none focus:border-[#7FAF9B]"
                     />
                   </div>
 
-                  {/* Category Pills */}
                   <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
                     {categories.map((cat) => (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => setSelectedCategory(cat)}
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition shrink-0 ${
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition shrink-0 cursor-pointer ${
                           selectedCategory === cat
-                            ? 'bg-purple-600 text-white'
-                            : 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-300 dark:hover:bg-neutral-700'
+                            ? 'bg-[#E6F3EE] dark:bg-[#22332C] text-[#2B5446] dark:text-[#CBE6DA] border border-[#C4DDD3] dark:border-[#355246] font-semibold'
+                            : 'text-[#5C6B66] dark:text-[#8E9F98] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] border border-transparent'
                         }`}
                       >
                         {cat}
@@ -374,175 +343,172 @@ export function PatientExplainerModal({
                   </div>
                 </div>
 
-                {/* Topics List */}
-                <div className="flex-1 overflow-y-auto overscroll-contain divide-y divide-neutral-100 dark:divide-neutral-800/60 max-h-48 md:max-h-full">
+                <div className="flex-1 overflow-y-auto overscroll-contain p-2 space-y-1 max-h-40 md:max-h-full">
                   {filteredTopics.map((topic) => {
                     const isSelected = topic.id === activeTopic.id;
                     return (
-                      <div
+                      <button
                         key={topic.id}
+                        type="button"
                         onClick={() => setSelectedTopicId(topic.id)}
-                        className={`p-3 cursor-pointer transition flex items-start gap-2.5 ${
+                        className={`w-full text-left px-3 py-2.5 rounded-xl transition cursor-pointer ${
                           isSelected
-                            ? 'bg-purple-50/80 dark:bg-purple-950/40 border-l-4 border-purple-600'
-                            : 'hover:bg-neutral-100/70 dark:hover:bg-neutral-800/40'
+                            ? 'bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C4DDD3] dark:border-[#355246]'
+                            : 'hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] border border-transparent'
                         }`}
                       >
-                        <span className="text-xl shrink-0 mt-0.5">{topic.icon}</span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <h4
-                              className={`text-xs font-bold truncate ${
-                                isSelected
-                                  ? 'text-purple-900 dark:text-purple-200'
-                                  : 'text-neutral-900 dark:text-neutral-100'
-                              }`}
-                            >
-                              {topic.title}
-                            </h4>
-                            <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-neutral-200/70 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 shrink-0">
-                              {topic.category}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-1 mt-0.5">
-                            {topic.analogy.tagline}
-                          </p>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-display text-[13.5px] font-semibold text-[#2A3330] dark:text-[#E8EFEC] truncate">
+                            {topic.title}
+                          </span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/80 dark:bg-[#141A18]/50 text-[#5C6B66] dark:text-[#8E9F98] shrink-0">
+                            {topic.category}
+                          </span>
                         </div>
-                      </div>
+                        <p className="text-[11.5px] text-[#5C6B66] dark:text-[#8E9F98] truncate mt-0.5">
+                          {topic.analogy.tagline}
+                        </p>
+                      </button>
                     );
                   })}
                 </div>
-              </div>
+              </aside>
 
-              {/* MAIN PATIENT-FACING DISPLAY STAGE */}
-              <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 bg-white dark:bg-[#1a1a1a]">
-                {/* Visual Explainer Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-100 dark:border-neutral-800">
+              {/* PATIENT-FACING STAGE */}
+              <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-7 space-y-6">
+                {/* Large Clean Heading + Action Buttons */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-2xl">{activeTopic.icon}</span>
-                      <h1 className="text-lg sm:text-2xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
-                        {activeTopic.title}
-                      </h1>
-                    </div>
-                    <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+                    <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-[#E6F3EE] dark:bg-[#22332C] text-[#2B5446] dark:text-[#CBE6DA] border border-[#C4DDD3] dark:border-[#355246] mb-2">
+                      {activeTopic.category}
+                    </span>
+                    <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#2A3330] dark:text-[#E8EFEC] tracking-tight leading-tight">
+                      {activeTopic.title}
+                    </h1>
+                    <p className="text-[15px] sm:text-base text-[#424D49] dark:text-[#A3B3AC] mt-1">
                       {activeTopic.subtitle}
                     </p>
                   </div>
 
-                  {/* Fast Action Buttons Bar */}
                   <div className="flex items-center gap-2 shrink-0 flex-wrap">
                     <button
                       type="button"
                       onClick={() => handleCopySms(activeTopic)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition shadow-2xs"
-                      title="Copy ready-to-send SMS with NHS leaflet link"
+                      className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full text-xs font-semibold bg-[#E0F0FA] hover:bg-[#D2E8F6] dark:bg-[#1F2E39] text-[#2B5472] dark:text-[#CFE6F7] border border-[#CBE3F2] dark:border-[#32495A] transition cursor-pointer"
                     >
                       {copiedSmsId === activeTopic.id ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-3.5 h-3.5" />
                       ) : (
-                        <Smartphone className="w-3.5 h-3.5" />
+                        <Smartphone className="w-3.5 h-3.5" strokeWidth={1.75} />
                       )}
-                      <span>{copiedSmsId === activeTopic.id ? 'SMS Copied!' : 'Text to Patient'}</span>
+                      <span>{copiedSmsId === activeTopic.id ? 'SMS Copied' : 'Copy SMS'}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleCopyNote(activeTopic)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700 border border-neutral-200/80 dark:border-neutral-700 transition shadow-2xs"
-                      title="Copy consultation record note for EMIS / SystmOne"
+                      className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full text-xs font-semibold bg-white dark:bg-[#1C2421] text-[#2A3330] dark:text-[#E8EFEC] hover:border-[#7FAF9B] border border-[#DCE7E2] dark:border-[#2C3833] transition cursor-pointer"
                     >
                       {copiedNoteId === activeTopic.id ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-3.5 h-3.5 text-[#3D6A58]" />
                       ) : (
-                        <FileText className="w-3.5 h-3.5" />
+                        <FileText className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
                       )}
-                      <span>{copiedNoteId === activeTopic.id ? 'Note Copied!' : 'EHR Record'}</span>
+                      <span>{copiedNoteId === activeTopic.id ? 'Note Copied' : 'EHR Note'}</span>
                     </button>
 
                     {onInsertIntoPage && (
                       <button
                         type="button"
                         onClick={() => handleInsertIntoDoc(activeTopic)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white transition shadow-sm"
-                        title="Insert explainer entry into current consultation document"
+                        className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full text-xs font-semibold bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:text-[#E8EFEC] transition cursor-pointer"
                       >
                         {insertedId === activeTopic.id ? (
                           <Check className="w-3.5 h-3.5" />
                         ) : (
-                          <Send className="w-3.5 h-3.5" />
+                          <Send className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
                         )}
-                        <span>{insertedId === activeTopic.id ? 'Inserted!' : 'Insert to Note'}</span>
+                        <span>{insertedId === activeTopic.id ? 'Inserted' : 'Insert'}</span>
                       </button>
                     )}
                   </div>
                 </div>
 
-                {/* INTERACTIVE HIGH-RESOLUTION ANATOMICAL DIAGRAM */}
-                <div className="w-full">
-                  <PatientDiagram
-                    type={activeTopic.diagramType}
-                    isTurnScreenFullscreen={isFullscreen}
-                  />
-                </div>
+                {/* CLEAN VISUAL AID SLOT (UPLOAD REAL DIAGRAM OR DRAW/ANNOTATE) */}
+                <PatientVisualAid
+                  topicId={activeTopic.id}
+                  topicTitle={activeTopic.title}
+                  isFullscreen={isFullscreen}
+                />
 
-                {/* THE EVERYDAY ANALOGY CARD */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl">{activeTopic.analogy.emoji}</span>
+                {/* EVERYDAY ANALOGY (BUTTERCREAM) */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#FDF3D7] dark:bg-[#362F1E] border border-[#EBDBAD] dark:border-[#52462B] space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <Lightbulb
+                      className="w-5 h-5 text-[#6E561C] dark:text-[#E8CE82] mt-0.5 shrink-0"
+                      strokeWidth={1.75}
+                    />
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold text-amber-900 dark:text-amber-200">
+                      <h3 className="font-display text-lg font-bold text-[#3F3212] dark:text-[#F5E5B8] leading-snug">
                         {activeTopic.analogy.title}
                       </h3>
-                      <p className="text-xs font-semibold text-amber-700 dark:text-amber-300/90">
+                      <p className="text-[14px] font-semibold text-[#6E561C] dark:text-[#E8CE82]">
                         {activeTopic.analogy.tagline}
                       </p>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed font-normal">
+                  <p className="text-[15.5px] sm:text-base text-[#3F3212] dark:text-[#F5E9C6] leading-relaxed pl-7">
                     {activeTopic.analogy.description}
                   </p>
                 </div>
 
-                {/* WHY INTUITIVE TREATMENT FAILS (THE ESSENTIAL GP TIME-SAVER) */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/50 space-y-2">
-                  <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-bold text-sm sm:text-base">
-                    <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0" />
-                    <span>Why {activeTopic.whyIntuitiveTreatmentFails.treatment} Won&apos;t Help Here:</span>
+                {/* WHY INTUITIVE TREATMENT WON'T HELP (BLUSH) */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#FDF2F4] dark:bg-[#2E1E22] border border-[#F0D6DC] dark:border-[#4B2F37] space-y-3">
+                  <div className="flex items-center gap-2 text-[#7A3446] dark:text-[#F4CFD9]">
+                    <ShieldAlert className="w-5 h-5 shrink-0" strokeWidth={1.75} />
+                    <h3 className="font-display text-base sm:text-lg font-bold">
+                      Why {activeTopic.whyIntuitiveTreatmentFails.treatment} Won&apos;t Help Here
+                    </h3>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <div className="p-3 rounded-xl bg-white/80 dark:bg-black/20 border border-rose-200/60 dark:border-rose-900/40 text-xs text-neutral-800 dark:text-neutral-200">
-                      <strong className="text-rose-700 dark:text-rose-400 block mb-1">
-                        Common Misconception:
-                      </strong>
-                      {activeTopic.whyIntuitiveTreatmentFails.misconception}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-4 rounded-xl bg-white/90 dark:bg-[#1C2421]/70 border border-[#F0D6DC] dark:border-[#4B2F37]">
+                      <div className="text-[12px] font-bold uppercase tracking-wider text-[#7A3446] dark:text-[#E8A5B8] mb-1">
+                        What often feels right
+                      </div>
+                      <p className="text-[14.5px] text-[#2A3330] dark:text-[#E8EFEC] leading-relaxed">
+                        {activeTopic.whyIntuitiveTreatmentFails.misconception}
+                      </p>
                     </div>
-                    <div className="p-3 rounded-xl bg-white/80 dark:bg-black/20 border border-rose-200/60 dark:border-rose-900/40 text-xs text-neutral-800 dark:text-neutral-200">
-                      <strong className="text-emerald-700 dark:text-emerald-400 block mb-1">
-                        Medical Reality:
-                      </strong>
-                      {activeTopic.whyIntuitiveTreatmentFails.medicalReality}
+                    <div className="p-4 rounded-xl bg-white/90 dark:bg-[#1C2421]/70 border border-[#C4DDD3] dark:border-[#355246]">
+                      <div className="text-[12px] font-bold uppercase tracking-wider text-[#2B5446] dark:text-[#98C7B4] mb-1">
+                        What actually works
+                      </div>
+                      <p className="text-[14.5px] text-[#2A3330] dark:text-[#E8EFEC] leading-relaxed">
+                        {activeTopic.whyIntuitiveTreatmentFails.medicalReality}
+                      </p>
                     </div>
                   </div>
                 </div>
 
-                {/* WHAT YOU CAN DO AT HOME (ACTION PLAN) */}
-                <div className="space-y-2.5">
-                  <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>What You Can Do at Home (Action Plan):</span>
+                {/* HOME ACTION PLAN (SAGE) */}
+                <div className="space-y-3">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-[#2A3330] dark:text-[#E8EFEC] flex items-center gap-2">
+                    <CheckCircle2
+                      className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4]"
+                      strokeWidth={1.75}
+                    />
+                    <span>What You Can Do at Home</span>
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {activeTopic.homeActionPlan.map((action, i) => (
                       <div
                         key={i}
-                        className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-[#202020] space-y-1"
+                        className="p-4 rounded-2xl bg-[#E6F3EE]/60 dark:bg-[#22332C]/80 border border-[#C4DDD3] dark:border-[#355246] space-y-1.5"
                       >
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-100">
-                          <span className="text-base">{action.icon}</span>
-                          <span>{action.title}</span>
+                        <div className="font-display text-[15px] font-bold text-[#2B5446] dark:text-[#CBE6DA]">
+                          {i + 1}. {action.title}
                         </div>
-                        <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-snug">
+                        <p className="text-[14px] text-[#2A3330] dark:text-[#E8EFEC] leading-relaxed">
                           {action.detail}
                         </p>
                       </div>
@@ -550,114 +516,109 @@ export function PatientExplainerModal({
                   </div>
                 </div>
 
-                {/* SAFETY NETTING (WHEN TO SEEK URGENT HELP) */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1f1f1f] border border-slate-200 dark:border-slate-800 space-y-1.5">
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                    <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
-                    <span>When to Seek Urgent Medical Help (Safety Netting):</span>
+                {/* SAFETY NETTING (BABY BLUE) */}
+                <div className="p-5 rounded-2xl bg-[#F0F7FC] dark:bg-[#1C2A35] border border-[#D4E6F3] dark:border-[#2E4454] border-l-[3px] border-l-[#6EA4C9] space-y-2">
+                  <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#2B5472] dark:text-[#9FCBE8] flex items-center gap-1.5">
+                    <ShieldAlert className="w-4 h-4" strokeWidth={1.75} />
+                    <span>When to Seek Urgent Help</span>
                   </h4>
-                  <ul className="text-xs text-slate-600 dark:text-slate-400 space-y-1 list-disc pl-5">
+                  <ul className="text-[15px] text-[#2A3330] dark:text-[#E2EFF8] space-y-1.5 leading-relaxed">
                     {activeTopic.safetyNetting.map((warning, wIdx) => (
-                      <li key={wIdx}>{warning}</li>
+                      <li key={wIdx} className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#6EA4C9] mt-2.5 shrink-0" />
+                        <span>{warning}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* VERIFIED NHS LEAFLET FOOTER */}
-                <div className="pt-2 flex items-center justify-between text-xs text-neutral-500 border-t border-neutral-100 dark:border-neutral-800">
+                {/* LEAFLET FOOTER */}
+                <div className="pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6B66] dark:text-[#8E9F98] border-t border-[#E4EDE8] dark:border-[#2A3631]">
                   <div className="flex items-center gap-1.5">
-                    <span>Verified UK Patient Leaflet:</span>
+                    <span>Verified UK Leaflet:</span>
                     <a
                       href={activeTopic.pilUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+                      className="font-semibold text-[#3D6A58] dark:text-[#98C7B4] hover:underline inline-flex items-center gap-1"
                     >
                       <span>{activeTopic.pilTitle}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <span className="text-[11px] text-neutral-400">
-                    Laksha&apos;s WorkSpace · Patient Explainer Engine
+                  <span className="text-[11.5px] text-[#6E7D77] dark:text-[#7D9189]">
+                    Laksha&apos;s GP Workplace
                   </span>
                 </div>
               </div>
             </>
           ) : (
-            /* TAB 2: ASK AI TO GENERATE BESPOKE PATIENT EXPLAINER */
-            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 bg-white dark:bg-[#1a1a1a]">
+            /* TAB 2: CUSTOM AI EXPLAINER */
+            <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7 space-y-5">
               <div>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-amber-500" />
-                  <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-neutral-100">
-                    Generate Bespoke Patient Visual Explainer with AI
+                  <Sparkles className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
+                  <h2 className="font-display text-lg font-bold text-[#2A3330] dark:text-[#E8EFEC]">
+                    Custom Patient Explainer
                   </h2>
                 </div>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  Type any pathology, medication question, or condition to generate a high-yield patient-facing lay analogy, home action plan, and SMS message.
+                <p className="text-[14px] text-[#424D49] dark:text-[#A3B3AC] mt-1">
+                  Describe any condition or medication question for a plain-English analogy, home plan, and SMS summary.
                 </p>
               </div>
 
-              {/* QUICK PROMPT PRESET CHIPS */}
-              <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
-                  Quick Clinical Presets:
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {PRESET_AI_PROMPTS.map((preset, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => {
-                        setAiPrompt(preset.prompt);
-                        handleGenerateCustomExplainer(preset.prompt);
-                      }}
-                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-neutral-100 dark:bg-neutral-800 hover:bg-purple-50 dark:hover:bg-purple-950/40 text-neutral-700 dark:text-neutral-300 hover:text-purple-700 dark:hover:text-purple-300 border border-neutral-200/70 dark:border-neutral-700 transition"
-                    >
-                      {preset.label}
-                    </button>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-1.5">
+                {PRESET_AI_PROMPTS.map((preset, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      setAiPrompt(preset.prompt);
+                      handleGenerateCustomExplainer(preset.prompt);
+                    }}
+                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-[#1C2421] hover:bg-[#E6F3EE] dark:hover:bg-[#22332C] text-[#2A3330] dark:text-[#E8EFEC] border border-[#DCE7E2] dark:border-[#2C3833] transition cursor-pointer"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
               </div>
 
-              {/* INPUT FORM */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <textarea
                   rows={3}
                   value={aiPrompt}
                   onChange={(e) => setAiPrompt(e.target.value)}
-                  placeholder="e.g. Explain why statins prevent heart attacks even when cholesterol is normal, or explain why we wait 48 hours for viral conjunctivitis..."
-                  className="w-full p-3 rounded-xl bg-neutral-50 dark:bg-[#202020] border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  placeholder="e.g. Explain why statins prevent heart attacks even when cholesterol is normal..."
+                  className="w-full p-3.5 rounded-2xl bg-white dark:bg-[#1C2421] border border-[#DCE7E2] dark:border-[#2C3833] text-[14.5px] text-[#2A3330] dark:text-[#E8EFEC] placeholder-[#7D8C87] focus:outline-none focus:border-[#7FAF9B]"
                 />
-
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-neutral-400">
-                    Powered by Claude Opus 5.5 clinical reasoning
+                  <span className="text-xs text-[#6E7D77] dark:text-[#7D9189]">
+                    Powered by Claude Opus 5.5
                   </span>
                   <div className="flex items-center gap-2">
                     {isAiGenerating && (
                       <button
                         type="button"
                         onClick={() => abortControllerRef.current?.abort()}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800"
+                        className="px-3 py-1.5 rounded-full text-xs font-semibold text-[#7A3446] bg-[#FDF2F4] border border-[#F0D6DC]"
                       >
-                        Stop Generating
+                        Stop
                       </button>
                     )}
                     <button
                       type="button"
                       disabled={isAiGenerating || !aiPrompt.trim()}
                       onClick={() => handleGenerateCustomExplainer()}
-                      className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white transition disabled:opacity-50 shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-4 min-h-[38px] rounded-full text-xs font-semibold bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:text-[#E8EFEC] transition disabled:opacity-50 cursor-pointer"
                     >
                       {isAiGenerating ? (
                         <>
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          <span>Generating Explainer...</span>
+                          <span>Generating...</span>
                         </>
                       ) : (
                         <>
-                          <Sparkles className="w-3.5 h-3.5" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
                           <span>Generate Explainer</span>
                         </>
                       )}
@@ -667,46 +628,40 @@ export function PatientExplainerModal({
               </div>
 
               {aiError && (
-                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 text-xs text-rose-700 dark:text-rose-300">
+                <div className="p-3 rounded-xl bg-[#FDF2F4] border border-[#F0D6DC] text-xs text-[#7A3446]">
                   {aiError}
                 </div>
               )}
 
-              {/* STREAMED OUTPUT STAGE */}
               {aiStreamedOutput && (
                 <div
                   ref={aiOutputRef}
-                  className="p-5 rounded-2xl bg-neutral-50/70 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-800 space-y-4 max-h-[460px] overflow-y-auto overscroll-contain"
+                  className="p-5 rounded-2xl bg-white dark:bg-[#1C2421] border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] space-y-4 max-h-[460px] overflow-y-auto overscroll-contain"
                 >
-                  <div className="flex items-center justify-between pb-3 border-b border-neutral-200/80 dark:border-neutral-800">
-                    <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
-                      Generated Patient-Facing Visual Explainer
+                  <div className="flex items-center justify-between pb-3 border-b border-[#EDF3F0] dark:border-[#26312D]">
+                    <span className="font-display text-xs font-bold text-[#2A3330] dark:text-[#E8EFEC]">
+                      Generated Patient Explainer
                     </span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => {
-                          navigator.clipboard.writeText(aiStreamedOutput);
-                        }}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 text-neutral-700 dark:text-neutral-200"
+                        onClick={() => navigator.clipboard.writeText(aiStreamedOutput)}
+                        className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F1F6F3] dark:bg-[#222C28] border border-[#DCE7E2] dark:border-[#2C3833] text-[#2A3330] dark:text-[#E8EFEC] cursor-pointer"
                       >
                         Copy All
                       </button>
                       {onInsertIntoPage && (
                         <button
                           type="button"
-                          onClick={() => {
-                            onInsertIntoPage(aiStreamedOutput);
-                          }}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-purple-600 text-white hover:bg-purple-700 shadow-2xs"
+                          onClick={() => onInsertIntoPage(aiStreamedOutput)}
+                          className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E6F3EE] border border-[#7FAF9B] text-[#2A3330] cursor-pointer"
                         >
-                          Insert to Consultation
+                          Insert
                         </button>
                       )}
                     </div>
                   </div>
-
-                  <div className="prose prose-sm dark:prose-invert max-w-none text-xs leading-relaxed whitespace-pre-wrap">
+                  <div className="text-[14.5px] leading-relaxed whitespace-pre-wrap text-[#2A3330] dark:text-[#E8EFEC]">
                     {aiStreamedOutput}
                   </div>
                 </div>
