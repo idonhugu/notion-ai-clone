@@ -41,6 +41,14 @@ export const EXTERNAL_GP_LINKS: ExternalGpLink[] = [
     tintClass: 'text-teal-700 bg-teal-50 dark:text-teal-300 dark:bg-teal-950/60',
   },
   {
+    id: 'red-whale',
+    label: 'Red Whale',
+    subtitle: 'GP Update handbooks & GEMS',
+    href: 'https://www.redwhale.co.uk/handbooks',
+    iconName: 'BookOpen',
+    tintClass: 'text-[#7A3446] bg-[#F8E1E7] dark:text-[#F4CFD9] dark:bg-[#3A252B]',
+  },
+  {
     id: 'claude',
     label: 'Claude',
     subtitle: 'Clinical AI assistant',

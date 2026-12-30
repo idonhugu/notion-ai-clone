@@ -566,6 +566,17 @@ export function PresentationView({
             <ExternalLink className="w-3.5 h-3.5" />
             Patient Explainer
           </button>
+          <a
+            href="https://www.redwhale.co.uk/handbooks"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-[#FDF2F4] dark:bg-[#2E1E22] border border-[#F0D6DC] dark:border-[#4B2F37] text-[#7A3446] dark:text-[#F4CFD9] hover:border-[#C97B92] transition"
+            title="Open Red Whale Handbooks in a new tab"
+          >
+            <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+            Red Whale
+            <ExternalLink className="w-3 h-3 opacity-70" strokeWidth={1.75} />
+          </a>
         </div>
       </header>
 
