@@ -391,11 +391,11 @@ export function AIChatSidecar({
         onClick={onClose}
       />
 
-      <aside className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 md:static md:sticky md:top-0 h-screen flex-shrink-0 bg-white dark:bg-[#1a1a1a] border-l border-neutral-200/80 dark:border-neutral-800 flex flex-col shadow-2xl transition-all duration-200 animate-in slide-in-from-right duration-200 relative">
+      <aside className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 h-screen md:sticky md:top-12 md:z-20 md:h-[calc(100vh-3rem)] flex-shrink-0 bg-white dark:bg-[#1a1a1a] border-l border-neutral-200/80 dark:border-neutral-800 flex flex-col shadow-lg transition-all duration-200 animate-in slide-in-from-right duration-200">
         {/* Header */}
         <div className="p-3.5 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between bg-[#fbfbfa] dark:bg-[#1f1f1f]">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shadow-xs">
+            <div className="w-6 h-6 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 flex items-center justify-center">
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <div>
@@ -553,7 +553,7 @@ export function AIChatSidecar({
         </div>
 
         {/* Messages Scroll Area */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-3.5">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3.5">
           {messages.map((msg) => {
             const isUser = msg.role === 'user';
             return (
@@ -763,7 +763,7 @@ export function AIChatSidecar({
         {/* Interactive Add Clinical Presentation Modal */}
         {isAddPresModalOpen && (
           <div className="absolute inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150">
-            <div className="w-full max-w-sm bg-white dark:bg-[#1e1e1e] rounded-2xl shadow-2xl border border-purple-200 dark:border-purple-800/80 p-4 space-y-3.5">
+            <div className="w-full max-w-sm bg-white dark:bg-[#1e1e1e] rounded-2xl shadow-lg border border-purple-200 dark:border-purple-800/80 p-4 space-y-3.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/80 text-purple-600 dark:text-purple-300 flex items-center justify-center shadow-xs">

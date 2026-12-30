@@ -222,7 +222,7 @@ export function KanbanBoard({
         <button
           onClick={handleAIGenerateTasks}
           disabled={isGeneratingAI}
-          className="self-start sm:self-auto flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-xs disabled:opacity-50 transition"
+          className="self-start sm:self-auto flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-xs disabled:opacity-50 transition"
         >
           {isGeneratingAI ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -329,7 +329,7 @@ export function KanbanBoard({
               )}
 
               {/* Column Cards */}
-              <div className="flex-1 space-y-2 overflow-y-auto">
+              <div className="flex-1 space-y-2 overflow-y-auto overscroll-contain">
                 {columnCards.length === 0 && !isInputActive && (
                   <div className="h-32 flex flex-col items-center justify-center text-center p-3 text-neutral-400 text-xs border border-dashed border-neutral-200 dark:border-neutral-800/80 rounded-xl">
                     <span>No cards yet</span>

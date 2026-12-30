@@ -75,7 +75,7 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1f1f1f] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden flex flex-col max-h-[88vh]">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1f1f1f] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden flex flex-col max-h-[88vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-neutral-200/80 dark:border-neutral-800 bg-[#fbfbfa] dark:bg-[#191919]">
           <div className="flex items-center gap-2 sm:gap-2.5">
@@ -101,7 +101,7 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-6">
+        <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4 sm:space-y-6">
           {sections.map((section, idx) => {
             const Icon = section.icon;
             return (

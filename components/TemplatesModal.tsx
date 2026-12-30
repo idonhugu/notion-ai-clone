@@ -328,7 +328,7 @@ export function TemplatesModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl h-[600px] max-h-[90vh] bg-white dark:bg-[#202020] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row overflow-hidden">
+      <div className="relative w-full max-w-4xl h-[600px] max-h-[90vh] bg-white dark:bg-[#202020] rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row overflow-hidden">
         {/* Left templates list */}
         <div className="w-full md:w-72 max-h-48 md:max-h-none border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 flex flex-col bg-[#fbfbfa] dark:bg-[#191919]">
           <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
@@ -346,7 +346,7 @@ export function TemplatesModal({
             </button>
           </div>
 
-          <div className="p-2 overflow-y-auto flex-1 space-y-1">
+          <div className="p-2 overflow-y-auto overscroll-contain flex-1 space-y-1">
             {NOTION_TEMPLATES.map((tmpl) => {
               const isSelected = selectedTemplate.id === tmpl.id;
               return (
@@ -389,7 +389,7 @@ export function TemplatesModal({
                   onApplyTemplate(selectedTemplate);
                   onClose();
                 }}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs shadow-md shadow-purple-600/20 transition"
+                className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs shadow-md transition"
               >
                 <span>Use this template</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export function TemplatesModal({
           </div>
 
           {/* Template preview content */}
-          <div className="flex-1 overflow-y-auto p-8 space-y-3 font-sans">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-8 space-y-3 font-sans">
             <div className="max-w-xl mx-auto space-y-4">
               <div className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
                 {selectedTemplate.blocks[0]?.content[0]?.text || selectedTemplate.title}
