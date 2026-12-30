@@ -58,26 +58,22 @@ function ExternalIcon({
  */
 export function QuickExternalLinksStrip() {
   return (
-    <section aria-label="Quick external GP links" className="flex items-center gap-2">
-      <span className="hidden md:inline-block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap flex-shrink-0 mr-0.5">
-        Quick Links
+    <section aria-label="Quick external GP links" className="flex items-center gap-2 pt-0.5">
+      <span className="hidden md:inline-block text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap flex-shrink-0 mr-1">
+        External
       </span>
-      <div className="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5">
+      <div className="flex-1 flex items-center gap-x-3.5 gap-y-1 overflow-x-auto no-scrollbar sm:flex-wrap -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5">
         {EXTERNAL_GP_LINKS.map((link) => (
           <a
             key={link.id}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex-shrink-0 inline-flex items-center gap-1.5 pl-1.5 pr-2.5 min-h-[38px] rounded-xl bg-white dark:bg-[#131C2E] border border-slate-200 dark:border-slate-800 shadow-xs hover:border-[#0F766E]/60 hover:text-[#0F766E] dark:hover:text-teal-300 text-[12.5px] font-medium text-slate-700 dark:text-slate-200 transition whitespace-nowrap"
+            className="group flex-shrink-0 inline-flex items-center gap-1.5 min-h-[34px] text-[12.5px] font-medium text-slate-500 dark:text-slate-400 hover:text-[#0F766E] dark:hover:text-teal-300 transition whitespace-nowrap"
           >
-            <span
-              className={`w-6 h-6 rounded-lg ${link.tintClass} inline-flex items-center justify-center flex-shrink-0`}
-            >
-              <ExternalIcon name={link.iconName} className="w-3.5 h-3.5" />
-            </span>
+            <ExternalIcon name={link.iconName} className="w-3.5 h-3.5 opacity-75 group-hover:opacity-100" />
             <span>{link.label}</span>
-            <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#0F766E] dark:group-hover:text-teal-400 transition-colors flex-shrink-0" />
+            <ExternalLink className="w-3 h-3 opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0" />
           </a>
         ))}
       </div>

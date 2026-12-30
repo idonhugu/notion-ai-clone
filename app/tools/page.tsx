@@ -13,6 +13,7 @@ import {
   FolderOpen,
   ChevronRight,
   Keyboard,
+  Lock,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { QuickExternalLinksGrid } from '@/components/QuickExternalLinks';
@@ -115,6 +116,30 @@ function ToolsContent({ documents }: { documents: Document[] }) {
           Shortcuts
         </button>
       </div>
+
+      {/* Private Trust Guidelines (BUZZ PDFs) Card */}
+      <Link
+        href="/guidelines"
+        className="group bg-white dark:bg-[#131C2E] rounded-xl border border-teal-200/80 dark:border-teal-800/70 shadow-sm hover:border-[#0F766E] hover:shadow-md transition p-4 sm:p-5 flex items-center gap-4"
+      >
+        <span className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 inline-flex items-center justify-center flex-shrink-0">
+          <Lock className="w-5 h-5" />
+        </span>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors">
+              Trust Guidelines
+            </h2>
+            <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+              Private
+            </span>
+          </div>
+          <p className="text-[13.5px] text-slate-600 dark:text-slate-400 mt-0.5">
+            Upload, tag &amp; browse hospital department PDFs (BUZZ) with ref codes &amp; signed-URL access
+          </p>
+        </div>
+        <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-[#0F766E] dark:group-hover:text-teal-400 flex-shrink-0" />
+      </Link>
 
       {/* Bento Grid of All 7 Clinical Tools */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">

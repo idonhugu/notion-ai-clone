@@ -43,6 +43,11 @@ export default async function proxy(request: NextRequest) {
     return await updateSession(request);
   }
 
+  // Private Trust Guidelines enforces real Supabase Auth + RLS (do not auto-set session cookie)
+  if (pathname.startsWith('/guidelines')) {
+    return await updateSession(request);
+  }
+
   // Seamless access: auto-authorize workspace session so mobile and other desktops visiting gp4me.vercel.app directly view the workspace
   if (!isAuthenticated) {
     if (pathname === '/login') {

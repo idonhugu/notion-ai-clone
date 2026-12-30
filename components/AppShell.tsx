@@ -16,6 +16,7 @@ import {
   ChevronDown,
   FileText,
   LogOut,
+  Lock,
 } from 'lucide-react';
 import { Document } from '@/lib/types';
 import { createClient } from '@/lib/supabase/client';
@@ -211,6 +212,7 @@ export function AppShell({
 
   const isHome = pathname === '/';
   const isTools = pathname === '/tools';
+  const isGuidelines = pathname === '/guidelines';
   const isAkt = pathname === '/akt';
 
   return (
@@ -263,6 +265,17 @@ export function AppShell({
               >
                 <Wrench className="w-4 h-4" />
                 Tools
+              </Link>
+              <Link
+                href="/guidelines"
+                className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
+                  isGuidelines
+                    ? 'bg-teal-50 text-[#0F766E] dark:bg-teal-950/60 dark:text-teal-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Lock className="w-3.5 h-3.5" />
+                Trust Guidelines
               </Link>
               <Link
                 href="/akt"
