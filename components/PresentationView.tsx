@@ -46,6 +46,8 @@ import {
 } from '@/lib/clinicalTaxonomy';
 import { SpecialtyIconBox } from './SpecialtyIcon';
 import { AktPearlsCard } from './AktPearlsCard';
+import { SummarySheetView } from './SummarySheetView';
+import { SummarySheetData } from '@/lib/summarySheet';
 import { useClinicalTools } from './ClinicalToolsContext';
 
 interface PresentationViewProps {
@@ -272,6 +274,9 @@ export function PresentationView({
   onOpenEditor,
 }: PresentationViewProps) {
   const [mode, setMode] = useState<'clinic' | 'akt'>(initialMode);
+  const [viewTab, setViewTab] = useState<'summary' | 'full'>('full');
+  const [summarySheet, setSummarySheet] = useState<SummarySheetData | null>(null);
+  const [summaryLoading, setSummaryLoading] = useState(false);
   const [mastery, setMastery] = useState<MasteryStatus>('not_started');
   const [activePracticeTab, setActivePracticeTab] = useState<'flashcards' | 'mcq'>(
     'flashcards'
@@ -332,6 +337,28 @@ export function PresentationView({
     }
     return () => observer.disconnect();
   }, [tocItems]);
+
+  useEffect(() => {
+    let active = true;
+    setSummaryLoading(true);
+    fetch(`/api/generate-summary-sheet?id=${encodeURIComponent(doc.id)}`, {
+      cache: 'no-store',
+    })
+      .then((r) => r.json())
+      .then((payload) => {
+        if (!active) return;
+        setSummarySheet(payload?.summary_sheet || null);
+      })
+      .catch(() => {
+        if (active) setSummarySheet(null);
+      })
+      .finally(() => {
+        if (active) setSummaryLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [doc.id]);
 
   useEffect(() => {
     setMastery(getMasteryStatus(doc.id));
@@ -399,57 +426,60 @@ export function PresentationView({
   return (
     <div className="relative max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
       <div className="max-w-3xl mx-auto space-y-5 leading-relaxed">
-      {/* Sticky Dual-Mode Header Bar */}
-      <div className="print:hidden sticky top-14 z-20 -mx-3 px-3 sm:-mx-6 sm:px-6 py-2.5 bg-[#F8FAF9]/95 dark:bg-[#141A18]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2">
+      {/* Sticky Header Bar: Back | Summary Sheet / Full Notes Pill | Edit */}
+      <div className="print:hidden sticky top-14 z-20 -mx-3 px-3 sm:-mx-6 sm:px-6 py-2.5 bg-[#F8FAF9]/95 dark:bg-[#141A18]/95 backdrop-blur-md border-b border-[#E4EDE8] dark:border-[#2A3631] flex items-center justify-between gap-2">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 px-2.5 min-h-[40px] rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition"
+          className="inline-flex items-center gap-1.5 px-2.5 min-h-[40px] rounded-full text-[13.5px] font-medium text-[#424D49] dark:text-[#A3B3AC] hover:bg-white dark:hover:bg-[#1C2421] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] transition"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
           <span className="hidden sm:inline">Presentations</span>
         </Link>
 
-        {/* Segmented Toggle: Clinic Mode | AKT Mode */}
+        {/* Primary Toggle Pill: Summary Sheet | Full Notes */}
         <div
-          className="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-[#DCE7E2] dark:border-[#2C3833]"
+          className="inline-flex p-1 rounded-full bg-[#E6F3EE]/85 dark:bg-[#222C28] border border-[#D3E4DC] dark:border-[#2F3D37]"
           role="tablist"
-          aria-label="Presentation view mode"
+          aria-label="Presentation view toggle"
         >
           <button
             role="tab"
-            aria-selected={mode === 'clinic'}
-            onClick={() => setMode('clinic')}
-            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[36px] rounded-lg text-[13.5px] font-semibold transition ${
-              mode === 'clinic'
-                ? 'bg-white dark:bg-[#1C2421] text-[#3D6A58] dark:text-[#98C7B4] shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            aria-selected={viewTab === 'summary'}
+            onClick={() => setViewTab('summary')}
+            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[34px] rounded-full text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
+              viewTab === 'summary'
+                ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-[0_1px_6px_rgba(42,51,48,0.08)]'
+                : 'text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
             }`}
           >
-            <Stethoscope className="w-4 h-4" />
-            <span>Clinic Mode</span>
+            <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Summary Sheet</span>
+            {summarySheet && (
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7FAF9B]" title="Summary Sheet ready" />
+            )}
           </button>
           <button
             role="tab"
-            aria-selected={mode === 'akt'}
-            onClick={() => setMode('akt')}
-            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[36px] rounded-lg text-[13.5px] font-semibold transition ${
-              mode === 'akt'
-                ? 'bg-white dark:bg-[#1C2421] text-[#3D6A58] dark:text-[#98C7B4] shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            aria-selected={viewTab === 'full'}
+            onClick={() => setViewTab('full')}
+            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[34px] rounded-full text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
+              viewTab === 'full'
+                ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-[0_1px_6px_rgba(42,51,48,0.08)]'
+                : 'text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
             }`}
           >
-            <GraduationCap className="w-4 h-4" />
-            <span>AKT Mode</span>
+            <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Full Notes</span>
           </button>
         </div>
 
         {/* Edit / Notes toggle */}
         <button
           onClick={onOpenEditor}
-          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-lg border border-[#DCE7E2] dark:border-[#2C3833] bg-white dark:bg-[#1C2421] text-[13px] font-medium text-slate-700 dark:text-slate-200 hover:border-[#3D6A58] hover:text-[#3D6A58] dark:hover:text-teal-300 transition"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-full border border-[#E4EDE8] dark:border-[#2A3631] bg-white dark:bg-[#1C2421] text-[13px] font-medium text-[#2A3330] dark:text-[#E8EFEC] hover:border-[#7FAF9B] hover:text-[#3D6A58] dark:hover:text-[#98C7B4] transition cursor-pointer"
           title="Edit notes, add conference pearls, or manage PDFs"
         >
-          <Pencil className="w-3.5 h-3.5" />
+          <Pencil className="w-3.5 h-3.5" strokeWidth={1.75} />
           <span className="hidden sm:inline">Edit</span>
         </button>
       </div>
@@ -506,6 +536,58 @@ export function PresentationView({
         </div>
       </header>
 
+      {/* Compact Clinic Mode | AKT Mode sub-toggle when in Full Notes */}
+      {viewTab === 'full' && (
+        <div className="print:hidden flex items-center justify-between gap-2">
+          <div
+            className="inline-flex p-1 rounded-full bg-[#F1F6F3] dark:bg-[#222C28] border border-[#E4EDE8] dark:border-[#2A3631]"
+            role="tablist"
+            aria-label="Full notes mode"
+          >
+            <button
+              role="tab"
+              aria-selected={mode === 'clinic'}
+              onClick={() => setMode('clinic')}
+              className={`inline-flex items-center gap-1.5 px-3.5 min-h-[34px] rounded-full text-[12.5px] font-semibold transition-all duration-150 cursor-pointer ${
+                mode === 'clinic'
+                  ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-xs'
+                  : 'text-[#5C6B66] dark:text-[#8E9F98] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
+              }`}
+            >
+              <Stethoscope className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Clinic Mode</span>
+            </button>
+            <button
+              role="tab"
+              aria-selected={mode === 'akt'}
+              onClick={() => setMode('akt')}
+              className={`inline-flex items-center gap-1.5 px-3.5 min-h-[34px] rounded-full text-[12.5px] font-semibold transition-all duration-150 cursor-pointer ${
+                mode === 'akt'
+                  ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-xs'
+                  : 'text-[#5C6B66] dark:text-[#8E9F98] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>AKT Mode</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* SUMMARY SHEET TAB */}
+      {viewTab === 'summary' && (
+        <SummarySheetView
+          presentationId={doc.id}
+          presentationTitle={parsed.title}
+          sheet={summarySheet}
+          loading={summaryLoading}
+          onSheetGenerated={(nextSheet) => setSummarySheet(nextSheet)}
+        />
+      )}
+
+      {/* FULL NOTES TAB */}
+      {viewTab === 'full' && (
+      <>
       {/* PINNED RED FLAGS / 2WW ALERT CARD (BOTH MODES) */}
       {parsed.redFlags.length > 0 && (
         <section
@@ -1209,10 +1291,12 @@ export function PresentationView({
           </div>
         </footer>
       )}
+      </>
+      )}
       </div>
 
       {/* Desktop-only Quiet Floating "Jump to Section" Mini-Nav Rail */}
-      {tocItems.length > 1 && (
+      {viewTab === 'full' && tocItems.length > 1 && (
         <aside
           aria-label="Jump to section"
           className="hidden xl:block print:hidden fixed top-32 right-6 w-44"
