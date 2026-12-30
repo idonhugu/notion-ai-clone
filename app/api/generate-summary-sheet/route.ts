@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { requireTrustGuidelineUser } from '@/lib/supabase/authGuard';
 import { ANTHROPIC_VERSION, getClaudeApiKey } from '@/lib/claudeClient';
 import {
   SUMMARY_SHEET_MAX_BYTES,
@@ -12,6 +13,24 @@ export const maxDuration = 120;
 
 const SUMMARY_MODEL = 'claude-sonnet-5-5';
 const MAX_VERCEL_SAFE_BYTES = 4.2 * 1024 * 1024;
+const PRIVATE_SOURCE_BUCKET = 'red-whale-private';
+
+function extFromMediaType(mediaType: string): string {
+  if (mediaType === 'application/pdf') return 'pdf';
+  if (mediaType === 'image/png') return 'png';
+  if (mediaType === 'image/webp') return 'webp';
+  return 'jpg';
+}
+
+function isMissingSourceColumnError(err: any): boolean {
+  const msg = String(err?.message || err?.details || err || '').toLowerCase();
+  return (
+    msg.includes('source_file_path') &&
+    (msg.includes('does not exist') ||
+      msg.includes('could not find') ||
+      msg.includes('schema cache'))
+  );
+}
 
 function getServerSupabase() {
   const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
@@ -134,21 +153,51 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Missing presentation id' }, { status: 400 });
     }
     const supabase = getServerSupabase();
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from('documents')
-      .select('summary_sheet')
+      .select('summary_sheet, source_file_path')
       .eq('id', id)
       .single();
 
+    if (error && isMissingSourceColumnError(error)) {
+      const fallback = await supabase
+        .from('documents')
+        .select('summary_sheet')
+        .eq('id', id)
+        .single();
+      if (fallback.error) {
+        if (isMissingColumnError(fallback.error)) {
+          return NextResponse.json({
+            summary_sheet: null,
+            source_file_path: null,
+            migrationRequired: true,
+          });
+        }
+        return NextResponse.json({ error: fallback.error.message }, { status: 500 });
+      }
+      return NextResponse.json({
+        summary_sheet: fallback.data?.summary_sheet
+          ? normalizeSummarySheet(fallback.data.summary_sheet)
+          : null,
+        source_file_path: null,
+        migrationRequired: false,
+      });
+    }
+
     if (error) {
       if (isMissingColumnError(error)) {
-        return NextResponse.json({ summary_sheet: null, migrationRequired: true });
+        return NextResponse.json({
+          summary_sheet: null,
+          source_file_path: null,
+          migrationRequired: true,
+        });
       }
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
     return NextResponse.json({
       summary_sheet: data?.summary_sheet ? normalizeSummarySheet(data.summary_sheet) : null,
+      source_file_path: (data as any)?.source_file_path || null,
       migrationRequired: false,
     });
   } catch (err: any) {
@@ -174,6 +223,7 @@ export async function POST(req: NextRequest) {
     let mediaBlock: any = null;
     let mediaType = 'notes-only';
     let fileBytes = 0;
+    let fileBuffer: Buffer | null = null;
 
     if (file) {
       if (file.size > SUMMARY_SHEET_MAX_BYTES) {
@@ -215,7 +265,8 @@ export async function POST(req: NextRequest) {
       }
 
       fileBytes = file.size;
-      const base64Data = Buffer.from(await file.arrayBuffer()).toString('base64');
+      fileBuffer = Buffer.from(await file.arrayBuffer());
+      const base64Data = fileBuffer.toString('base64');
       mediaBlock =
         mediaType === 'application/pdf'
           ? {
@@ -400,14 +451,82 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
       );
     }
 
+    // Optionally archive uploaded original file in private single-user bucket
+    let savedSourcePath: string | null = null;
+    let sourceFileNotice: string | null = null;
+
+    if (fileBuffer && mediaType !== 'notes-only') {
+      const auth = await requireTrustGuidelineUser(req);
+      if (!auth) {
+        sourceFileNotice =
+          'Summary Sheet saved. Sign in with Supabase Auth (via /guidelines) to also store the original PDF/image privately.';
+      } else {
+        const safeDocId = presentationId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 100);
+        const ext = extFromMediaType(mediaType);
+        const objectPath = `${safeDocId}/original.${ext}`;
+        try {
+          // Remove any previous original.* files in other extensions for this presentation
+          const { data: existingFiles } = await auth.userClient.storage
+            .from(PRIVATE_SOURCE_BUCKET)
+            .list(safeDocId);
+          if (existingFiles && existingFiles.length > 0) {
+            const stale = existingFiles
+              .filter((f) => f.name && f.name.startsWith('original.') && `${safeDocId}/${f.name}` !== objectPath)
+              .map((f) => `${safeDocId}/${f.name}`);
+            if (stale.length > 0) {
+              await auth.userClient.storage.from(PRIVATE_SOURCE_BUCKET).remove(stale);
+            }
+          }
+
+          const { error: uploadErr } = await auth.userClient.storage
+            .from(PRIVATE_SOURCE_BUCKET)
+            .upload(objectPath, fileBuffer, {
+              contentType: mediaType,
+              upsert: true,
+            });
+
+          if (uploadErr) {
+            console.warn('[generate-summary-sheet] private source upload failed:', uploadErr.message);
+            sourceFileNotice = `Summary Sheet saved, but private original storage failed: ${uploadErr.message}`;
+          } else {
+            savedSourcePath = objectPath;
+          }
+        } catch (upErr: any) {
+          console.warn('[generate-summary-sheet] private source upload exception:', upErr?.message);
+          sourceFileNotice = `Summary Sheet saved, but private original could not be stored: ${upErr?.message || 'Storage error'}`;
+        }
+      }
+    }
+
     const tDbSaveStart = Date.now();
-    const { error: saveErr } = await supabase
+    const updatePayload: Record<string, any> = {
+      summary_sheet: summarySheet,
+      updated_at: new Date().toISOString(),
+    };
+    if (savedSourcePath) {
+      updatePayload.source_file_path = savedSourcePath;
+    }
+
+    let { error: saveErr } = await supabase
       .from('documents')
-      .update({
-        summary_sheet: summarySheet,
-        updated_at: new Date().toISOString(),
-      })
+      .update(updatePayload)
       .eq('id', presentationId);
+
+    // If source_file_path column hasn't been added yet, still save summary_sheet cleanly
+    if (saveErr && savedSourcePath && isMissingSourceColumnError(saveErr)) {
+      sourceFileNotice =
+        'Original file uploaded privately, but `documents.source_file_path` column is missing. Run supabase/migrations/20261230_red_whale_private.sql in Supabase SQL Editor.';
+      savedSourcePath = null;
+      const retry = await supabase
+        .from('documents')
+        .update({
+          summary_sheet: summarySheet,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', presentationId);
+      saveErr = retry.error;
+    }
+
     const dbSaveMs = Date.now() - tDbSaveStart;
     const totalMs = Date.now() - tStart;
 
@@ -415,6 +534,7 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
       presentationId,
       mediaType,
       fileBytes,
+      savedSourcePath,
       panels: summarySheet.panels.map((p) => p.type),
       dbFetchMs,
       claudeMs,
@@ -440,7 +560,11 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
       return NextResponse.json({ error: saveErr.message }, { status: 500 });
     }
 
-    return NextResponse.json({ summary_sheet: summarySheet });
+    return NextResponse.json({
+      summary_sheet: summarySheet,
+      source_file_path: savedSourcePath,
+      source_file_notice: sourceFileNotice,
+    });
   } catch (err: any) {
     return NextResponse.json(
       { error: err?.message || 'Failed to generate summary sheet.' },

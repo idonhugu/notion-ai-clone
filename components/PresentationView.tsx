@@ -31,6 +31,7 @@ import {
   BookMarked,
   GitBranch,
   History,
+  FileText,
 } from 'lucide-react';
 import { Document } from '@/lib/types';
 import { parsePresentation, extractDosePills } from '@/lib/presentationParser';
@@ -47,6 +48,7 @@ import {
 import { SpecialtyIconBox } from './SpecialtyIcon';
 import { AktPearlsCard } from './AktPearlsCard';
 import { SummarySheetView } from './SummarySheetView';
+import { SourceFileViewer } from './SourceFileViewer';
 import { SummarySheetData } from '@/lib/summarySheet';
 import { useClinicalTools } from './ClinicalToolsContext';
 
@@ -276,6 +278,9 @@ export function PresentationView({
   const [mode, setMode] = useState<'clinic' | 'akt'>(initialMode);
   const [viewTab, setViewTab] = useState<'summary' | 'full'>('full');
   const [summarySheet, setSummarySheet] = useState<SummarySheetData | null>(null);
+  const [sourceFilePath, setSourceFilePath] = useState<string | null>(null);
+  const [showOriginal, setShowOriginal] = useState(false);
+  const [viewerMode, setViewerMode] = useState<'drawer' | 'split'>('drawer');
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [mastery, setMastery] = useState<MasteryStatus>('not_started');
   const [activePracticeTab, setActivePracticeTab] = useState<'flashcards' | 'mcq'>(
@@ -348,9 +353,13 @@ export function PresentationView({
       .then((payload) => {
         if (!active) return;
         setSummarySheet(payload?.summary_sheet || null);
+        setSourceFilePath(payload?.source_file_path || null);
       })
       .catch(() => {
-        if (active) setSummarySheet(null);
+        if (active) {
+          setSummarySheet(null);
+          setSourceFilePath(null);
+        }
       })
       .finally(() => {
         if (active) setSummaryLoading(false);
@@ -423,9 +432,12 @@ export function PresentationView({
     return lines.join('\n');
   }, [parsed]);
 
+  const isSplitOpen = showOriginal && viewerMode === 'split' && !!sourceFilePath;
+
   return (
-    <div className="relative max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
-      <div className="max-w-3xl mx-auto space-y-5 leading-relaxed">
+    <div className={`relative mx-auto px-3 sm:px-6 py-4 sm:py-6 ${isSplitOpen ? 'max-w-[1600px]' : 'max-w-6xl'}`}>
+      <div className={isSplitOpen ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-start' : ''}>
+      <div className={`${isSplitOpen ? 'max-w-none' : 'max-w-3xl mx-auto'} space-y-5 leading-relaxed`}>
       {/* Sticky Header Bar: Back | Summary Sheet / Full Notes Pill | Edit */}
       <div className="print:hidden sticky top-14 z-20 -mx-3 px-3 sm:-mx-6 sm:px-6 py-2.5 bg-[#F8FAF9]/95 dark:bg-[#141A18]/95 backdrop-blur-md border-b border-[#E4EDE8] dark:border-[#2A3631] flex items-center justify-between gap-2">
         <Link
@@ -436,41 +448,62 @@ export function PresentationView({
           <span className="hidden sm:inline">Presentations</span>
         </Link>
 
-        {/* Primary Toggle Pill: Summary Sheet | Full Notes */}
-        <div
-          className="inline-flex p-1 rounded-full bg-[#E6F3EE]/85 dark:bg-[#222C28] border border-[#D3E4DC] dark:border-[#2F3D37]"
-          role="tablist"
-          aria-label="Presentation view toggle"
-        >
-          <button
-            role="tab"
-            aria-selected={viewTab === 'summary'}
-            onClick={() => setViewTab('summary')}
-            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[34px] rounded-full text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
-              viewTab === 'summary'
-                ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-[0_1px_6px_rgba(42,51,48,0.08)]'
-                : 'text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
-            }`}
+        {/* Primary Toggle Pill: Summary Sheet | Full Notes + optional View Original PDF */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div
+            className="inline-flex p-1 rounded-full bg-[#E6F3EE]/85 dark:bg-[#222C28] border border-[#D3E4DC] dark:border-[#2F3D37]"
+            role="tablist"
+            aria-label="Presentation view toggle"
           >
-            <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Summary Sheet</span>
-            {summarySheet && (
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7FAF9B]" title="Summary Sheet ready" />
-            )}
-          </button>
-          <button
-            role="tab"
-            aria-selected={viewTab === 'full'}
-            onClick={() => setViewTab('full')}
-            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[34px] rounded-full text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
-              viewTab === 'full'
-                ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-[0_1px_6px_rgba(42,51,48,0.08)]'
-                : 'text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Full Notes</span>
-          </button>
+            <button
+              role="tab"
+              aria-selected={viewTab === 'summary'}
+              onClick={() => setViewTab('summary')}
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-4 min-h-[34px] rounded-full text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
+                viewTab === 'summary'
+                  ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-[0_1px_6px_rgba(42,51,48,0.08)]'
+                  : 'text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Summary Sheet</span>
+              {summarySheet && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7FAF9B]" title="Summary Sheet ready" />
+              )}
+            </button>
+            <button
+              role="tab"
+              aria-selected={viewTab === 'full'}
+              onClick={() => setViewTab('full')}
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-4 min-h-[34px] rounded-full text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
+                viewTab === 'full'
+                  ? 'bg-white dark:bg-[#1C2421] text-[#2B5446] dark:text-[#CBE6DA] shadow-[0_1px_6px_rgba(42,51,48,0.08)]'
+                  : 'text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Full Notes</span>
+            </button>
+          </div>
+
+          {sourceFilePath && (
+            <button
+              type="button"
+              onClick={() => setShowOriginal((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full border text-[12.5px] font-semibold transition whitespace-nowrap cursor-pointer ${
+                showOriginal
+                  ? 'bg-[#E6F3EE] dark:bg-[#22332C] border-[#7FAF9B] text-[#2B5446] dark:text-[#CBE6DA]'
+                  : 'bg-white dark:bg-[#1C2421] border-[#DCE7E2] dark:border-[#2C3833] text-[#424D49] dark:text-[#A3B3AC] hover:border-[#7FAF9B] hover:text-[#2B5446] dark:hover:text-[#CBE6DA]'
+              }`}
+              title="View your privately stored original Red Whale PDF / image"
+            >
+              <FileText className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span className="hidden sm:inline">
+                {/\.pdf$/i.test(sourceFilePath) ? 'View Original PDF' : 'View Original'}
+              </span>
+              <span className="sm:hidden">Original</span>
+            </button>
+          )}
         </div>
 
         {/* Edit / Notes toggle */}
@@ -580,8 +613,15 @@ export function PresentationView({
           presentationId={doc.id}
           presentationTitle={parsed.title}
           sheet={summarySheet}
+          sourceFilePath={sourceFilePath}
           loading={summaryLoading}
-          onSheetGenerated={(nextSheet) => setSummarySheet(nextSheet)}
+          onSheetGenerated={(nextSheet, nextSourcePath) => {
+            setSummarySheet(nextSheet);
+            if (typeof nextSourcePath === 'string' && nextSourcePath) {
+              setSourceFilePath(nextSourcePath);
+            }
+          }}
+          onOpenOriginal={() => setShowOriginal(true)}
         />
       )}
 
@@ -1295,8 +1335,32 @@ export function PresentationView({
       )}
       </div>
 
+      {/* Desktop Side-by-Side Split View or Slide-Over Drawer for Original PDF/Image */}
+      {isSplitOpen && sourceFilePath && (
+        <SourceFileViewer
+          docId={doc.id}
+          docTitle={parsed.title}
+          sourceFilePath={sourceFilePath}
+          mode="split"
+          onToggleMode={() => setViewerMode('drawer')}
+          onClose={() => setShowOriginal(false)}
+        />
+      )}
+      </div>
+
+      {showOriginal && viewerMode === 'drawer' && sourceFilePath && (
+        <SourceFileViewer
+          docId={doc.id}
+          docTitle={parsed.title}
+          sourceFilePath={sourceFilePath}
+          mode="drawer"
+          onToggleMode={() => setViewerMode('split')}
+          onClose={() => setShowOriginal(false)}
+        />
+      )}
+
       {/* Desktop-only Quiet Floating "Jump to Section" Mini-Nav Rail */}
-      {viewTab === 'full' && tocItems.length > 1 && (
+      {viewTab === 'full' && !isSplitOpen && tocItems.length > 1 && (
         <aside
           aria-label="Jump to section"
           className="hidden xl:block print:hidden fixed top-32 right-6 w-44"

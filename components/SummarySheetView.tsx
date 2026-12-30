@@ -10,11 +10,14 @@ import {
   Sparkles,
   FileUp,
   Wand2,
+  FileText,
+  Lock,
 } from 'lucide-react';
 import {
   SummarySheetData,
   SUMMARY_SHEET_MAX_BYTES,
 } from '@/lib/summarySheet';
+import { createClient } from '@/lib/supabase/client';
 import { SummarySheet } from './SummarySheet';
 
 const VERCEL_SAFE_UPLOAD_BYTES = 4 * 1024 * 1024;
@@ -87,26 +90,32 @@ interface SummarySheetViewProps {
   presentationId: string;
   presentationTitle: string;
   sheet: SummarySheetData | null;
+  sourceFilePath?: string | null;
   loading?: boolean;
-  onSheetGenerated: (sheet: SummarySheetData) => void;
+  onSheetGenerated: (sheet: SummarySheetData, sourceFilePath?: string | null) => void;
+  onOpenOriginal?: () => void;
 }
 
 export function SummarySheetView({
   presentationId,
   presentationTitle,
   sheet,
+  sourceFilePath = null,
   loading = false,
   onSheetGenerated,
+  onOpenOriginal,
 }: SummarySheetViewProps) {
   const [uploading, setUploading] = useState(false);
   const [statusText, setStatusText] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [migrationHint, setMigrationHint] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const runGenerate = async (file?: File | null) => {
     setError(null);
+    setNotice(null);
     setMigrationHint(false);
     setUploading(true);
     let prepared: File | null = file || null;
@@ -151,8 +160,19 @@ export function SummarySheetView({
         setStatusText(`Building visual Summary Sheet from your notes...`);
       }
 
+      const headers: Record<string, string> = {};
+      if (file) {
+        const supabase = createClient();
+        if (supabase) {
+          const { data } = await supabase.auth.getSession();
+          const token = data?.session?.access_token;
+          if (token) headers.Authorization = `Bearer ${token}`;
+        }
+      }
+
       const res = await fetch('/api/generate-summary-sheet', {
         method: 'POST',
+        headers,
         body: fd,
       });
 
@@ -164,8 +184,15 @@ export function SummarySheetView({
         payload = null;
       }
 
+      if (payload?.source_file_notice) {
+        setNotice(String(payload.source_file_notice));
+      }
+
       if (payload?.summary_sheet) {
-        onSheetGenerated(payload.summary_sheet as SummarySheetData);
+        onSheetGenerated(
+          payload.summary_sheet as SummarySheetData,
+          payload.source_file_path ?? undefined
+        );
       }
 
       if (!res.ok) {
@@ -296,14 +323,22 @@ export function SummarySheetView({
                 </button>
               </div>
 
-              <p className="text-[11.5px] text-[#6E7D77] dark:text-[#7D9189]">
-                Uploads are compressed and processed strictly in memory — copyrighted files are never saved or shared.
+              <p className="text-[11.5px] text-[#6E7D77] dark:text-[#7D9189] inline-flex items-center justify-center gap-1">
+                <Lock className="w-3 h-3" strokeWidth={1.75} />
+                Signed-in uploads are saved privately in your personal bucket (short-lived signed URLs only).
               </p>
             </div>
           )}
         </div>
 
-        {error && (
+        {notice && (
+        <div className="print:hidden flex items-start gap-2 p-3 rounded-xl bg-[#FDF3D7]/70 dark:bg-[#362F1E] border border-[#EBDBAD] dark:border-[#52462B] text-xs text-[#6E561C] dark:text-[#F5E5B8]">
+          <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
+          <span>{notice}</span>
+        </div>
+      )}
+
+      {error && (
           <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#FDF2F4] dark:bg-[#2E1E22] border border-[#F0D6DC] dark:border-[#4B2F37] text-[13px] text-[#7A3446] dark:text-[#F4CFD9]">
             <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
             <div className="space-y-1">
@@ -332,6 +367,16 @@ export function SummarySheetView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {sourceFilePath && onOpenOriginal && (
+            <button
+              type="button"
+              onClick={onOpenOriginal}
+              className="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-full bg-white dark:bg-[#1C2421] border border-[#E4EDE8] dark:border-[#2A3631] hover:border-[#7FAF9B] text-xs font-medium text-[#2A3330] dark:text-[#E8EFEC] transition cursor-pointer"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
+              {/\.pdf$/i.test(sourceFilePath) ? 'View Original PDF' : 'View Original'}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => window.print()}
@@ -364,6 +409,13 @@ export function SummarySheetView({
           </button>
         </div>
       </div>
+
+      {notice && (
+        <div className="print:hidden flex items-start gap-2 p-3 rounded-xl bg-[#FDF3D7]/70 dark:bg-[#362F1E] border border-[#EBDBAD] dark:border-[#52462B] text-xs text-[#6E561C] dark:text-[#F5E5B8]">
+          <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
+          <span>{notice}</span>
+        </div>
+      )}
 
       {error && (
         <div className="flex items-start gap-2 p-3 rounded-xl bg-[#FDF2F4] dark:bg-[#2E1E22] border border-[#F0D6DC] dark:border-[#4B2F37] text-xs text-[#7A3446] dark:text-[#F4CFD9]">
