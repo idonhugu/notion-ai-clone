@@ -224,25 +224,25 @@ export function AppShell({
     <ClinicalToolsProvider
       initialDocContext={{
         id: initialDoc?.id || activeDocId,
-        title: initialDoc?.title ? stripEmojis(initialDoc.title) : 'GP Clinic & AKT',
+        title: initialDoc?.title ? stripEmojis(initialDoc.title) : "Laksha's GP Workplace",
       }}
     >
-      <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 transition-colors">
+      <div className="min-h-screen flex flex-col bg-[#F8FAF9] dark:bg-[#141A18] text-[#2A3330] dark:text-[#E8EFEC] transition-colors">
         {/* Minimal Slim Top Header Bar (Desktop & Mobile) */}
-        <header className="sticky top-0 z-30 h-14 bg-white/90 dark:bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 print:hidden">
+        <header className="sticky top-0 z-30 h-14 bg-[#FFFFFF]/90 dark:bg-[#18201D]/90 backdrop-blur-md border-b border-[#DCE7E2] dark:border-[#2C3833] print:hidden">
           <div className="max-w-6xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
             {/* Brand */}
             <Link
               href="/"
-              className="flex items-center gap-2.5 min-h-[44px] pr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              className="flex items-center gap-2.5 min-h-[44px] pr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FAF9B]"
             >
-              <span className="w-8 h-8 rounded-lg bg-[#0F766E] dark:bg-teal-500 text-white dark:text-slate-950 flex items-center justify-center shadow-xs flex-shrink-0">
-                <Cross className="w-4 h-4 stroke-[2.75]" />
+              <span className="w-8 h-8 rounded-lg bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C8DED5] dark:border-[#355246] text-[#2A3330] dark:text-[#A8D4C2] flex items-center justify-center shadow-xs flex-shrink-0">
+                <Cross className="w-4 h-4 stroke-[2.5]" />
               </span>
-              <span className="font-semibold tracking-tight text-[15px] text-slate-900 dark:text-white whitespace-nowrap">
-                GP Clinic
-                <span className="text-[#0F766E] dark:text-teal-400 font-medium ml-1">
-                  &amp; AKT
+              <span className="font-semibold tracking-tight text-[15px] text-[#2A3330] dark:text-[#E8EFEC] whitespace-nowrap">
+                Laksha&apos;s{' '}
+                <span className="text-[#3D6A58] dark:text-[#98C7B4] font-medium">
+                  GP Workplace
                 </span>
               </span>
             </Link>
@@ -253,8 +253,8 @@ export function AppShell({
                 href="/"
                 className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
                   isHome
-                    ? 'bg-teal-50 text-[#0F766E] dark:bg-teal-950/60 dark:text-teal-300'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
                 <Home className="w-4 h-4" />
@@ -264,8 +264,8 @@ export function AppShell({
                 href="/tools"
                 className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
                   isTools
-                    ? 'bg-teal-50 text-[#0F766E] dark:bg-teal-950/60 dark:text-teal-300'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
                 <Wrench className="w-4 h-4" />
@@ -275,8 +275,8 @@ export function AppShell({
                 href="/guidelines"
                 className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
                   isGuidelines
-                    ? 'bg-teal-50 text-[#0F766E] dark:bg-teal-950/60 dark:text-teal-300'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
                 <Lock className="w-3.5 h-3.5" />
@@ -286,8 +286,8 @@ export function AppShell({
                 href="/akt"
                 className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-[14px] font-medium transition ${
                   isAkt
-                    ? 'bg-teal-50 text-[#0F766E] dark:bg-teal-950/60 dark:text-teal-300'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#E6F3EE] text-[#2A3330] dark:bg-[#22332C] dark:text-[#CBE6DA]'
+                    : 'text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]'
                 }`}
               >
                 <GraduationCap className="w-4 h-4" />
@@ -300,12 +300,12 @@ export function AppShell({
               {/* Compact Search Trigger */}
               <button
                 onClick={() => setIsSearchOpen(true)}
-                className="hidden sm:inline-flex items-center gap-2 px-3 min-h-[38px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:border-teal-500/60 hover:text-slate-700 dark:hover:text-slate-200 text-[13px] transition"
+                className="hidden sm:inline-flex items-center gap-2 px-3 min-h-[38px] rounded-lg border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-[#424D49] dark:text-[#A3B3AC] hover:border-[#7FAF9B] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] text-[13px] transition"
                 aria-label="Open search"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span className="hidden lg:inline">Search</span>
-                <kbd className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                <kbd className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-white dark:bg-[#1C2421] border border-[#DCE7E2] dark:border-[#2C3833] text-[#424D49] dark:text-[#A3B3AC]">
                   ⌘K
                 </kbd>
               </button>
@@ -314,7 +314,7 @@ export function AppShell({
               <div className="relative" ref={notesRef}>
                 <button
                   onClick={() => setIsNotesOpen((o) => !o)}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[40px] rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[40px] rounded-lg text-[13.5px] font-medium text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] transition"
                   aria-label="Notes and files"
                   aria-expanded={isNotesOpen}
                 >
@@ -324,15 +324,15 @@ export function AppShell({
                 </button>
 
                 {isNotesOpen && (
-                  <div className="absolute right-0 mt-1.5 w-64 bg-white dark:bg-[#131C2E] rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-1.5 z-50">
-                    <div className="px-3 py-1.5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 mb-1">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <div className="absolute right-0 mt-1.5 w-64 bg-white dark:bg-[#1C2421] rounded-xl shadow-xl border border-[#DCE7E2] dark:border-[#2C3833] py-1.5 z-50">
+                    <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#E9F0ED] dark:border-[#26312D] mb-1">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#424D49] dark:text-[#A3B3AC]">
                         My Notes &amp; Files
                       </span>
                       <button
                         onClick={handleNewNote}
                         disabled={isCreating}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] dark:text-teal-400 hover:underline disabled:opacity-50"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#3D6A58] dark:text-[#98C7B4] hover:underline disabled:opacity-50"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         New
@@ -344,22 +344,22 @@ export function AppShell({
                           key={doc.id}
                           href={`/doc/${doc.id}`}
                           onClick={() => setIsNotesOpen(false)}
-                          className="flex items-center gap-2.5 px-2.5 py-2 min-h-[40px] rounded-lg text-[13.5px] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                          className="flex items-center gap-2.5 px-2.5 py-2 min-h-[40px] rounded-lg text-[13.5px] text-[#2A3330] dark:text-[#E8EFEC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] transition"
                         >
-                          <FileText className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                          <FileText className="w-4 h-4 text-[#7FAF9B] flex-shrink-0" />
                           <span className="truncate">{stripEmojis(doc.title) || 'Untitled'}</span>
                         </Link>
                       ))}
                       {companionNotes.length === 0 && (
-                        <div className="px-3 py-2 text-xs text-slate-500">
+                        <div className="px-3 py-2 text-xs text-[#424D49] dark:text-[#A3B3AC]">
                           No companion notes yet
                         </div>
                       )}
                     </div>
-                    <div className="border-t border-slate-100 dark:border-slate-800 mt-1 pt-1 px-1">
+                    <div className="border-t border-[#E9F0ED] dark:border-[#26312D] mt-1 pt-1 px-1">
                       <button
                         onClick={handleSignOut}
-                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
+                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-[#424D49] dark:text-[#A3B3AC] hover:text-[#8F4358] hover:bg-[#F8E1E7]/60 dark:hover:bg-[#3A252B] transition"
                       >
                         <LogOut className="w-4 h-4" />
                         Sign out
@@ -372,12 +372,12 @@ export function AppShell({
               {/* Dark Mode Toggle */}
               <button
                 onClick={toggleTheme}
-                className="inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-lg text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] transition"
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={theme === 'dark' ? 'Light mode' : 'Dark mode (late-night AKT)'}
               >
                 {theme === 'dark' ? (
-                  <Sun className="w-[18px] h-[18px] text-amber-400" />
+                  <Sun className="w-[18px] h-[18px] text-[#E5CA7E]" />
                 ) : (
                   <Moon className="w-[18px] h-[18px]" />
                 )}
@@ -391,7 +391,7 @@ export function AppShell({
 
         {/* Mobile Sticky Bottom Navigation Bar (4 Tabs: Home | Search | Tools | AKT) */}
         <nav
-          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pb-safe print:hidden"
+          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFFFF]/95 dark:bg-[#18201D]/95 backdrop-blur-md border-t border-[#DCE7E2] dark:border-[#2C3833] pb-safe print:hidden"
           aria-label="Primary mobile navigation"
         >
           <div className="grid grid-cols-4 h-16">
@@ -399,8 +399,8 @@ export function AppShell({
               href="/"
               className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium transition ${
                 isHome
-                  ? 'text-[#0F766E] dark:text-teal-400'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'text-[#3D6A58] dark:text-[#98C7B4]'
+                  : 'text-[#5C6B66] dark:text-[#8E9F98]'
               }`}
             >
               <Home className={`w-5 h-5 ${isHome ? 'stroke-[2.25]' : ''}`} />
@@ -411,8 +411,8 @@ export function AppShell({
               onClick={() => setIsSearchOpen(true)}
               className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium transition ${
                 isSearchOpen
-                  ? 'text-[#0F766E] dark:text-teal-400'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'text-[#3D6A58] dark:text-[#98C7B4]'
+                  : 'text-[#5C6B66] dark:text-[#8E9F98]'
               }`}
             >
               <Search className="w-5 h-5" />
@@ -423,8 +423,8 @@ export function AppShell({
               href="/tools"
               className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium transition ${
                 isTools
-                  ? 'text-[#0F766E] dark:text-teal-400'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'text-[#3D6A58] dark:text-[#98C7B4]'
+                  : 'text-[#5C6B66] dark:text-[#8E9F98]'
               }`}
             >
               <Wrench className={`w-5 h-5 ${isTools ? 'stroke-[2.25]' : ''}`} />
@@ -435,8 +435,8 @@ export function AppShell({
               href="/akt"
               className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium transition ${
                 isAkt
-                  ? 'text-[#0F766E] dark:text-teal-400'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'text-[#3D6A58] dark:text-[#98C7B4]'
+                  : 'text-[#5C6B66] dark:text-[#8E9F98]'
               }`}
             >
               <GraduationCap className={`w-5 h-5 ${isAkt ? 'stroke-[2.25]' : ''}`} />

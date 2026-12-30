@@ -2,43 +2,69 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #F8FAFC;
+  /* Sage-led soft pastel palette (warm pearl canvas, dark charcoal ink) */
+  --background: #F8FAF9;
   --surface: #FFFFFF;
-  --foreground: #0F172A;
-  --muted: #475569;
-  --border: #E2E8F0;
-  --accent: #0F766E;
-  --accent-hover: #115E59;
+  --surface-muted: #F1F6F3;
+  --foreground: #2A3330;
+  --muted: #424D49;
+  --border: #DCE7E2;
+  --accent: #7FAF9B;
+  --accent-hover: #6A9B87;
+  --accent-soft: #E6F3EE;
+  --accent-deep: #3D6A58;
+
+  /* Secondary soft pastel accents */
+  --pastel-blush: #F8E1E7;
+  --pastel-lavender: #EDE8F8;
+  --pastel-blue: #E0F0FA;
+  --pastel-butter: #FDF3D7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-sage: var(--accent);
+  --color-sage-soft: var(--accent-soft);
+  --color-blush: var(--pastel-blush);
+  --color-lavender: var(--pastel-lavender);
+  --color-babyblue: var(--pastel-blue);
+  --color-buttercream: var(--pastel-butter);
   --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 html.dark {
-  --background: #0B1120;
-  --surface: #131C2E;
-  --foreground: #F1F5F9;
-  --muted: #94A3B8;
-  --border: #1E293B;
-  --accent: #14B8A6;
-  --accent-hover: #2DD4BF;
-  background-color: #0B1120;
-  color: #F1F5F9;
+  --background: #141A18;
+  --surface: #1C2421;
+  --surface-muted: #222C28;
+  --foreground: #E8EFEC;
+  --muted: #A3B3AC;
+  --border: #2C3833;
+  --accent: #8EC0AC;
+  --accent-hover: #A5D0BF;
+  --accent-soft: #22332C;
+  --accent-deep: #B5DFCE;
+  --pastel-blush: #3A252B;
+  --pastel-lavender: #2C263B;
+  --pastel-blue: #1F2E39;
+  --pastel-butter: #362F1E;
+  background-color: #141A18;
+  color: #E8EFEC;
 }
 
 html:not(.dark) {
-  --background: #F8FAFC;
+  --background: #F8FAF9;
   --surface: #FFFFFF;
-  --foreground: #0F172A;
-  --muted: #475569;
-  --border: #E2E8F0;
-  --accent: #0F766E;
-  --accent-hover: #115E59;
-  background-color: #F8FAFC;
-  color: #0F172A;
+  --surface-muted: #F1F6F3;
+  --foreground: #2A3330;
+  --muted: #424D49;
+  --border: #DCE7E2;
+  --accent: #7FAF9B;
+  --accent-hover: #6A9B87;
+  --accent-soft: #E6F3EE;
+  --accent-deep: #3D6A58;
+  background-color: #F8FAF9;
+  color: #2A3330;
 }
 
 body {
@@ -62,12 +88,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.25);
+  background: rgba(127, 175, 155, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.45);
+  background: rgba(127, 175, 155, 0.55);
 }
 
 /* Hide scrollbars on horizontal filter/bento strips */
@@ -106,23 +132,23 @@ body {
 .dark .bn-container,
 .dark .bn-editor {
   background: transparent !important;
-  color: #F1F5F9 !important;
+  color: #E8EFEC !important;
 }
 
 /* BlockNote semantic colors */
-[data-text-color="gray"] { color: #64748B !important; }
-[data-text-color="brown"] { color: #92400E !important; }
-[data-text-color="orange"] { color: #C2410C !important; }
-[data-text-color="yellow"] { color: #A16207 !important; }
-[data-text-color="green"] { color: #0F766E !important; }
-[data-text-color="blue"] { color: #0369A1 !important; }
-[data-text-color="purple"] { color: #6D28D9 !important; }
-[data-text-color="pink"] { color: #BE185D !important; }
-[data-text-color="red"] { color: #B91C1C !important; }
+[data-text-color="gray"] { color: #5C6B66 !important; }
+[data-text-color="brown"] { color: #8A5A2B !important; }
+[data-text-color="orange"] { color: #B45309 !important; }
+[data-text-color="yellow"] { color: #9A7418 !important; }
+[data-text-color="green"] { color: #3D6A58 !important; }
+[data-text-color="blue"] { color: #2D688C !important; }
+[data-text-color="purple"] { color: #5B4A8A !important; }
+[data-text-color="pink"] { color: #9C4861 !important; }
+[data-text-color="red"] { color: #A63A46 !important; }
 
-.dark [data-text-color="gray"] { color: #94A3B8 !important; }
-.dark [data-text-color="green"] { color: #2DD4BF !important; }
-.dark [data-text-color="red"] { color: #F87171 !important; }
+.dark [data-text-color="gray"] { color: #9EB0A9 !important; }
+.dark [data-text-color="green"] { color: #9AD0B9 !important; }
+.dark [data-text-color="red"] { color: #E8949E !important; }
 
 /* Safe-area padding helper for sticky mobile bottom nav */
 .pb-safe {

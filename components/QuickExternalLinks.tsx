@@ -61,7 +61,7 @@ function ExternalIcon({
 export function QuickExternalLinksStrip() {
   return (
     <section aria-label="Quick external GP links" className="flex items-center gap-2 pt-0.5">
-      <span className="hidden md:inline-block text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap flex-shrink-0 mr-1">
+      <span className="hidden md:inline-block text-[11px] font-medium uppercase tracking-wider text-[#5C6B66] dark:text-[#8E9F98] whitespace-nowrap flex-shrink-0 mr-1">
         External
       </span>
       <div className="flex-1 flex items-center gap-x-3.5 gap-y-1 overflow-x-auto no-scrollbar sm:flex-wrap -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5">
@@ -71,7 +71,7 @@ export function QuickExternalLinksStrip() {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex-shrink-0 inline-flex items-center gap-1.5 min-h-[34px] text-[12.5px] font-medium text-slate-500 dark:text-slate-400 hover:text-[#0F766E] dark:hover:text-teal-300 transition whitespace-nowrap"
+            className="group flex-shrink-0 inline-flex items-center gap-1.5 min-h-[34px] text-[12.5px] font-medium text-[#424D49] dark:text-[#A3B3AC] hover:text-[#3D6A58] dark:hover:text-[#98C7B4] transition whitespace-nowrap"
           >
             <ExternalIcon name={link.iconName} className="w-3.5 h-3.5 opacity-75 group-hover:opacity-100" />
             <span>{link.label}</span>
@@ -89,7 +89,7 @@ function ExternalLinkCard({ link }: { link: ExternalGpLink }) {
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#0F766E]/60 hover:shadow-md transition px-4 py-3.5 min-h-[60px] flex items-center gap-3"
+      className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm hover:border-[#7FAF9B] hover:shadow-md transition px-4 py-3.5 min-h-[60px] flex items-center gap-3"
     >
       <span
         className={`w-9 h-9 rounded-lg ${link.tintClass} inline-flex items-center justify-center flex-shrink-0`}
@@ -97,14 +97,14 @@ function ExternalLinkCard({ link }: { link: ExternalGpLink }) {
         <ExternalIcon name={link.iconName} className="w-[18px] h-[18px]" />
       </span>
       <div className="flex-1 min-w-0">
-        <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors truncate">
+        <div className="text-[14.5px] font-semibold text-[#2A3330] dark:text-[#E8EFEC] group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] transition-colors truncate">
           {link.label}
         </div>
-        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+        <div className="text-xs text-[#424D49] dark:text-[#A3B3AC] truncate">
           {link.subtitle}
         </div>
       </div>
-      <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#0F766E] dark:group-hover:text-teal-400 transition-colors flex-shrink-0" />
+      <ExternalLink className="w-4 h-4 text-[#7FAF9B] group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] transition-colors flex-shrink-0" />
     </a>
   );
 }

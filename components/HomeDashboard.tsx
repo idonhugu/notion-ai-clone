@@ -12,6 +12,8 @@ import {
   X,
   ChevronRight,
   GraduationCap,
+  CalendarClock,
+  History,
 } from 'lucide-react';
 import { Document } from '@/lib/types';
 import {
@@ -27,6 +29,8 @@ import {
   getAllMasteryMap,
   getMasteryDotClass,
   getMasteryLabel,
+  RecentlyViewedItem,
+  getRecentlyViewed,
 } from '@/lib/clinicalTaxonomy';
 import { SpecialtyGlyph } from './SpecialtyIcon';
 import { QuickExternalLinksStrip } from './QuickExternalLinks';
@@ -37,11 +41,38 @@ interface HomeDashboardProps {
   loading?: boolean;
 }
 
+function getTimeOfDayGreeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function getAktCountdown(): { days: number; weeks: number; label: string } | null {
+  const target = new Date('2027-10-01T09:00:00Z').getTime();
+  const diffMs = target - Date.now();
+  if (diffMs <= 0) {
+    return { days: 0, weeks: 0, label: 'AKT · Oct 2027' };
+  }
+  const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  const weeks = Math.floor(days / 7);
+  return {
+    days,
+    weeks,
+    label: `${days}d (${weeks}w) left`,
+  };
+}
+
 export function HomeDashboard({ documents, loading = false }: HomeDashboardProps) {
   const [query, setQuery] = useState('');
   const [selectedSpecialty, setSelectedSpecialty] = useState<SpecialtyId>('all');
   const [masteryFilter, setMasteryFilter] = useState<'all' | MasteryStatus>('all');
   const [masteryMap, setMasteryMap] = useState<Record<string, MasteryStatus>>({});
+  const [recentItems, setRecentItems] = useState<RecentlyViewedItem[]>([]);
+  const [greeting, setGreeting] = useState<string>('');
+  const [countdown, setCountdown] = useState<{ days: number; weeks: number; label: string } | null>(
+    null
+  );
 
   const {
     openInteractions,
@@ -52,10 +83,19 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
   } = useClinicalTools();
 
   useEffect(() => {
+    setGreeting(getTimeOfDayGreeting());
+    setCountdown(getAktCountdown());
     setMasteryMap(getAllMasteryMap());
-    const onUpdate = () => setMasteryMap(getAllMasteryMap());
-    window.addEventListener('gp:mastery_updated', onUpdate);
-    return () => window.removeEventListener('gp:mastery_updated', onUpdate);
+    setRecentItems(getRecentlyViewed());
+
+    const onMasteryUpdate = () => setMasteryMap(getAllMasteryMap());
+    const onRecentUpdate = () => setRecentItems(getRecentlyViewed());
+    window.addEventListener('gp:mastery_updated', onMasteryUpdate);
+    window.addEventListener('gp:recent_updated', onRecentUpdate);
+    return () => {
+      window.removeEventListener('gp:mastery_updated', onMasteryUpdate);
+      window.removeEventListener('gp:recent_updated', onRecentUpdate);
+    };
   }, []);
 
   const presentations = useMemo(() => {
@@ -111,10 +151,14 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
       if (s === 'confident') confident++;
       else if (s === 'reviewing') reviewing++;
     }
+    const total = presentations.length;
+    const pct = total > 0 ? Math.round((confident / total) * 100) : 0;
     return {
       confident,
       reviewing,
-      notStarted: Math.max(0, presentations.length - confident - reviewing),
+      total,
+      pct,
+      notStarted: Math.max(0, total - confident - reviewing),
     };
   }, [presentations, masteryMap]);
 
@@ -123,68 +167,102 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
       id: 'interactions',
       short: 'Interactions',
       icon: FlaskConical,
-      tint: 'text-indigo-600 dark:text-indigo-300',
+      tileClass:
+        'bg-[#EDE8F8]/75 hover:bg-[#EDE8F8] border-[#DFD6F2] dark:bg-[#2C263B]/75 dark:hover:bg-[#2C263B] dark:border-[#403756]',
+      iconTint: 'text-[#5B4B85] dark:text-[#C1B3E8]',
       onClick: openInteractions,
     },
     {
       id: 'pathology',
       short: 'Pathology',
       icon: TestTubes,
-      tint: 'text-sky-600 dark:text-sky-300',
+      tileClass:
+        'bg-[#E0F0FA]/75 hover:bg-[#E0F0FA] border-[#C7E0F0] dark:bg-[#1F2E39]/75 dark:hover:bg-[#1F2E39] dark:border-[#32495A]',
+      iconTint: 'text-[#2F647B] dark:text-[#9CC8E6]',
       onClick: openPathology,
     },
     {
       id: 'derm',
       short: 'Derm Photos',
       icon: Camera,
-      tint: 'text-orange-600 dark:text-orange-300',
+      tileClass:
+        'bg-[#FDF3D7]/75 hover:bg-[#FDF3D7] border-[#EEE0B4] dark:bg-[#362F1E]/75 dark:hover:bg-[#362F1E] dark:border-[#52462B]',
+      iconTint: 'text-[#7A5E22] dark:text-[#E5CA7E]',
       onClick: openDermEvidence,
     },
     {
       id: 'accurx',
       short: 'Accurx SMS',
       icon: MessageSquareText,
-      tint: 'text-emerald-600 dark:text-emerald-300',
+      tileClass:
+        'bg-[#E6F3EE]/80 hover:bg-[#E6F3EE] border-[#CBE0D7] dark:bg-[#22332C]/80 dark:hover:bg-[#22332C] dark:border-[#355246]',
+      iconTint: 'text-[#3D6A58] dark:text-[#98C7B4]',
       onClick: openAccurx,
     },
     {
       id: 'explainer',
       short: 'Explainer',
       icon: Users,
-      tint: 'text-rose-600 dark:text-rose-300',
+      tileClass:
+        'bg-[#F8E1E7]/75 hover:bg-[#F8E1E7] border-[#ECCAD3] dark:bg-[#3A252B]/75 dark:hover:bg-[#3A252B] dark:border-[#57353F]',
+      iconTint: 'text-[#8F4358] dark:text-[#E8A5B8]',
       onClick: openPatientExplainer,
     },
   ];
 
   return (
     <div className="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
-      {/* Centered AMBOSS-Style Instant Search Hero */}
-      <section className="pt-1 text-center space-y-3">
-        <div className="max-w-2xl mx-auto space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            UK GP Clinical Reference
+      {/* Personalised Soft Pastel Hero + Search */}
+      <section className="pt-1 text-center space-y-3.5">
+        <div className="max-w-2xl mx-auto space-y-1.5">
+          {greeting && (
+            <p className="text-[12.5px] font-medium tracking-wide text-[#3D6A58] dark:text-[#98C7B4]">
+              {greeting}, Laksha
+            </p>
+          )}
+          <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#2A3330] dark:text-[#E8EFEC]">
+            Laksha&apos;s GP Workplace
           </h1>
-          <p className="text-[14px] sm:text-[14.5px] text-slate-500 dark:text-slate-400">
-            Instant NICE CKS presentations, prescribing doses, 2WW pathways &amp; AKT revision
+          <p className="text-[14px] sm:text-[14.5px] text-[#424D49] dark:text-[#A3B3AC]">
+            West Herts &middot; NICE CKS, prescribing, 2WW pathways &amp; AKT
           </p>
+
+          {/* Compact Pastel AKT Countdown Pill (client-calculated to 2027-10-01) */}
+          <div className="pt-1 flex items-center justify-center">
+            <Link
+              href="/akt"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDE8F8] dark:bg-[#2C263B] border border-[#D8CEEE] dark:border-[#463C5E] text-[12px] font-medium text-[#2A3330] dark:text-[#DFD7F5] hover:border-[#A695CE] transition"
+            >
+              <CalendarClock className="w-3.5 h-3.5 text-[#5B4B85] dark:text-[#C1B3E8]" />
+              <span className="font-semibold">AKT &middot; Oct 2027</span>
+              {countdown && countdown.days > 0 && (
+                <>
+                  <span className="opacity-40">&middot;</span>
+                  <span className="tabular-nums text-[#424D49] dark:text-[#CBC0EC]">
+                    {countdown.days} days ({countdown.weeks} wks)
+                  </span>
+                </>
+              )}
+            </Link>
+          </div>
         </div>
 
-        {/* Prominent Centered Search Bar (single focal card on the hero) */}
+        {/* Prominent Centered Search Bar */}
         <div className="max-w-2xl mx-auto pt-1">
-          <div className="relative flex items-center bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm focus-within:border-[#0F766E] focus-within:ring-4 focus-within:ring-teal-500/10 transition">
-            <Search className="w-5 h-5 text-[#0F766E] dark:text-teal-400 ml-4 flex-shrink-0" />
+          <div className="relative flex items-center bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm focus-within:border-[#7FAF9B] focus-within:ring-4 focus-within:ring-[#7FAF9B]/20 transition">
+            <Search className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4] ml-4 flex-shrink-0" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search presentation, drug, or 2WW criteria..."
               aria-label="Search presentation, drug, or 2WW criteria"
-              className="w-full min-h-[52px] px-3 pr-10 sm:pr-16 bg-transparent text-[15px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none"
+              className="w-full min-h-[52px] px-3 pr-10 sm:pr-16 bg-transparent text-[15px] text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] dark:placeholder:text-[#7D9189] outline-none"
             />
             {query ? (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-3 p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="absolute right-3 p-2 rounded-lg text-[#5C6B66] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] hover:bg-[#E6F3EE] dark:hover:bg-[#22332C]"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -192,7 +270,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
             ) : (
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent('gp:open_search'))}
-                className="hidden sm:inline-flex absolute right-3 items-center px-2 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                className="hidden sm:inline-flex absolute right-3 items-center px-2 py-1 rounded-md text-xs font-medium bg-[#F1F6F3] dark:bg-[#222C28] text-[#424D49] dark:text-[#A3B3AC] border border-[#DCE7E2] dark:border-[#2C3833]"
                 tabIndex={-1}
               >
                 ⌘K
@@ -202,15 +280,15 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
         </div>
       </section>
 
-      {/* Soft Borderless Tonal Row: Pinned Clinic Tools */}
+      {/* Soft Pastel Tonal Row: Pinned Clinic Tools */}
       <section aria-label="Pinned clinic tools" className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#424D49] dark:text-[#A3B3AC]">
             Pinned Clinic Tools
           </h2>
           <Link
             href="/tools"
-            className="text-xs font-medium text-[#0F766E] dark:text-teal-400 hover:underline inline-flex items-center gap-0.5"
+            className="text-xs font-medium text-[#3D6A58] dark:text-[#98C7B4] hover:underline inline-flex items-center gap-0.5"
           >
             All tools
             <ChevronRight className="w-3.5 h-3.5" />
@@ -224,10 +302,10 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
               <button
                 key={tool.id}
                 onClick={tool.onClick}
-                className="group flex-shrink-0 md:flex-1 md:min-w-[126px] min-h-[46px] bg-slate-100/90 hover:bg-slate-200/75 dark:bg-slate-800/65 dark:hover:bg-slate-800 rounded-xl transition px-3 py-2 flex items-center justify-center md:justify-start gap-2 text-left cursor-pointer"
+                className={`group flex-shrink-0 md:flex-1 md:min-w-[126px] min-h-[46px] rounded-xl border transition px-3 py-2 flex items-center justify-center md:justify-start gap-2 text-left cursor-pointer ${tool.tileClass}`}
               >
-                <Icon className={`w-4 h-4 flex-shrink-0 ${tool.tint}`} />
-                <span className="text-[13px] font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap">
+                <Icon className={`w-4 h-4 flex-shrink-0 ${tool.iconTint}`} />
+                <span className="text-[13px] font-medium text-[#2A3330] dark:text-[#E8EFEC] whitespace-nowrap">
                   {tool.short}
                 </span>
               </button>
@@ -239,35 +317,49 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
         <QuickExternalLinksStrip />
       </section>
 
-      {/* Borderless Horizontal Specialties Tab Bar (Active Bottom Underline Only) */}
-      <section aria-label="Filter by specialty" className="space-y-1">
-        <div className="flex items-center justify-between gap-2 pb-1">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      {/* Borderless Horizontal Specialties Tab Bar + Soft Sage AKT Progress Bar */}
+      <section aria-label="Filter by specialty" className="space-y-1.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#424D49] dark:text-[#A3B3AC]">
             Specialties
           </h2>
+
           <Link
             href="/akt"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-[#0F766E] dark:hover:text-teal-400 transition"
+            className="inline-flex items-center gap-2.5 text-xs font-medium text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] transition"
+            title={`${masteryCounts.pct}% of presentations marked confident`}
           >
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>
-              AKT: {masteryCounts.confident}/{presentations.length} confident
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <GraduationCap className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" />
+              <span>
+                AKT:{' '}
+                <strong className="font-semibold text-[#2A3330] dark:text-[#E8EFEC] tabular-nums">
+                  {masteryCounts.confident}/{masteryCounts.total}
+                </strong>{' '}
+                confident
+              </span>
+            </span>
+            <span className="w-24 sm:w-28 h-2 rounded-full bg-[#E6F3EE] dark:bg-[#22332C] border border-[#DCE7E2] dark:border-[#30453C] overflow-hidden flex-shrink-0">
+              <span
+                className="block h-full rounded-full bg-[#7FAF9B] dark:bg-[#8EC0AC] transition-all duration-300"
+                style={{ width: `${Math.min(100, Math.max(0, masteryCounts.pct))}%` }}
+              />
             </span>
           </Link>
         </div>
 
-        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 -mx-3 px-3 sm:mx-0 sm:px-0">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#DCE7E2] dark:border-[#2C3833] -mx-3 px-3 sm:mx-0 sm:px-0">
           <button
             onClick={() => setSelectedSpecialty('all')}
             className={`relative flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] text-[13.5px] transition whitespace-nowrap border-b-2 -mb-px cursor-pointer ${
               selectedSpecialty === 'all'
-                ? 'border-[#0F766E] dark:border-teal-400 text-[#0F766E] dark:text-teal-300 font-semibold'
-                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
+                ? 'border-[#7FAF9B] dark:border-[#8EC0AC] text-[#2A3330] dark:text-[#E8EFEC] font-semibold'
+                : 'border-transparent text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] font-medium'
             }`}
           >
-            <SpecialtyGlyph specialtyId="all" className="w-3.5 h-3.5 opacity-80" />
+            <SpecialtyGlyph specialtyId="all" className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" />
             <span>All</span>
-            <span className="text-[11.5px] text-slate-400 dark:text-slate-500 font-normal ml-0.5">
+            <span className="text-[11.5px] text-[#6E7D77] dark:text-[#7D9189] font-normal ml-0.5">
               {presentations.length}
             </span>
           </button>
@@ -282,18 +374,18 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                 className={`relative flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] text-[13.5px] transition whitespace-nowrap border-b-2 -mb-px cursor-pointer ${
                   isActive
                     ? spec.activeTabClass
-                    : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
+                    : 'border-transparent text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] font-medium'
                 }`}
               >
                 <SpecialtyGlyph
                   specialtyId={spec.id}
                   className={`w-3.5 h-3.5 ${
-                    isActive ? spec.textColorClass : 'opacity-70'
+                    isActive ? spec.textColorClass : 'opacity-75'
                   }`}
                 />
                 <span>{spec.label}</span>
                 {count > 0 && (
-                  <span className="text-[11.5px] text-slate-400 dark:text-slate-500 font-normal ml-0.5">
+                  <span className="text-[11.5px] text-[#6E7D77] dark:text-[#7D9189] font-normal ml-0.5">
                     {count}
                   </span>
                 )}
@@ -303,16 +395,43 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
         </div>
       </section>
 
+      {/* Recently Viewed Chips (hidden cleanly when empty) */}
+      {recentItems.length > 0 && (
+        <section aria-label="Recently viewed" className="space-y-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#424D49] dark:text-[#A3B3AC]">
+            <History className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" />
+            <span>Recently viewed</span>
+          </div>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap -mx-3 px-3 sm:mx-0 sm:px-0">
+            {recentItems.slice(0, 4).map((recent) => {
+              const meta = getSpecialtyMeta(recent.specialtyId);
+              return (
+                <Link
+                  key={recent.id}
+                  href={`/doc/${recent.id}`}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-xl bg-white dark:bg-[#1C2421] border border-[#DCE7E2] dark:border-[#2C3833] hover:border-[#7FAF9B] hover:bg-[#E6F3EE]/50 dark:hover:bg-[#22332C] text-[13px] font-medium text-[#2A3330] dark:text-[#E8EFEC] transition max-w-[240px] flex-shrink-0"
+                >
+                  <span className={`${meta.textColorClass} flex-shrink-0`}>
+                    <SpecialtyGlyph specialtyId={recent.specialtyId} className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="truncate">{recent.title}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Calm Scannable Vertical Presentations List */}
       <section aria-label="Presentations" className="space-y-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
           <div className="flex items-baseline gap-2">
-            <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-[15.5px] font-semibold text-[#2A3330] dark:text-[#E8EFEC]">
               {selectedSpecialty === 'all'
                 ? 'All Presentations'
                 : getSpecialtyMeta(selectedSpecialty).label}
             </h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="text-xs text-[#424D49] dark:text-[#A3B3AC] tabular-nums">
               {filteredPresentations.length}
             </span>
           </div>
@@ -322,9 +441,9 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
             {(
               [
                 { id: 'all', label: 'All status', dot: null },
-                { id: 'not_started', label: 'Not started', dot: 'bg-slate-300 dark:bg-slate-600' },
-                { id: 'reviewing', label: 'Reviewing', dot: 'bg-amber-400' },
-                { id: 'confident', label: 'Confident', dot: 'bg-emerald-500' },
+                { id: 'not_started', label: 'Not started', dot: 'bg-[#CBD6D1] dark:bg-[#3A4843]' },
+                { id: 'reviewing', label: 'Reviewing', dot: 'bg-[#E2B857]' },
+                { id: 'confident', label: 'Confident', dot: 'bg-[#7FAF9B]' },
               ] as const
             ).map((opt) => {
               const active = masteryFilter === opt.id;
@@ -334,8 +453,8 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                   onClick={() => setMasteryFilter(opt.id)}
                   className={`flex-shrink-0 inline-flex items-center gap-1.5 min-h-[34px] transition cursor-pointer ${
                     active
-                      ? 'text-slate-900 dark:text-white font-semibold underline underline-offset-4 decoration-[#0F766E] dark:decoration-teal-400'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-medium'
+                      ? 'text-[#2A3330] dark:text-[#E8EFEC] font-semibold underline underline-offset-4 decoration-[#7FAF9B] dark:decoration-[#8EC0AC]'
+                      : 'text-[#424D49] dark:text-[#A3B3AC] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] font-medium'
                   }`}
                 >
                   {opt.dot && <span className={`w-2 h-2 rounded-full ${opt.dot}`} />}
@@ -348,19 +467,19 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
 
         {/* Hairline-Divided Vertical Rows */}
         {loading ? (
-          <div className="bg-white dark:bg-[#131C2E] rounded-2xl divide-y divide-slate-100 dark:divide-slate-800/80 shadow-xs">
+          <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2]/70 dark:border-[#2C3833] divide-y divide-[#E9F0ED] dark:divide-[#26312D] shadow-xs">
             {Array.from({ length: 10 }).map((_, idx) => (
               <div key={idx} className="h-[52px] px-4 flex items-center animate-pulse">
-                <div className="h-4 w-48 rounded bg-slate-100 dark:bg-slate-800" />
+                <div className="h-4 w-48 rounded bg-[#E6F3EE] dark:bg-[#22332C]" />
               </div>
             ))}
           </div>
         ) : filteredPresentations.length === 0 ? (
-          <div className="py-12 text-center space-y-2">
-            <p className="text-[15px] font-medium text-slate-800 dark:text-slate-200">
+          <div className="py-12 text-center space-y-2 bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833]">
+            <p className="text-[15px] font-medium text-[#2A3330] dark:text-[#E8EFEC]">
               No presentations match your filter
             </p>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-[#424D49] dark:text-[#A3B3AC]">
               Try clearing your search query or switching back to All specialties.
             </p>
             <button
@@ -369,39 +488,45 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                 setSelectedSpecialty('all');
                 setMasteryFilter('all');
               }}
-              className="mt-2 inline-flex items-center px-4 min-h-[42px] rounded-xl bg-[#0F766E] text-white text-sm font-medium hover:bg-[#115E59] transition"
+              className="mt-2 inline-flex items-center px-4 min-h-[42px] rounded-xl bg-[#E6F3EE] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:text-[#E8EFEC] text-sm font-semibold hover:bg-[#D4EADF] dark:hover:bg-[#2B433A] transition"
             >
               Reset filters
             </button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-[#131C2E] rounded-2xl shadow-xs overflow-hidden divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2]/80 dark:border-[#2C3833] shadow-xs overflow-hidden divide-y divide-[#E9F0ED] dark:divide-[#26312D]">
             {filteredPresentations.map((item) => {
               const status: MasteryStatus = masteryMap[item.id] || 'not_started';
               return (
                 <Link
                   key={item.id}
                   href={`/doc/${item.id}`}
-                  className="group px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors"
+                  className="group px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 hover:bg-[#F1F6F3]/80 dark:hover:bg-[#222C28] transition-colors"
                 >
-                  {/* Left: Color-coded specialty icon + clean Title */}
+                  {/* Left: Soft pastel-coded specialty icon + clean Title */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span className={`${item.specialtyMeta.textColorClass} flex-shrink-0 opacity-90 group-hover:opacity-100 transition-opacity`}>
+                    <span
+                      className={`${item.specialtyMeta.textColorClass} flex-shrink-0 opacity-90 group-hover:opacity-100 transition-opacity`}
+                    >
                       <SpecialtyGlyph specialtyId={item.specialtyId} className="w-4 h-4" />
                     </span>
-                    <span className="text-[15px] font-medium text-slate-900 dark:text-slate-100 group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors truncate">
+                    <span className="text-[15px] font-medium text-[#2A3330] dark:text-[#E8EFEC] group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] transition-colors truncate">
                       {item.title}
                     </span>
                   </div>
 
-                  {/* Right: Subtle color-coded specialty label + clean status dot/label */}
-                  <div className="flex items-center gap-4 flex-shrink-0">
-                    <span className={`hidden sm:inline-flex items-center gap-1.5 text-[12.5px] font-medium opacity-85 whitespace-nowrap ${item.specialtyMeta.textColorClass}`}>
-                      <span className={`w-1.5 h-1.5 rounded-full ${item.specialtyMeta.dotColorClass}`} />
+                  {/* Right: Subtle pastel specialty badge + clean status dot/label */}
+                  <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+                    <span
+                      className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11.5px] font-medium whitespace-nowrap ${item.specialtyMeta.badgeClass}`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${item.specialtyMeta.dotColorClass}`}
+                      />
                       {item.specialtyMeta.label}
                     </span>
                     <span
-                      className="inline-flex items-center gap-1.5 min-w-[16px] sm:min-w-[84px] justify-end text-[12px] text-slate-500 dark:text-slate-400"
+                      className="inline-flex items-center gap-1.5 min-w-[16px] sm:min-w-[84px] justify-end text-[12px] text-[#424D49] dark:text-[#A3B3AC]"
                       title={`AKT Status: ${getMasteryLabel(status)}`}
                     >
                       <span

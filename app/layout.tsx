@@ -15,9 +15,9 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: 'gp4me — GP Consultation & AKT Revision',
+  title: "Laksha's GP Workplace",
   description:
-    'Fast UK GP clinical reference, NICE CKS presentations, prescribing tools, and AKT revision platform.',
+    'West Herts · NICE CKS presentations, prescribing tools, 2WW pathways & AKT revision.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B1120' },
+    { media: '(prefers-color-scheme: light)', color: '#F8FAF9' },
+    { media: '(prefers-color-scheme: dark)', color: '#141A18' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -60,7 +60,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 font-sans text-[15px] leading-relaxed selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-150">
+      <body className="min-h-full flex flex-col bg-[#F8FAF9] dark:bg-[#141A18] text-[#2A3330] dark:text-[#E8EFEC] font-sans text-[15px] leading-relaxed selection:bg-[#E6F3EE] selection:text-[#2A3330] dark:selection:bg-[#22332C] dark:selection:text-[#E8EFEC] transition-colors duration-150">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

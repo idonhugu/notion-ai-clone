@@ -10,7 +10,13 @@ import { PresentationView } from '@/components/PresentationView';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Document } from '@/lib/types';
 import { fetchDocumentById } from '@/lib/api/documents';
-import { isPresentationDoc, GP_HUB_ID } from '@/lib/clinicalTaxonomy';
+import {
+  isPresentationDoc,
+  GP_HUB_ID,
+  classifySpecialty,
+  stripEmojis,
+  recordRecentlyViewed,
+} from '@/lib/clinicalTaxonomy';
 
 const Editor = nextDynamic(() => import('@/components/Editor'), {
   ssr: false,
@@ -58,6 +64,11 @@ function DocumentContent() {
           setDocument(docData);
           setParentDocument(parentData);
           setNotFound(false);
+          recordRecentlyViewed({
+            id: docData.id,
+            title: stripEmojis(docData.title || 'Untitled'),
+            specialtyId: classifySpecialty(docData.title || ''),
+          });
         } else {
           setNotFound(true);
         }
