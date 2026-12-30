@@ -14,6 +14,7 @@ import {
   GraduationCap,
   CalendarClock,
   History,
+  Plus,
 } from 'lucide-react';
 import { Document } from '@/lib/types';
 import {
@@ -454,7 +455,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
       {/* Calm Scannable Vertical Presentations List */}
       <section aria-label="Presentations" className="space-y-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
-          <div className="flex items-baseline gap-2">
+          <div className="flex items-center gap-2.5 flex-wrap">
             <h2 className="text-[15.5px] font-semibold text-[#2A3330] dark:text-[#E8EFEC]">
               {selectedSpecialty === 'all'
                 ? 'All Presentations'
@@ -463,6 +464,14 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
             <span className="text-xs text-[#424D49] dark:text-[#A3B3AC] tabular-nums">
               {filteredPresentations.length}
             </span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('gp:open_new_presentation'))}
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[30px] rounded-full bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B]/80 text-[#2B5446] dark:bg-[#22332C] dark:hover:bg-[#2B433A] dark:border-[#7FAF9B]/60 dark:text-[#CBE6DA] text-[12px] font-semibold transition cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" strokeWidth={2.25} />
+              <span>New Presentation</span>
+            </button>
           </div>
 
           {/* Subtle Borderless Status Filter Links */}

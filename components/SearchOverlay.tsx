@@ -12,6 +12,7 @@ import {
   MessageSquareText,
   Users,
   FolderOpen,
+  Plus,
 } from 'lucide-react';
 import { Document } from '@/lib/types';
 import {
@@ -51,6 +52,13 @@ export function SearchOverlay({ isOpen, onClose, documents }: SearchOverlayProps
 
   const tools = useMemo(
     () => [
+      {
+        id: 'tool-new-pres',
+        title: '+ New Presentation',
+        sub: 'Generate UK-guideline notes & 5-panel Summary Sheet',
+        icon: Plus,
+        action: () => window.dispatchEvent(new CustomEvent('gp:open_new_presentation')),
+      },
       { id: 'tool-int', title: 'Drug Interactions', sub: "Stockley's / BNF interaction checker", icon: FlaskConical, action: openInteractions },
       { id: 'tool-path', title: 'Pathology Analyser', sub: 'LFTs, FIB-4, iron, CKD, TFT triage', icon: TestTubes, action: openPathology },
       { id: 'tool-derm', title: 'Derm Photos', sub: 'Lesion description & photo review', icon: Camera, action: openDermEvidence },

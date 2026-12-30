@@ -17,6 +17,7 @@ import { AccurxModal } from './AccurxModal';
 import { PatientExplainerModal } from './PatientExplainerModal';
 import { ShortcutsModal } from './ShortcutsModal';
 import { PathologyModal } from './PathologyModal';
+import { NewPresentationModal } from './NewPresentationModal';
 import { ErrorBoundary } from './ErrorBoundary';
 
 export interface ClinicalDocContext {
@@ -85,6 +86,7 @@ export function ClinicalToolsProvider({
   const [isPatientExplainerOpen, setIsPatientExplainerOpen] = useState(false);
   const [isPathologyOpen, setIsPathologyOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
+  const [isNewPresentationOpen, setIsNewPresentationOpen] = useState(false);
 
   const [activeDocContext, setActiveDocContext] = useState<ClinicalDocContext>(
     initialDocContext || { title: 'Untitled', contentMarkdown: '' }
@@ -106,7 +108,18 @@ export function ClinicalToolsProvider({
     setIsPatientExplainerOpen(false);
     setIsPathologyOpen(false);
     setIsShortcutsOpen(false);
+    setIsNewPresentationOpen(false);
   }, []);
+
+  // Global event listener so "+ New Presentation" works from dashboard, ⌘K palette, or any page
+  useEffect(() => {
+    const onOpenNewPres = () => {
+      closeAllModals();
+      setIsNewPresentationOpen(true);
+    };
+    window.addEventListener('gp:open_new_presentation', onOpenNewPres);
+    return () => window.removeEventListener('gp:open_new_presentation', onOpenNewPres);
+  }, [closeAllModals]);
 
   // Modal open / close handlers
   const openEvidence = useCallback(() => {
@@ -304,6 +317,14 @@ export function ClinicalToolsProvider({
       {/* Global Modals rendered at root workspace level */}
       {/* Keyboard Shortcuts Cheat Sheet Modal */}
       <ShortcutsModal isOpen={isShortcutsOpen} onClose={closeShortcuts} />
+
+      {/* + New Presentation Generator Modal */}
+      <ErrorBoundary fallbackTitle="New Presentation Error">
+        <NewPresentationModal
+          isOpen={isNewPresentationOpen}
+          onClose={() => setIsNewPresentationOpen(false)}
+        />
+      </ErrorBoundary>
 
       {/* Heidi Clinical Evidence Decision Support & Calculators Modal */}
       <ErrorBoundary fallbackTitle="Clinical Evidence Support Error">
