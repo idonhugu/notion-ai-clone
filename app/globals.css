@@ -1,36 +1,57 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #37352f;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --foreground: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #0F766E;
+  --accent-hover: #115E59;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 html.dark {
-  --background: #191919;
-  --foreground: #ededed;
-  background-color: #191919;
-  color: #ededed;
+  --background: #0B1120;
+  --surface: #131C2E;
+  --foreground: #F1F5F9;
+  --muted: #94A3B8;
+  --border: #1E293B;
+  --accent: #14B8A6;
+  --accent-hover: #2DD4BF;
+  background-color: #0B1120;
+  color: #F1F5F9;
 }
 
 html:not(.dark) {
-  --background: #ffffff;
-  --foreground: #37352f;
-  background-color: #ffffff;
-  color: #37352f;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --foreground: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  background-color: #F8FAFC;
+  color: #0F172A;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Minimal Notion-style Scrollbars */
+/* Crisp subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -41,15 +62,24 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(150, 150, 150, 0.25);
-  border-radius: 4px;
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(150, 150, 150, 0.45);
+  background: rgba(100, 116, 139, 0.45);
 }
 
-/* Seamless Notion-style BlockNote canvas overrides */
+/* Hide scrollbars on horizontal filter/bento strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean BlockNote overrides when Edit Notes mode is opened */
 .notion-editor-styles .bn-container,
 .bn-container {
   background: transparent !important;
@@ -63,76 +93,38 @@ body {
   background-color: transparent !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
-  font-size: inherit;
-  line-height: 1.65;
+  font-size: 15.5px;
+  line-height: 1.68;
   color: inherit !important;
-  font-family: inherit !important;
+  font-family: var(--font-inter), "Inter", sans-serif !important;
 }
 
 .bn-inline-content {
-  font-family: inherit !important;
+  font-family: var(--font-inter), "Inter", sans-serif !important;
 }
 
 .dark .bn-container,
 .dark .bn-editor {
   background: transparent !important;
-  color: #ededed !important;
+  color: #F1F5F9 !important;
 }
 
-/* Notion Authentic Text Colors */
-[data-text-color="gray"] { color: #787774 !important; }
-[data-text-color="brown"] { color: #9f6b53 !important; }
-[data-text-color="orange"] { color: #d9730d !important; }
-[data-text-color="yellow"] { color: #cb912f !important; }
-[data-text-color="green"] { color: #448361 !important; }
-[data-text-color="blue"] { color: #337ea9 !important; }
-[data-text-color="purple"] { color: #9065b0 !important; }
-[data-text-color="pink"] { color: #c14c8a !important; }
-[data-text-color="red"] { color: #d44c47 !important; }
+/* BlockNote semantic colors */
+[data-text-color="gray"] { color: #64748B !important; }
+[data-text-color="brown"] { color: #92400E !important; }
+[data-text-color="orange"] { color: #C2410C !important; }
+[data-text-color="yellow"] { color: #A16207 !important; }
+[data-text-color="green"] { color: #0F766E !important; }
+[data-text-color="blue"] { color: #0369A1 !important; }
+[data-text-color="purple"] { color: #6D28D9 !important; }
+[data-text-color="pink"] { color: #BE185D !important; }
+[data-text-color="red"] { color: #B91C1C !important; }
 
-/* Dark mode text colors */
-.dark [data-text-color="gray"] { color: #9b9a97 !important; }
-.dark [data-text-color="brown"] { color: #ba856f !important; }
-.dark [data-text-color="orange"] { color: #c77d48 !important; }
-.dark [data-text-color="yellow"] { color: #ca9849 !important; }
-.dark [data-text-color="green"] { color: #529e72 !important; }
-.dark [data-text-color="blue"] { color: #5e87c9 !important; }
-.dark [data-text-color="purple"] { color: #9d68d3 !important; }
-.dark [data-text-color="pink"] { color: #c3558c !important; }
-.dark [data-text-color="red"] { color: #df5452 !important; }
+.dark [data-text-color="gray"] { color: #94A3B8 !important; }
+.dark [data-text-color="green"] { color: #2DD4BF !important; }
+.dark [data-text-color="red"] { color: #F87171 !important; }
 
-/* Notion Authentic Background Highlight Colors */
-[data-background-color="gray"] { background-color: #f1f1ef !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="brown"] { background-color: #f4eeee !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="orange"] { background-color: #fbecdd !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="yellow"] { background-color: #fbf3db !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="green"] { background-color: #edf3ec !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="blue"] { background-color: #e7f3f8 !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="purple"] { background-color: #f4f0f7 !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="pink"] { background-color: #fbf0f4 !important; border-radius: 3px; padding: 0.1em 0.25em; }
-[data-background-color="red"] { background-color: #fdebec !important; border-radius: 3px; padding: 0.1em 0.25em; }
-
-/* Dark mode background highlight colors */
-.dark [data-background-color="gray"] { background-color: #2f2f2f !important; }
-.dark [data-background-color="brown"] { background-color: #382e2b !important; }
-.dark [data-background-color="orange"] { background-color: #3d2e24 !important; }
-.dark [data-background-color="yellow"] { background-color: #3d3725 !important; }
-.dark [data-background-color="green"] { background-color: #24362b !important; }
-.dark [data-background-color="blue"] { background-color: #233247 !important; }
-.dark [data-background-color="purple"] { background-color: #362846 !important; }
-.dark [data-background-color="pink"] { background-color: #3b2633 !important; }
-.dark [data-background-color="red"] { background-color: #3e2828 !important; }
-
-/* Inline AI animation pulse */
-@keyframes ai-glow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(147, 51, 234, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(147, 51, 234, 0.45);
-  }
-}
-
-.ai-glow {
-  animation: ai-glow 2.5s infinite ease-in-out;
+/* Safe-area padding helper for sticky mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
 }

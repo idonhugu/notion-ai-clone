@@ -129,63 +129,49 @@ export function TopNav({
   };
 
   return (
-    <header className="sticky top-0 z-30 flex flex-col bg-white/90 dark:bg-[#191919]/90 backdrop-blur-md border-b border-neutral-100 dark:border-neutral-800/80 transition-colors">
+    <header className="sticky top-14 z-20 flex flex-col bg-[#F8FAFC]/95 dark:bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
       <div className="flex items-center justify-between px-3 md:px-6 py-2">
-        {/* Left: Breadcrumbs & Save Indicator */}
-        <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-neutral-500 dark:text-neutral-400 min-w-0 shrink pr-2 pl-9 md:pl-0">
+        {/* Left: Minimal Back & Save Indicator (No Notion Workspace Breadcrumbs) */}
+        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 min-w-0 shrink pr-2">
         <Link
           href="/"
-          className="hover:text-neutral-900 dark:hover:text-neutral-100 transition truncate hidden sm:inline"
+          className="hover:text-[#0F766E] dark:hover:text-teal-300 font-medium transition truncate inline-flex items-center gap-1"
         >
-          Workspace
+          <FileText className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Notes</span>
         </Link>
 
-        {parentDocument && (
-          <>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-300 dark:text-neutral-700 flex-shrink-0" />
-            <Link
-              href={`/doc/${parentDocument.id}`}
-              className="hover:text-neutral-900 dark:hover:text-neutral-100 transition truncate max-w-[120px]"
-            >
-              {parentDocument.icon && <span className="mr-1">{parentDocument.icon}</span>}
-              <span>{parentDocument.title || 'Untitled'}</span>
-            </Link>
-          </>
-        )}
+        <ChevronRight className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 flex-shrink-0" />
 
-        <ChevronRight className="w-3.5 h-3.5 text-neutral-300 dark:text-neutral-700 flex-shrink-0 hidden sm:inline" />
-
-        <div className="flex items-center gap-1.5 font-medium text-neutral-900 dark:text-neutral-100 truncate max-w-[150px] sm:max-w-xs">
-          <span>{doc.icon || '📄'}</span>
-          <span className="truncate">{doc.title || 'Untitled'}</span>
+        <div className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[170px] sm:max-w-xs">
+          <span className="truncate">{(doc.title || 'Untitled').replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, '').trim() || 'Untitled'}</span>
         </div>
 
-        <div className="h-3 w-[1px] bg-neutral-200 dark:bg-neutral-800 hidden xs:block mx-0.5 sm:mx-1" />
+        <div className="h-3 w-[1px] bg-slate-200 dark:bg-slate-700 hidden xs:block mx-0.5 sm:mx-1" />
 
         {/* Save & Sync Status (Visible on mobile & desktop, tap to refresh) */}
         <button
           type="button"
           onClick={onManualSync}
-          className="flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition select-none flex-shrink-0 cursor-pointer"
+          className="flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] hover:bg-slate-200/70 dark:hover:bg-slate-800 transition select-none flex-shrink-0 cursor-pointer"
           title="Click to force-sync with cloud database"
         >
           {saveStatus === 'saving' && (
             <>
-              <Loader2 className="w-3 h-3 animate-spin text-purple-600" />
-              <span className="text-purple-600 dark:text-purple-400 font-medium">Syncing...</span>
+              <Loader2 className="w-3 h-3 animate-spin text-[#0F766E] dark:text-teal-400" />
+              <span className="text-[#0F766E] dark:text-teal-400 font-medium">Saving...</span>
             </>
           )}
           {(saveStatus === 'saved' || saveStatus === 'local') && (
             <>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-neutral-500 dark:text-neutral-400 font-medium hidden xs:inline">Synced</span>
-              <span className="text-neutral-400 dark:text-neutral-500 text-[10px] hidden sm:inline">• tap to refresh</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="text-slate-500 dark:text-slate-400 font-medium hidden xs:inline">Saved</span>
             </>
           )}
           {saveStatus === 'error' && (
             <>
               <AlertCircle className="w-3 h-3 text-amber-500" />
-              <span className="text-amber-500 font-medium">Retry Sync</span>
+              <span className="text-amber-500 font-medium">Retry</span>
             </>
           )}
         </button>

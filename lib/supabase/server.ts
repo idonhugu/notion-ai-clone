@@ -10,10 +10,12 @@ export async function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_URL;
 
   const fallbackKey = Buffer.from(DEFAULT_KEY_B64, 'base64').toString('utf-8');
-  const supabaseAnonKey =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || fallbackKey;
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    fallbackKey;
 
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  return createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();

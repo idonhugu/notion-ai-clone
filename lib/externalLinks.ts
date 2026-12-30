@@ -1,0 +1,180 @@
+export interface ExternalGpLink {
+  id: string;
+  label: string;
+  subtitle: string;
+  href: string;
+  iconName:
+    | 'Mic'
+    | 'Sparkles'
+    | 'Stethoscope'
+    | 'Pill'
+    | 'BookMarked'
+    | 'FileCheck2'
+    | 'ScanFace'
+    | 'Baby'
+    | 'ShieldCheck'
+    | 'HeartPulse'
+    | 'BookOpen'
+    | 'Library'
+    | 'GraduationCap'
+    | 'Award';
+  tintClass: string;
+}
+
+export interface ExternalLinkGroup {
+  id: string;
+  title: string;
+  links: ExternalGpLink[];
+}
+
+/**
+ * Top core tools displayed in the compact homepage strip (keeps homepage uncluttered).
+ */
+export const EXTERNAL_GP_LINKS: ExternalGpLink[] = [
+  {
+    id: 'heidi',
+    label: 'Heidi Pro',
+    subtitle: 'AI clinical scribe',
+    href: 'https://scribe.heidihealth.com/',
+    iconName: 'Mic',
+    tintClass: 'text-teal-700 bg-teal-50 dark:text-teal-300 dark:bg-teal-950/60',
+  },
+  {
+    id: 'claude',
+    label: 'Claude',
+    subtitle: 'Clinical AI assistant',
+    href: 'https://claude.ai/',
+    iconName: 'Sparkles',
+    tintClass: 'text-orange-700 bg-orange-50 dark:text-orange-300 dark:bg-orange-950/60',
+  },
+  {
+    id: 'medwise',
+    label: 'Medwise AI',
+    subtitle: 'Point-of-care search',
+    href: 'https://app.medwise.ai/',
+    iconName: 'Stethoscope',
+    tintClass: 'text-sky-700 bg-sky-50 dark:text-sky-300 dark:bg-sky-950/60',
+  },
+  {
+    id: 'bnf',
+    label: 'BNF',
+    subtitle: 'NICE drug formulary',
+    href: 'https://bnf.nice.org.uk/',
+    iconName: 'Pill',
+    tintClass: 'text-indigo-700 bg-indigo-50 dark:text-indigo-300 dark:bg-indigo-950/60',
+  },
+  {
+    id: 'nice-cks',
+    label: 'NICE CKS',
+    subtitle: 'Clinical knowledge summaries',
+    href: 'https://cks.nice.org.uk/',
+    iconName: 'BookMarked',
+    tintClass: 'text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/60',
+  },
+  {
+    id: 'nice-guidance',
+    label: 'NICE Guidance',
+    subtitle: 'Full NICE guidelines library',
+    href: 'https://www.nice.org.uk/guidance',
+    iconName: 'FileCheck2',
+    tintClass: 'text-slate-700 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
+  },
+];
+
+/**
+ * Grouped external reference, prescribing, leaflets, and training links for the /tools page.
+ */
+export const EXTERNAL_TOOL_GROUPS: ExternalLinkGroup[] = [
+  {
+    id: 'reference-prescribing',
+    title: 'Clinical Reference & Prescribing',
+    links: [
+      {
+        id: 'pcds',
+        label: 'PCDS',
+        subtitle: 'Primary Care Dermatology Society',
+        href: 'https://www.pcds.org.uk/',
+        iconName: 'ScanFace',
+        tintClass: 'text-orange-700 bg-orange-50 dark:text-orange-300 dark:bg-orange-950/60',
+      },
+      {
+        id: 'dermnet',
+        label: 'DermNet',
+        subtitle: 'Dermatology image & clinical atlas',
+        href: 'https://dermnetnz.org/',
+        iconName: 'Library',
+        tintClass: 'text-amber-700 bg-amber-50 dark:text-amber-300 dark:bg-amber-950/60',
+      },
+      {
+        id: 'bumps',
+        label: 'BUMPS',
+        subtitle: 'Best Use of Medicines in Pregnancy',
+        href: 'https://www.medicinesinpregnancy.org/',
+        iconName: 'Baby',
+        tintClass: 'text-pink-700 bg-pink-50 dark:text-pink-300 dark:bg-pink-950/60',
+      },
+      {
+        id: 'sps',
+        label: 'SPS',
+        subtitle: 'Specialist Pharmacy Service',
+        href: 'https://sps.nhs.uk/',
+        iconName: 'ShieldCheck',
+        tintClass: 'text-teal-700 bg-teal-50 dark:text-teal-300 dark:bg-teal-950/60',
+      },
+      {
+        id: 'qrisk3',
+        label: 'QRISK3',
+        subtitle: '10-year CVD risk calculator',
+        href: 'https://qrisk.org/',
+        iconName: 'HeartPulse',
+        tintClass: 'text-rose-700 bg-rose-50 dark:text-rose-300 dark:bg-rose-950/60',
+      },
+    ],
+  },
+  {
+    id: 'leaflets-training',
+    title: 'Patient Leaflets & Training',
+    links: [
+      {
+        id: 'patient-info',
+        label: 'Patient.info',
+        subtitle: 'UK patient information leaflets',
+        href: 'https://patient.info/',
+        iconName: 'BookOpen',
+        tintClass: 'text-sky-700 bg-sky-50 dark:text-sky-300 dark:bg-sky-950/60',
+      },
+      {
+        id: 'bad-pil',
+        label: 'BAD Patient Leaflets',
+        subtitle: 'Skin Health Info A–Z leaflets',
+        href: 'https://www.skinhealthinfo.org.uk/a-z-conditions-treatments/',
+        iconName: 'FileCheck2',
+        tintClass: 'text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/60',
+      },
+      {
+        id: 'gpnotebook',
+        label: 'GPnotebook',
+        subtitle: 'Primary care clinical encyclopaedia',
+        href: 'https://gpnotebook.com/en-GB',
+        iconName: 'BookMarked',
+        tintClass: 'text-indigo-700 bg-indigo-50 dark:text-indigo-300 dark:bg-indigo-950/60',
+      },
+      {
+        id: 'fourteenfish',
+        label: 'FourteenFish',
+        subtitle: 'RCGP portfolio & AKT revision',
+        href: 'https://www.fourteenfish.com/',
+        iconName: 'GraduationCap',
+        tintClass: 'text-violet-700 bg-violet-50 dark:text-violet-300 dark:bg-violet-950/60',
+      },
+      {
+        id: 'rcgp',
+        label: 'RCGP',
+        subtitle: 'Curriculum, training & guidelines',
+        href: 'https://www.rcgp.org.uk/',
+        iconName: 'Award',
+        tintClass: 'text-slate-700 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
+      },
+    ],
+  },
+];

@@ -1,16 +1,31 @@
 {
-  "name": "Laksha's WorkSpace",
-  "short_name": "Laksha's WorkSpace",
-  "description": "Block-based workspace with Google Gemini 1.5 Flash AI and Supabase",
+  "name": "GP Clinic & AKT",
+  "short_name": "GP Clinic",
+  "description": "UK GP clinical reference, NICE CKS presentations, prescribing tools, and AKT revision.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "categories": ["medical", "education", "reference"],
   "icons": [
     {
-      "src": "/favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }

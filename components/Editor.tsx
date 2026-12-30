@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useCreateBlockNote } from '@blocknote/react';
 import { BlockNoteView } from '@blocknote/mantine';
 import { FileText, Kanban, Sparkles, FolderOpen, Folder } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
 import { updateDocument, createDocument } from '@/lib/api/documents';
 import { CoverImage } from './CoverImage';
 import { IconPicker } from './IconPicker';
@@ -206,7 +205,6 @@ export default function Editor({
 
   const titleInputRef = useRef<HTMLInputElement>(null);
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const supabase = createClient();
 
   // Create BlockNote editor instance
   const editor = useCreateBlockNote({
@@ -464,7 +462,7 @@ export default function Editor({
         }
       }, 1000);
     },
-    [doc.id, title, icon, coverImage, isFavorite, editor, supabase, onUpdateDocument]
+    [doc.id, title, icon, coverImage, isFavorite, editor, onUpdateDocument]
   );
 
   // Immediate atomic save for file and folder operations (no 1000ms debounce delay)
@@ -1100,8 +1098,8 @@ export default function Editor({
   };
 
   return (
-    <div className="relative min-h-screen bg-white dark:bg-[#191919] text-neutral-900 dark:text-neutral-100 flex flex-col transition-colors">
-      {/* Top Navigation Bar with Breadcrumbs & Notion Controls */}
+    <div className="relative min-h-[80vh] bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 flex flex-col transition-colors">
+      {/* Compact Page Utility Bar */}
       <TopNav
         document={{ ...doc, title, icon, is_favorite: isFavorite }}
         parentDocument={parentDocument}
@@ -1142,95 +1140,47 @@ export default function Editor({
         onToggleTextSpace={() => handleToggleTextSpace()}
       />
 
-      {/* Cover Image banner */}
-      <CoverImage
-        url={coverImage}
-        onUpdate={(newCover) => {
-          setCoverImage(newCover);
-          saveDocument({ cover_image: newCover });
-        }}
-      />
-
-      {/* Main Workspace Row: Canvas + Dockable AI Copilot Drawer */}
+      {/* Main Content Card + Dockable AI Drawer */}
       <div className="flex flex-1 min-w-0">
         <div
           className={`flex-1 min-w-0 mx-auto transition-all duration-200 ${
-            isFullWidth ? 'max-w-full px-4 sm:px-8 md:px-14' : 'max-w-4xl px-3.5 sm:px-6 md:px-12'
-          } pt-5 pb-32`}
+            isFullWidth ? 'max-w-full px-4 sm:px-8' : 'max-w-4xl px-3 sm:px-6'
+          } pt-5 pb-24`}
         >
-          {/* Page Icon Picker (Clean single emoji) */}
-          <IconPicker
-            icon={icon}
-            onUpdate={(newIcon) => {
-              setIcon(newIcon);
-              saveDocument({ icon: newIcon });
-            }}
-          />
+          <div className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-7">
+            {/* Title Input (clean, emoji-free) */}
+            <input
+              ref={titleInputRef}
+              type="text"
+              value={title}
+              onChange={(e) => {
+                const newTitle = e.target.value;
+                setTitle(newTitle);
+                if (onUpdateDocument) {
+                  onUpdateDocument({ title: newTitle });
+                }
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('notion:doc_updated', {
+                      detail: { id: doc.id, title: newTitle, _source: 'local_editor' },
+                    })
+                  );
+                }
+                saveDocument({ title: newTitle });
+              }}
+              onKeyDown={(e) => {
+                e.stopPropagation();
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  editor?.focus();
+                }
+              }}
+              placeholder="Untitled note"
+              className="w-full text-2xl sm:text-3xl font-bold bg-transparent border-none outline-none placeholder:text-slate-300 dark:placeholder:text-slate-600 text-slate-900 dark:text-white mb-5 pb-3 border-b border-slate-100 dark:border-slate-800 tracking-tight"
+            />
 
-          {/* Title Input (Full Unicode & Space Key Support) */}
-          <input
-            ref={titleInputRef}
-            type="text"
-            value={title}
-            onChange={(e) => {
-              const newTitle = e.target.value;
-              setTitle(newTitle);
-              if (onUpdateDocument) {
-                onUpdateDocument({ title: newTitle });
-              }
-              if (typeof window !== 'undefined') {
-                window.dispatchEvent(
-                  new CustomEvent('notion:doc_updated', {
-                    detail: { id: doc.id, title: newTitle, _source: 'local_editor' },
-                  })
-                );
-              }
-              saveDocument({ title: newTitle });
-            }}
-            onKeyDown={(e) => {
-              // Crucial: Stop propagation so Space key and unicode inputs are never blocked by outside listeners
-              e.stopPropagation();
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                editor?.focus();
-              }
-            }}
-            placeholder="Untitled"
-            className="w-full text-2xl sm:text-3xl md:text-4xl font-bold bg-transparent border-none outline-none placeholder:text-neutral-300 dark:placeholder:text-neutral-700 text-neutral-900 dark:text-neutral-100 mb-4 tracking-tight"
-          />
-
-          {/* Notion View Switcher Tabs: Document Canvas vs Kanban Board */}
-          <div className="flex items-center gap-2 border-b border-neutral-100 dark:border-neutral-800 pb-3 mb-6">
-            <button
-              onClick={() => setActiveView('document')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                activeView === 'document'
-                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 shadow-xs'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-900'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Document Canvas</span>
-            </button>
-
-            <button
-              onClick={() => setActiveView('board')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                activeView === 'board'
-                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 shadow-xs'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-900'
-              }`}
-            >
-              <Kanban className="w-3.5 h-3.5" />
-              <span>Project Board</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-neutral-200/60 dark:bg-neutral-700/60">
-                {cards.length}
-              </span>
-            </button>
-          </div>
-
-          {/* VIEW 1: Document Canvas */}
-          {activeView === 'document' && (
+          {/* Main Notes & Attachments Content */}
+          {true && (
             <div className="space-y-6">
               {/* Task Checklist Progress Bar (only if text notes enabled and tasks exist) */}
               {isTextSpaceEnabled && checklistStats.total > 0 && (
@@ -1366,26 +1316,17 @@ export default function Editor({
                     <button
                       type="button"
                       onClick={() => setIsAttachmentsEnabled(true)}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 bg-neutral-50 dark:bg-neutral-800/50 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700/80 transition shadow-2xs cursor-pointer"
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F766E] dark:hover:text-teal-300 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
                     >
-                      <Folder className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                      <span>+ Folders & PDFs</span>
+                      <Folder className="w-3.5 h-3.5 text-[#0F766E] dark:text-teal-400" />
+                      <span>+ Folders &amp; PDFs</span>
                     </button>
                   )}
                 </div>
               )}
             </div>
           )}
-
-          {/* VIEW 2: Kanban Board */}
-          {activeView === 'board' && (
-            <KanbanBoard
-              documentTitle={title}
-              documentContent={docMarkdown}
-              cards={cards}
-              onUpdateCards={handleUpdateCards}
-            />
-          )}
+          </div>
         </div>
 
         {/* Dockable Laksha's WorkSpace AI Copilot Drawer ("Chat with your page & documents") */}

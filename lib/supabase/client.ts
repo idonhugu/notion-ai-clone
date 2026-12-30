@@ -2,23 +2,24 @@ import { createBrowserClient } from '@supabase/ssr';
 
 let browserClient: ReturnType<typeof createBrowserClient> | null = null;
 
-const DEFAULT_URL = 'https://dkualqsjkxojzjojilfh.supabase.co';
-const DEFAULT_KEY_B64 = 'c2Jfc2VjcmV0XzVLV0hGcVVJQ2JaLTBadTl5M2Q5RmdfVlVtSm1LVVk=';
-
-export function createClient() {
+/**
+ * Returns a browser Supabase client ONLY when a valid public/publishable anon key
+ * is configured via NEXT_PUBLIC_SUPABASE_ANON_KEY.
+ *
+ * Strictly refuses secret/service-role keys (e.g. sb_secret_...) so they are never
+ * exposed to the browser or sent to Realtime WebSockets.
+ */
+export function createClient(): ReturnType<typeof createBrowserClient> | null {
   if (browserClient) return browserClient;
 
-  const supabaseUrl =
-    process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_URL;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+  const publicAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
 
-  const fallbackKey =
-    typeof window !== 'undefined'
-      ? atob(DEFAULT_KEY_B64)
-      : Buffer.from(DEFAULT_KEY_B64, 'base64').toString('utf-8');
+  // Never instantiate a browser client without a key or with a secret key
+  if (!supabaseUrl || !publicAnonKey || publicAnonKey.startsWith('sb_secret_')) {
+    return null;
+  }
 
-  const supabaseAnonKey =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || fallbackKey;
-
-  browserClient = createBrowserClient(supabaseUrl, supabaseAnonKey);
+  browserClient = createBrowserClient(supabaseUrl, publicAnonKey);
   return browserClient;
 }

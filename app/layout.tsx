@@ -1,33 +1,47 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import '@blocknote/mantine/style.css';
-import '@blocknote/core/fonts/inter.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Laksha's WorkSpace",
+  title: 'GP Clinic & AKT — UK Primary Care Reference',
   description:
-    "Laksha's WorkSpace - Connected workspace & AI clinical assistant powered by Next.js, Gemini Flash, and Supabase.",
+    'Fast UK GP clinical reference, NICE CKS presentations, prescribing tools, and AKT revision platform.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: "Laksha's WorkSpace",
+    title: 'GP Clinic & AKT',
   },
   formatDetection: {
     telephone: false,
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/favicon.ico',
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#7c3aed',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1120' },
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -40,12 +54,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
+        <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
-      <body className="min-h-full flex flex-col bg-white dark:bg-[#191919] text-neutral-900 dark:text-neutral-100 font-sans selection:bg-purple-200 selection:text-purple-900 transition-colors duration-150">
+      <body className="min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 font-sans text-[15px] leading-relaxed selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900/60 dark:selection:text-teal-100 transition-colors duration-150">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

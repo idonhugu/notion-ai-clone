@@ -16,46 +16,39 @@ const ThemeContext = createContext<ThemeContextType>({
   setTheme: () => {},
 });
 
+const THEME_KEY = 'gp_theme_v1';
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     let stored: Theme | null = null;
     try {
-      stored = localStorage.getItem('notion_theme') as Theme | null;
+      const v = localStorage.getItem(THEME_KEY);
+      if (v === 'light' || v === 'dark') stored = v;
     } catch {}
 
-    if (stored) {
-      setThemeState(stored);
-      if (stored === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+    // Always default to crisp Light Mode for clinical readability
+    const initial: Theme = stored || 'light';
+    setThemeState(initial);
+    if (initial === 'dark') {
+      document.documentElement.classList.add('dark');
     } else {
-      // Default to light mode for crisp Notion aesthetic, or match system
-      try {
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const initialTheme = prefersDark ? 'dark' : 'light';
-        setThemeState(initialTheme);
-        if (initialTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch {
-        setThemeState('light');
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.remove('dark');
+    }
+
+    // Register minimal PWA service worker safely (pass-through so live Supabase data stays fresh)
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        // Non-fatal in dev or restricted contexts
+      });
     }
   }, []);
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
     try {
-      localStorage.setItem('notion_theme', newTheme);
+      localStorage.setItem(THEME_KEY, newTheme);
     } catch {}
     if (newTheme === 'dark') {
       document.documentElement.classList.add('dark');

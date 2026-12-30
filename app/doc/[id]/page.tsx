@@ -1,33 +1,38 @@
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import nextDynamic from 'next/dynamic';
-import { WorkspaceLayout } from '@/components/WorkspaceLayout';
+import Link from 'next/link';
+import { Loader2, ArrowLeft, Eye, FileText } from 'lucide-react';
+import { AppShell } from '@/components/AppShell';
+import { PresentationView } from '@/components/PresentationView';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Document } from '@/lib/types';
 import { fetchDocumentById } from '@/lib/api/documents';
-import { Loader2, ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
+import { isPresentationDoc, GP_HUB_ID } from '@/lib/clinicalTaxonomy';
 
 const Editor = nextDynamic(() => import('@/components/Editor'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-screen items-center justify-center bg-white dark:bg-[#191919]">
-      <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
+    <div className="flex min-h-[60vh] items-center justify-center">
+      <Loader2 className="w-6 h-6 animate-spin text-[#0F766E]" />
     </div>
   ),
 });
 
 function DocumentContent() {
   const params = useParams();
+  const searchParams = useSearchParams();
   const id = params?.id as string;
   const router = useRouter();
+  const initialMode = searchParams?.get('mode') === 'akt' ? 'akt' : 'clinic';
 
   const [document, setDocument] = useState<Document | null>(null);
   const [parentDocument, setParentDocument] = useState<Document | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [isEditingNotes, setIsEditingNotes] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -36,6 +41,13 @@ function DocumentContent() {
       if (!id) return;
       setLoading(true);
       setNotFound(false);
+      setIsEditingNotes(false);
+
+      // If user visits the legacy GP Common Presentations hub index URL, route straight to the new homepage
+      if (id === GP_HUB_ID) {
+        router.replace('/');
+        return;
+      }
 
       try {
         const { document: docData, parentDocument: parentData } = await fetchDocumentById(id);
@@ -46,12 +58,6 @@ function DocumentContent() {
           setDocument(docData);
           setParentDocument(parentData);
           setNotFound(false);
-          if (typeof window !== 'undefined') {
-            try {
-              localStorage.setItem('notion_last_active_doc', docData.id);
-              localStorage.setItem('notion_last_active_time', String(Date.now()));
-            } catch {}
-          }
         } else {
           setNotFound(true);
         }
@@ -68,55 +74,90 @@ function DocumentContent() {
     return () => {
       isMounted = false;
     };
-  }, [id]);
+  }, [id, router]);
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-white dark:bg-[#191919]">
-        <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
-      </div>
+      <AppShell activeDocId={id}>
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin text-[#0F766E]" />
+        </div>
+      </AppShell>
     );
   }
 
   if (notFound || !document) {
     return (
-      <WorkspaceLayout activeDocId={id}>
-        <div className="flex flex-col items-center justify-center h-full p-8 text-center min-h-[70vh]">
-          <div className="text-4xl mb-3">📄</div>
-          <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            Document not found
+      <AppShell activeDocId={id}>
+        <div className="flex flex-col items-center justify-center p-8 text-center min-h-[65vh]">
+          <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center mb-3">
+            <FileText className="w-6 h-6" />
+          </div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            Page not found
           </h2>
-          <p className="text-sm text-neutral-500 mt-1 max-w-sm mb-6">
-            This document may have been deleted, or you might not have permission to view it.
+          <p className="text-sm text-slate-500 mt-1 max-w-sm mb-6">
+            This presentation or note may have been archived or moved.
           </p>
           <Link
             href="/"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-600 text-white text-xs font-medium hover:bg-purple-700 transition"
+            className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0F766E] text-white text-sm font-medium hover:bg-[#115E59] transition"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Back to Workspace
+            <ArrowLeft className="w-4 h-4" />
+            Back to Home
           </Link>
         </div>
-      </WorkspaceLayout>
+      </AppShell>
     );
   }
 
+  const showPresentationView = isPresentationDoc(document) && !isEditingNotes;
+
   return (
-    <WorkspaceLayout activeDocId={document.id} initialDoc={document}>
-      <ErrorBoundary fallbackTitle="Clinical Document Error" fallbackMessage="Could not render this clinical document view.">
-        <Editor
-          key={document.id}
-          document={document}
-          parentDocument={parentDocument}
-          onDelete={(delId) => {
-            router.push('/');
-          }}
-          onUpdateDocument={(updated) => {
-            setDocument((prev) => (prev ? { ...prev, ...updated } : null));
-          }}
-        />
-      </ErrorBoundary>
-    </WorkspaceLayout>
+    <AppShell activeDocId={document.id} initialDoc={document}>
+      {showPresentationView ? (
+        <ErrorBoundary
+          fallbackTitle="Presentation View Error"
+          fallbackMessage="Could not render this clinical presentation."
+        >
+          <PresentationView
+            document={document}
+            initialMode={initialMode}
+            onOpenEditor={() => setIsEditingNotes(true)}
+          />
+        </ErrorBoundary>
+      ) : (
+        <div>
+          {isPresentationDoc(document) && isEditingNotes && (
+            <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-3">
+              <button
+                onClick={() => setIsEditingNotes(false)}
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-xs font-semibold text-[#0F766E] dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition"
+              >
+                <Eye className="w-4 h-4" />
+                Back to Clinic / AKT view
+              </button>
+            </div>
+          )}
+          <ErrorBoundary
+            fallbackTitle="Clinical Notes Error"
+            fallbackMessage="Could not render the notes editor for this page."
+          >
+            <Editor
+              key={document.id}
+              document={document}
+              parentDocument={parentDocument}
+              onDelete={() => {
+                router.push('/');
+              }}
+              onUpdateDocument={(updated) => {
+                setDocument((prev) => (prev ? { ...prev, ...updated } : null));
+              }}
+            />
+          </ErrorBoundary>
+        </div>
+      )}
+    </AppShell>
   );
 }
 
@@ -124,8 +165,8 @@ export default function DocumentPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-white dark:bg-[#191919]">
-          <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
+        <div className="flex h-screen items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1120]">
+          <Loader2 className="w-6 h-6 animate-spin text-[#0F766E]" />
         </div>
       }
     >

@@ -15,7 +15,6 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
 import { createDocument, updateDocument } from '@/lib/api/documents';
 import { Document } from '@/lib/types';
 
@@ -34,7 +33,6 @@ export function SubPagesList({
   const [loading, setLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const router = useRouter();
-  const supabase = createClient();
 
   useEffect(() => {
     let isMounted = true;
@@ -113,13 +111,13 @@ export function SubPagesList({
   };
 
   return (
-    <div className="my-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
+    <div className="my-6 pt-4 border-t border-slate-200 dark:border-slate-800">
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <FolderOpen className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider">
-            Sub-pages & Child Documents ({subpages.length})
+          <FolderOpen className="w-4 h-4 text-[#0F766E] dark:text-teal-400" />
+          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+            Linked Notes ({subpages.length})
           </span>
         </div>
 
@@ -128,24 +126,24 @@ export function SubPagesList({
             onClick={() => {
               window.dispatchEvent(new CustomEvent('notion:open_ai_presentation_modal'));
             }}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/60 hover:bg-purple-200 dark:hover:bg-purple-900/60 border border-purple-300/60 dark:border-purple-700/60 transition shadow-xs"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0F766E] dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-200 dark:border-teal-800 transition"
             title="Use AI to generate a clinical presentation with NICE CKS guidance"
           >
-            <Stethoscope className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+            <Stethoscope className="w-3.5 h-3.5" />
             <span>Add Presentation (AI)</span>
           </button>
 
           <button
             onClick={handleCreateSubpage}
             disabled={isCreating}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 border border-neutral-200 dark:border-neutral-700 transition shadow-xs"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"
           >
             {isCreating ? (
               <Loader2 className="w-3 h-3 animate-spin" />
             ) : (
               <Plus className="w-3 h-3" />
             )}
-            <span>New Sub-page</span>
+            <span>New Note</span>
           </button>
 
           {onClose && (
@@ -197,10 +195,12 @@ export function SubPagesList({
               className="group relative flex items-center justify-between p-3 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-[#202020] hover:border-purple-300 dark:hover:border-purple-800/80 hover:shadow-sm transition"
             >
               <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                <span className="text-base flex-shrink-0">{sub.icon || '📄'}</span>
+                <span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 inline-flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-3.5 h-3.5" />
+                </span>
                 <div className="truncate">
-                  <div className="text-xs font-semibold text-neutral-800 dark:text-neutral-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition truncate">
-                    {sub.title || 'Untitled'}
+                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition truncate">
+                    {(sub.title || 'Untitled').replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, '').trim() || 'Untitled'}
                   </div>
                   <div className="text-[10px] text-neutral-400">
                     Updated {new Date(sub.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}

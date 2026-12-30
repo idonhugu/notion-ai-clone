@@ -70,21 +70,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 via-white to-purple-50/40 dark:from-neutral-950 dark:via-neutral-900 dark:to-purple-950/20 px-4 py-12">
-      <div className="w-full max-w-md bg-white dark:bg-neutral-900 rounded-2xl shadow-2xl border border-neutral-200/80 dark:border-neutral-800 p-8 animate-in fade-in duration-200">
+    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1120] px-4 py-12">
+      <div className="w-full max-w-md bg-white dark:bg-[#131C2E] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-purple-600 text-white font-bold text-xl shadow-lg shadow-purple-600/25 mb-3">
-            L
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#0F766E] text-white font-bold text-xl shadow-sm mb-3">
+            +
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 flex items-center justify-center gap-2">
-            Laksha's WorkSpace
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">
-              Admin Portal
-            </span>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-2">
+            GP Clinic &amp; AKT
           </h1>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-            Please sign in to access your workspace and AI documents
+          <p className="text-[14px] text-slate-500 dark:text-slate-400 mt-1">
+            Sign in to access UK clinical presentations and revision tools
           </p>
         </div>
 
@@ -121,17 +118,17 @@ export default function LoginPage() {
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="laksha"
                 autoComplete="username"
-                className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/50 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-purple-600/30 focus:border-purple-600 transition"
+                className="w-full pl-9 pr-3 py-2.5 min-h-[44px] text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-[#0F766E] transition"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 required
@@ -139,7 +136,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••"
                 autoComplete="current-password"
-                className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/50 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-purple-600/30 focus:border-purple-600 transition"
+                className="w-full pl-9 pr-3 py-2.5 min-h-[44px] text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-[#0F766E] transition"
               />
             </div>
           </div>
@@ -147,13 +144,13 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-2.5 px-4 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-md shadow-purple-600/20 transition disabled:opacity-50"
+            className="w-full mt-2 py-2.5 px-4 min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
               <>
-                <span>Sign In as Admin</span>
+                <span>Sign In</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
@@ -161,19 +158,16 @@ export default function LoginPage() {
         </form>
 
         {/* One-Tap Sign In Helper for Mobile & Desktop */}
-        <div className="mt-6 pt-5 border-t border-neutral-100 dark:border-neutral-800 text-center space-y-2">
+        <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center space-y-2">
           <button
             type="button"
             onClick={handleInstantSignIn}
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-sm transition disabled:opacity-50 cursor-pointer"
+            className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-[#0F766E] dark:text-teal-300 border border-teal-200 dark:border-teal-800 font-semibold text-xs flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4" />
-            <span>1-Tap Instant Access as Laksha</span>
+            <span>Quick Access as Laksha</span>
           </button>
-          <p className="text-[10px] text-neutral-400">
-            Or login with credentials: <strong>laksha</strong> / <strong>1202</strong>
-          </p>
         </div>
       </div>
     </div>
