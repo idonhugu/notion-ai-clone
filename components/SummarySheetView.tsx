@@ -104,6 +104,78 @@ interface SummarySheetViewProps {
   onSheetGenerated: (sheet: SummarySheetData) => void;
 }
 
+const VERCEL_SAFE_UPLOAD_BYTES = 4 * 1024 * 1024; // 4 MB safety margin under Vercel's 4.5 MB limit
+
+function formatMb(bytes: number): string {
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+/**
+ * Resize/compress uploaded screenshots client-side (max 1600px, JPEG quality ~0.80)
+ * so Retina PNGs stay crisp for flowchart text while fitting comfortably under Vercel's 4.5 MB limit.
+ */
+async function compressImageForUpload(file: File): Promise<File> {
+  if (typeof window === 'undefined' || !file.type.startsWith('image/')) {
+    return file;
+  }
+
+  const bitmapUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Could not decode image in browser.'));
+      el.src = bitmapUrl;
+    });
+
+    const attempts: Array<{ maxDim: number; quality: number }> = [
+      { maxDim: 1600, quality: 0.8 },
+      { maxDim: 1280, quality: 0.72 },
+      { maxDim: 1024, quality: 0.65 },
+    ];
+
+    let lastBlob: Blob | null = null;
+    for (const cfg of attempts) {
+      const scale = Math.min(1, cfg.maxDim / Math.max(img.width, img.height));
+      const targetW = Math.max(1, Math.round(img.width * scale));
+      const targetH = Math.max(1, Math.round(img.height * scale));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return file;
+
+      // White backdrop prevents transparent PNG areas from turning black in JPEG
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, targetW, targetH);
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, 'image/jpeg', cfg.quality)
+      );
+      if (blob) {
+        lastBlob = blob;
+        if (blob.size <= VERCEL_SAFE_UPLOAD_BYTES) {
+          const baseName = file.name.replace(/\.[^.]+$/, '') || 'red-whale-sheet';
+          return new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+        }
+      }
+    }
+
+    if (lastBlob) {
+      const baseName = file.name.replace(/\.[^.]+$/, '') || 'red-whale-sheet';
+      return new File([lastBlob], `${baseName}.jpg`, { type: 'image/jpeg' });
+    }
+    return file;
+  } catch (err) {
+    console.warn('Client image compression skipped, falling back to original file:', err);
+    return file;
+  } finally {
+    URL.revokeObjectURL(bitmapUrl);
+  }
+}
+
 export function SummarySheetView({
   presentationId,
   presentationTitle,
@@ -112,6 +184,7 @@ export function SummarySheetView({
   onSheetGenerated,
 }: SummarySheetViewProps) {
   const [uploading, setUploading] = useState(false);
+  const [statusText, setStatusText] = useState<string>('');
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [migrationHint, setMigrationHint] = useState(false);
@@ -123,46 +196,96 @@ export function SummarySheetView({
     setMigrationHint(false);
 
     const lower = file.name.toLowerCase();
-    const ok =
-      file.type === 'application/pdf' ||
+    const isPdf = file.type === 'application/pdf' || lower.endsWith('.pdf');
+    const isImage =
       file.type === 'image/png' ||
       file.type === 'image/jpeg' ||
       file.type === 'image/jpg' ||
       file.type === 'image/webp' ||
-      /\.(pdf|png|jpe?g|webp)$/.test(lower);
+      /\.(png|jpe?g|webp)$/.test(lower);
 
-    if (!ok) {
+    if (!isPdf && !isImage) {
       setError('Please drop a PNG, JPG, WEBP image, or PDF of a Red Whale GEMS sheet.');
       return;
     }
     if (file.size > SUMMARY_SHEET_MAX_BYTES) {
-      setError('File exceeds the 20 MB maximum size.');
+      setError(`File is ${formatMb(file.size)} (exceeds the 20 MB maximum).`);
       return;
     }
 
     setUploading(true);
+    let prepared = file;
     try {
+      if (isImage) {
+        setStatusText('Optimising screenshot for fast upload...');
+        prepared = await compressImageForUpload(file);
+      }
+
+      if (prepared.size > VERCEL_SAFE_UPLOAD_BYTES) {
+        throw new Error(
+          isPdf
+            ? `PDF is ${formatMb(prepared.size)}, which exceeds Vercel's ~4.5 MB upload limit. Try saving a screenshot of the key page(s) or compressing the PDF first.`
+            : `Image is still ${formatMb(prepared.size)} after compression (exceeds ~4 MB limit). Please try cropping or lowering resolution.`
+        );
+      }
+
+      setStatusText(
+        `Sending ${formatMb(prepared.size)} to Claude Sonnet 5.5...`
+      );
+
       const fd = new FormData();
       fd.append('presentationId', presentationId);
-      fd.append('file', file);
+      fd.append('file', prepared);
 
       const res = await fetch('/api/generate-summary-sheet', {
         method: 'POST',
         body: fd,
       });
-      const payload = await res.json();
+
+      const rawBody = await res.text();
+      let payload: any = null;
+      try {
+        payload = rawBody ? JSON.parse(rawBody) : null;
+      } catch {
+        payload = null;
+      }
 
       if (payload?.summary_sheet) {
         onSheetGenerated(payload.summary_sheet as SummarySheetData);
       }
+
       if (!res.ok) {
         if (payload?.migrationRequired) setMigrationHint(true);
-        throw new Error(payload?.error || 'Could not generate summary sheet.');
+        const serverMsg =
+          payload?.error ||
+          (rawBody && !rawBody.trim().startsWith('<')
+            ? rawBody.trim().slice(0, 220)
+            : res.status === 413
+            ? 'Upload rejected by server (413 Payload Too Large).'
+            : res.status === 504
+            ? 'Server timed out waiting for Claude Sonnet 5.5 (504 Gateway Timeout). Try a smaller or cropped image.'
+            : res.statusText || 'Unexpected server error.');
+        throw new Error(`HTTP ${res.status}: ${serverMsg}`);
+      }
+
+      if (!payload?.summary_sheet) {
+        throw new Error(`HTTP ${res.status}: Server returned empty summary sheet payload.`);
       }
     } catch (err: any) {
-      setError(err?.message || 'Failed to generate summary sheet.');
+      console.error('Summary sheet upload failed:', err);
+      const rawMsg = err?.message || String(err);
+      if (rawMsg === 'Failed to fetch' || err?.name === 'TypeError') {
+        setError(
+          `Network / upload error (${rawMsg}) while sending ${formatMb(
+            prepared.size
+          )} (${prepared.type || 'file'}). This usually happens if the file exceeded Vercel's 4.5 MB limit, the request timed out, or the connection dropped.`
+        );
+      } else {
+        setError(rawMsg);
+      }
     } finally {
       setUploading(false);
+      setStatusText('');
       if (fileRef.current) fileRef.current.value = '';
     }
   };
@@ -223,7 +346,7 @@ export function SummarySheetView({
               </div>
               <div className="space-y-1">
                 <p className="font-display text-[16px] font-semibold text-[#2A3330] dark:text-[#E8EFEC]">
-                  Building Summary Sheet with Claude Sonnet 5.5...
+                  {statusText || 'Building Summary Sheet with Claude Sonnet 5.5...'}
                 </p>
                 <p className="text-[13px] text-[#5C6B66] dark:text-[#8E9F98]">
                   Extracting the flowchart &amp; merging cleanly with your notes for {presentationTitle}

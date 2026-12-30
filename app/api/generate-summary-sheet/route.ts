@@ -6,9 +6,12 @@ import {
   normalizeSummarySheet,
 } from '@/lib/summarySheet';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const SUMMARY_MODEL = 'claude-sonnet-5-5';
+const MAX_VERCEL_SAFE_BYTES = 4.2 * 1024 * 1024; // stay safely inside Vercel's 4.5 MB body limit
 
 function getServerSupabase() {
   const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
@@ -112,6 +115,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: 'File must be non-empty and under 20 MB.' },
         { status: 400 }
+      );
+    }
+    if (file.size > MAX_VERCEL_SAFE_BYTES) {
+      return NextResponse.json(
+        {
+          error: `File is too large (${(file.size / (1024 * 1024)).toFixed(
+            1
+          )} MB). Please upload a smaller PDF or screenshot (max ~4.2 MB).`,
+        },
+        { status: 413 }
       );
     }
 
