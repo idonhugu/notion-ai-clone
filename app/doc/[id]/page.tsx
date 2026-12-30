@@ -135,6 +135,13 @@ function DocumentContent() {
             document={document}
             initialMode={initialMode}
             onOpenEditor={() => setIsEditingNotes(true)}
+            onDocumentContentUpdated={(nextContent) => {
+              setDocument((prev) =>
+                prev
+                  ? { ...prev, content: nextContent, updated_at: new Date().toISOString() }
+                  : null
+              );
+            }}
           />
         </ErrorBoundary>
       ) : (

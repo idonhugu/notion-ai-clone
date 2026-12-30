@@ -12,6 +12,7 @@ import {
   Wand2,
   FileText,
   Lock,
+  CheckCircle2,
 } from 'lucide-react';
 import {
   SummarySheetData,
@@ -92,7 +93,11 @@ interface SummarySheetViewProps {
   sheet: SummarySheetData | null;
   sourceFilePath?: string | null;
   loading?: boolean;
-  onSheetGenerated: (sheet: SummarySheetData, sourceFilePath?: string | null) => void;
+  onSheetGenerated: (
+    sheet: SummarySheetData,
+    sourceFilePath?: string | null,
+    updatedContent?: any[] | null
+  ) => void;
   onOpenOriginal?: () => void;
 }
 
@@ -110,12 +115,14 @@ export function SummarySheetView({
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [mergedSuccess, setMergedSuccess] = useState(false);
   const [migrationHint, setMigrationHint] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const runGenerate = async (file?: File | null) => {
     setError(null);
     setNotice(null);
+    setMergedSuccess(false);
     setMigrationHint(false);
     setUploading(true);
     let prepared: File | null = file || null;
@@ -154,7 +161,7 @@ export function SummarySheetView({
           );
         }
 
-        setStatusText(`Merging ${prepared ? formatMb(prepared.size) : ''} sheet with Claude Sonnet 5.5...`);
+        setStatusText(`Merging ${prepared ? formatMb(prepared.size) : ''} sheet into Summary Sheet & Full Notes...`);
         if (prepared) fd.append('file', prepared);
       } else {
         setStatusText(`Building visual Summary Sheet from your notes...`);
@@ -188,10 +195,15 @@ export function SummarySheetView({
         setNotice(String(payload.source_file_notice));
       }
 
+      if (payload?.notes_merged) {
+        setMergedSuccess(true);
+      }
+
       if (payload?.summary_sheet) {
         onSheetGenerated(
           payload.summary_sheet as SummarySheetData,
-          payload.source_file_path ?? undefined
+          payload.source_file_path ?? undefined,
+          Array.isArray(payload.updated_content) ? payload.updated_content : null
         );
       }
 
@@ -331,7 +343,14 @@ export function SummarySheetView({
           )}
         </div>
 
-        {notice && (
+        {mergedSuccess && (
+        <div className="print:hidden flex items-center gap-2 p-3 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C4DDD3] dark:border-[#355246] text-xs font-medium text-[#2B5446] dark:text-[#CBE6DA]">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
+          <span>Summary Sheet built and Full Notes updated with the new Red Whale pearls, doses, and cut-offs.</span>
+        </div>
+      )}
+
+      {notice && (
         <div className="print:hidden flex items-start gap-2 p-3 rounded-xl bg-[#FDF3D7]/70 dark:bg-[#362F1E] border border-[#EBDBAD] dark:border-[#52462B] text-xs text-[#6E561C] dark:text-[#F5E5B8]">
           <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
           <span>{notice}</span>
@@ -409,6 +428,13 @@ export function SummarySheetView({
           </button>
         </div>
       </div>
+
+      {mergedSuccess && (
+        <div className="print:hidden flex items-center gap-2 p-3 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C4DDD3] dark:border-[#355246] text-xs font-medium text-[#2B5446] dark:text-[#CBE6DA]">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#3D6A58] dark:text-[#98C7B4]" strokeWidth={1.75} />
+          <span>Summary Sheet built and Full Notes updated with the new Red Whale pearls, doses, and cut-offs.</span>
+        </div>
+      )}
 
       {notice && (
         <div className="print:hidden flex items-start gap-2 p-3 rounded-xl bg-[#FDF3D7]/70 dark:bg-[#362F1E] border border-[#EBDBAD] dark:border-[#52462B] text-xs text-[#6E561C] dark:text-[#F5E5B8]">

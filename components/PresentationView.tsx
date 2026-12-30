@@ -56,6 +56,7 @@ interface PresentationViewProps {
   document: Document;
   initialMode?: 'clinic' | 'akt';
   onOpenEditor: () => void;
+  onDocumentContentUpdated?: (content: any[]) => void;
 }
 
 function BulletCopyBtn({ text }: { text: string }) {
@@ -274,6 +275,7 @@ export function PresentationView({
   document: doc,
   initialMode = 'clinic',
   onOpenEditor,
+  onDocumentContentUpdated,
 }: PresentationViewProps) {
   const [mode, setMode] = useState<'clinic' | 'akt'>(initialMode);
   const [viewTab, setViewTab] = useState<'summary' | 'full'>('full');
@@ -626,10 +628,13 @@ export function PresentationView({
           sheet={summarySheet}
           sourceFilePath={sourceFilePath}
           loading={summaryLoading}
-          onSheetGenerated={(nextSheet, nextSourcePath) => {
+          onSheetGenerated={(nextSheet, nextSourcePath, updatedContent) => {
             setSummarySheet(nextSheet);
             if (typeof nextSourcePath === 'string' && nextSourcePath) {
               setSourceFilePath(nextSourcePath);
+            }
+            if (Array.isArray(updatedContent) && updatedContent.length > 0) {
+              onDocumentContentUpdated?.(updatedContent);
             }
           }}
           onOpenOriginal={() => setShowOriginal(true)}

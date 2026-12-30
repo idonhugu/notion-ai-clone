@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { requireTrustGuidelineUser } from '@/lib/supabase/authGuard';
 import { ANTHROPIC_VERSION, getClaudeApiKey } from '@/lib/claudeClient';
@@ -55,6 +56,85 @@ function isMissingColumnError(err: any): boolean {
       msg.includes('could not find') ||
       msg.includes('schema cache'))
   );
+}
+
+function markdownToBlockNoteBlocks(markdown: string): any[] {
+  const blocks: any[] = [];
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line === '```' || line === '```markdown') continue;
+
+    if (/^#{1,3}\s+/.test(line)) {
+      const headingText = line
+        .replace(/^#{1,3}\s+/, '')
+        .replace(/\*\*/g, '')
+        .trim();
+      if (!headingText) continue;
+      // Never emit a legacy "Previous / Manual Notes" heading
+      if (/previous\s*\/\s*manual/i.test(headingText)) continue;
+      blocks.push({
+        id: crypto.randomUUID(),
+        type: 'heading',
+        props: {
+          level: 2,
+          textColor: 'default',
+          isToggleable: false,
+          textAlignment: 'left',
+          backgroundColor: 'default',
+        },
+        content: [{ type: 'text', text: headingText, styles: {} }],
+        children: [],
+      });
+      continue;
+    }
+
+    if (/^[-*•]\s+/.test(line) || /^\d+[.)]\s+/.test(line)) {
+      const itemText = line
+        .replace(/^[-*•]\s+/, '')
+        .replace(/^\d+[.)]\s+/, '')
+        .replace(/^\[Previous\s*·[^\]]*\]\s*/i, '')
+        .replace(/\*\*/g, '')
+        .trim();
+      if (!itemText) continue;
+      blocks.push({
+        id: crypto.randomUUID(),
+        type: 'bulletListItem',
+        props: {
+          textColor: 'default',
+          textAlignment: 'left',
+          backgroundColor: 'default',
+        },
+        content: [{ type: 'text', text: itemText, styles: {} }],
+        children: [],
+      });
+      continue;
+    }
+
+    // Paragraph (e.g. Sources: line or brief intro)
+    const paraText = line.replace(/\*\*/g, '').trim();
+    if (!paraText) continue;
+    blocks.push({
+      id: crypto.randomUUID(),
+      type: 'paragraph',
+      props: {
+        textColor: 'default',
+        textAlignment: 'left',
+        backgroundColor: 'default',
+      },
+      content: [{ type: 'text', text: paraText, styles: {} }],
+      children: [],
+    });
+  }
+
+  return blocks;
+}
+
+function extractTaggedBlock(raw: string, tag: string): string | null {
+  const re = new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`, 'i');
+  const m = raw.match(re);
+  return m?.[1]?.trim() || null;
 }
 
 function extractNotesPlainText(content: any[]): string {
@@ -295,35 +375,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const existingNotes = extractNotesPlainText(doc.content || []).slice(0, 8000);
+    const existingNotes = extractNotesPlainText(doc.content || []).slice(
+      0,
+      mediaBlock ? 16000 : 8000
+    );
     const apiKey = getClaudeApiKey();
 
-    const promptText = `You are a senior UK GP designing a 1-page Red Whale GEMS-style visual Summary Sheet for "${doc.title}".
-
-${
-  mediaBlock
-    ? 'Inputs: (1) Attached Red Whale GEMS sheet + (2) existing Supabase notes below. Merge and deduplicate BOTH into dynamic visual panels.'
-    : 'Input: Existing Supabase notes below. Distil into the sharpest dynamic visual panels using current UK guidance (NICE CKS / NICE NG / BNF / specialty societies).'
-}
-
-Choose the BEST 3 to 5 panels in logical reading order from these 5 panel types:
-1. "assessment_grid": 3–5 compact side-by-side header cards + optional horizontal "examine_for" + right-hand "action_pill".
-2. "branching_flowchart": decision tree for diagnosis/triage (e.g. FeNO/spirometry, FIT/age split, wells score) with 2–4 nodes, short "branches" ("If yes"/"If no"/"If normal"), and vertical "outcome_bar" ("Confirmed"/"Refer 2WW").
-3. "stepwise_staircase": horizontal escalation flow (Step 1 → Step 2 → Step 3 → Refer) with optional 2-path "fork" (e.g. Adults vs Children, First-line vs Alternative).
-4. "severity_matrix": 3-column comparison ONLY when clinically relevant (e.g. acute exacerbations, cellulitis, dehydration, anaemia) with tiers "mild" | "severe" | "urgent".
-5. "pearls_strip": footer callouts with "special_groups", "red_flags", and "pearls" (ALWAYS include this panel last).
-
-STYLE RULES:
-- ULTRA-CONCISE telegraphic phrases — exact numbers, thresholds & UK BNF doses, NO paragraphs!
-- Weave in unique conference/personal pearls inline — ZERO "Previous / Manual Notes" or "[Previous · ...]" tags.
-- Use brief citation pills where helpful: [NICE CKS], [NICE NG12], [BNF], [BAD], [RCOG], [UKHSA], ${
-      mediaBlock ? '[Red Whale GEMS], ' : ''
-    }[Personal / Conference Note].
-- Allowed tones: "sage" | "butter" | "blush" | "blue" | "lavender".
-- NO URLs, NO invented publication dates.
-
-Return ONLY valid JSON matching this schema (no markdown fences, no commentary):
-{
+    const jsonSchemaHint = `{
   "guideline_tag": "Short UK tag e.g. NICE CKS · BNF / NG245",
   "title": "${doc.title}",
   "subtitle": "Ultra-short 1-line clinical tagline",
@@ -372,10 +430,75 @@ Return ONLY valid JSON matching this schema (no markdown fences, no commentary):
     }
   ],
   "sources": ["NICE CKS – ...", "BNF (...)"${mediaBlock ? ', "Red Whale GEMS"' : ''}]
-}
+}`;
+
+    const promptText = mediaBlock
+      ? `You are a senior UK GP updating BOTH a 1-page Red Whale GEMS-style visual Summary Sheet AND the topic's Full Notes for "${doc.title}".
+
+Inputs: (1) Attached Red Whale GEMS sheet + (2) existing Supabase Full Notes below. Merge and deduplicate BOTH.
+
+OUTPUT FORMAT — return EXACTLY these two XML-wrapped sections and nothing else:
+
+<SUMMARY_JSON>
+Valid JSON ONLY (no markdown fences) choosing the BEST 3 to 5 panels in logical reading order from:
+1. "assessment_grid" (3–5 header cards + optional "examine_for" + "action_pill")
+2. "branching_flowchart" (2–4 nodes with short "branches" + optional "outcome_bar")
+3. "stepwise_staircase" (Step 1 → Step 2 → Step 3 → Refer + optional 2-path "fork")
+4. "severity_matrix" (ONLY when clinically relevant: "mild" | "severe" | "urgent")
+5. "pearls_strip" ("special_groups", "red_flags", "pearls" — ALWAYS include last)
+Allowed tones: "sage" | "butter" | "blush" | "blue" | "lavender".
+Keep Summary Sheet phrases ULTRA-CONCISE (telegraphic, exact numbers/doses, no paragraphs).
+Schema:
+${jsonSchemaHint}
+</SUMMARY_JSON>
+
+<FULL_NOTES_MD>
+Return the complete, cleanly merged and deduplicated Full Notes in simple Markdown using these exact ## headings (omit a heading only if empty; add ## Special Groups if clinically helpful):
+## History
+## Examination
+## Investigations
+## Differentials
+## Rare / not to miss
+## Plan
+## Safety-netting
+## Follow-up
+## When to Refer
+Sources: <short single-line list of guidelines referenced, e.g. NICE CKS – ... · BNF (...) · Red Whale GEMS>
+
+MERGE RULES FOR FULL NOTES:
+- Use "- " bullets under every ## heading. No nested bullets, no bold ** markers, no URLs, no invented publication dates.
+- PRESERVE EVERY unique clinical pearl, conference note, personal note, UK guideline reference, exact threshold, and dose from the EXISTING NOTES.
+- WEAVE IN all new clinical pearls, cut-offs, doses, monitoring rules, and decision steps from the attached Red Whale GEMS sheet directly into the matching sections above.
+- Deduplicate overlapping points cleanly — state each point once in the right place.
+- NO "Previous / Manual Notes" heading and NO "[Previous · ...]" tags anywhere.
+- Add brief inline citation pills at the end of key bullets where helpful: [Red Whale GEMS], [NICE CKS], [NICE NG...], [SIGN ...], [BNF], [BAD], [RCOG], [UKHSA], [Personal / Conference Note].
+</FULL_NOTES_MD>
 
 EXISTING NOTES:
-${existingNotes || '(None yet — build concisely from current UK guidance & attached sheet.)'}`;
+${existingNotes || '(None yet — build concisely from current UK guidance & attached sheet.)'}`
+      : `You are a senior UK GP designing a 1-page Red Whale GEMS-style visual Summary Sheet for "${doc.title}".
+
+Input: Existing Supabase notes below. Distil into the sharpest dynamic visual panels using current UK guidance (NICE CKS / NICE NG / BNF / specialty societies).
+
+Choose the BEST 3 to 5 panels in logical reading order from these 5 panel types:
+1. "assessment_grid": 3–5 compact side-by-side header cards + optional horizontal "examine_for" + right-hand "action_pill".
+2. "branching_flowchart": decision tree for diagnosis/triage with 2–4 nodes, short "branches" ("If yes"/"If no"/"If normal"), and vertical "outcome_bar" ("Confirmed"/"Refer 2WW").
+3. "stepwise_staircase": horizontal escalation flow (Step 1 → Step 2 → Step 3 → Refer) with optional 2-path "fork" (e.g. Adults vs Children, First-line vs Alternative).
+4. "severity_matrix": 3-column comparison ONLY when clinically relevant with tiers "mild" | "severe" | "urgent".
+5. "pearls_strip": footer callouts with "special_groups", "red_flags", and "pearls" (ALWAYS include this panel last).
+
+STYLE RULES:
+- ULTRA-CONCISE telegraphic phrases — exact numbers, thresholds & UK BNF doses, NO paragraphs!
+- Weave in unique conference/personal pearls inline — ZERO "Previous / Manual Notes" or "[Previous · ...]" tags.
+- Use brief citation pills where helpful: [NICE CKS], [NICE NG12], [BNF], [BAD], [RCOG], [UKHSA], [Personal / Conference Note].
+- Allowed tones: "sage" | "butter" | "blush" | "blue" | "lavender".
+- NO URLs, NO invented publication dates.
+
+Return ONLY valid JSON matching this schema (no markdown fences, no commentary):
+${jsonSchemaHint}
+
+EXISTING NOTES:
+${existingNotes || '(None yet — build concisely from current UK guidance.)'}`;
 
     const contentBlocks: any[] = mediaBlock
       ? [mediaBlock, { type: 'text', text: promptText }]
@@ -391,7 +514,7 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
       },
       body: JSON.stringify({
         model: SUMMARY_MODEL,
-        max_tokens: 3800,
+        max_tokens: mediaBlock ? 7500 : 3800,
         output_config: { effort: 'low' },
         messages: [{ role: 'user', content: contentBlocks }],
       }),
@@ -421,7 +544,20 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
       .join('')
       .trim();
 
-    const parsed = extractAndParseJson(rawText);
+    const jsonCandidate = mediaBlock
+      ? extractTaggedBlock(rawText, 'SUMMARY_JSON') || rawText
+      : rawText;
+    const parsed = extractAndParseJson(jsonCandidate);
+
+    const rawFullNotesMd = mediaBlock
+      ? extractTaggedBlock(rawText, 'FULL_NOTES_MD')
+      : null;
+    const candidateBlocks = rawFullNotesMd
+      ? markdownToBlockNoteBlocks(rawFullNotesMd)
+      : [];
+    const headingCount = candidateBlocks.filter((b) => b.type === 'heading').length;
+    const updatedContentBlocks =
+      candidateBlocks.length >= 6 && headingCount >= 2 ? candidateBlocks : null;
     if (!parsed || typeof parsed !== 'object') {
       const snippet = rawText.slice(0, 260).replace(/\s+/g, ' ');
       console.error('[generate-summary-sheet] JSON parse failed', {
@@ -506,23 +642,30 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
     if (savedSourcePath) {
       updatePayload.source_file_path = savedSourcePath;
     }
+    if (updatedContentBlocks) {
+      updatePayload.content = updatedContentBlocks;
+    }
 
     let { error: saveErr } = await supabase
       .from('documents')
       .update(updatePayload)
       .eq('id', presentationId);
 
-    // If source_file_path column hasn't been added yet, still save summary_sheet cleanly
+    // If source_file_path column hasn't been added yet, still save summary_sheet + content cleanly
     if (saveErr && savedSourcePath && isMissingSourceColumnError(saveErr)) {
       sourceFileNotice =
         'Original file uploaded privately, but `documents.source_file_path` column is missing. Run supabase/migrations/20261230_red_whale_private.sql in Supabase SQL Editor.';
       savedSourcePath = null;
+      const fallbackPayload: Record<string, any> = {
+        summary_sheet: summarySheet,
+        updated_at: new Date().toISOString(),
+      };
+      if (updatedContentBlocks) {
+        fallbackPayload.content = updatedContentBlocks;
+      }
       const retry = await supabase
         .from('documents')
-        .update({
-          summary_sheet: summarySheet,
-          updated_at: new Date().toISOString(),
-        })
+        .update(fallbackPayload)
         .eq('id', presentationId);
       saveErr = retry.error;
     }
@@ -535,6 +678,8 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
       mediaType,
       fileBytes,
       savedSourcePath,
+      notesMerged: Boolean(updatedContentBlocks),
+      mergedBlockCount: updatedContentBlocks?.length ?? 0,
       panels: summarySheet.panels.map((p) => p.type),
       dbFetchMs,
       claudeMs,
@@ -553,6 +698,8 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
               'Database column `summary_sheet` is missing. Run supabase/migrations/20261230_summary_sheets.sql in Supabase SQL Editor.',
             migrationRequired: true,
             summary_sheet: summarySheet,
+            updated_content: updatedContentBlocks,
+            notes_merged: Boolean(updatedContentBlocks),
           },
           { status: 409 }
         );
@@ -562,6 +709,8 @@ ${existingNotes || '(None yet — build concisely from current UK guidance & att
 
     return NextResponse.json({
       summary_sheet: summarySheet,
+      updated_content: updatedContentBlocks,
+      notes_merged: Boolean(updatedContentBlocks),
       source_file_path: savedSourcePath,
       source_file_notice: sourceFileNotice,
     });
