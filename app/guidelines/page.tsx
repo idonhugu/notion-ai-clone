@@ -515,7 +515,7 @@ export default function TrustGuidelinesPage() {
                   return (
                     <div
                       key={item.id}
-                      className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs hover:border-[#7FAF9B] transition px-4 py-3.5 flex items-center gap-3.5"
+                      className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] hover:border-[#7FAF9B] hover:-translate-y-0.5 transition-all duration-150 px-4 py-3.5 flex items-center gap-3.5"
                     >
                       <button
                         onClick={() => handleOpenGuideline(item)}

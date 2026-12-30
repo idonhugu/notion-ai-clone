@@ -134,7 +134,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
             <button
               key={tool.title}
               onClick={tool.onClick}
-              className="group bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs hover:border-[#7FAF9B] hover:shadow-md transition p-5 text-left flex flex-col gap-3 min-h-[132px] cursor-pointer"
+              className="group bg-white dark:bg-[#1C2421] rounded-2xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] hover:border-[#7FAF9B] hover:-translate-y-0.5 transition-all duration-150 p-5 text-left flex flex-col gap-3 min-h-[132px] cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span
@@ -173,7 +173,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
               <Link
                 key={doc.id}
                 href={`/doc/${doc.id}`}
-                className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs hover:border-[#7FAF9B] transition px-4 py-3.5 min-h-[56px] flex items-center gap-3"
+                className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] hover:border-[#7FAF9B] hover:-translate-y-0.5 transition-all duration-150 px-4 py-3.5 min-h-[56px] flex items-center gap-3"
               >
                 <span className="w-9 h-9 rounded-lg bg-[#F1F6F3] dark:bg-[#222C28] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0">
                   <FolderOpen className="w-4 h-4" />

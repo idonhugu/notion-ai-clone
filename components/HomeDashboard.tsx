@@ -247,17 +247,17 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
           </div>
         </div>
 
-        {/* Prominent Centered Search Bar */}
-        <div className="max-w-2xl mx-auto pt-1">
-          <div className="relative flex items-center bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm focus-within:border-[#7FAF9B] focus-within:ring-4 focus-within:ring-[#7FAF9B]/20 transition">
-            <Search className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4] ml-4 flex-shrink-0" />
+        {/* Prominent Centered Frosted Search Bar */}
+        <div className="max-w-2xl mx-auto pt-1.5">
+          <div className="relative flex items-center bg-white/85 dark:bg-[#1C2421]/85 backdrop-blur-sm rounded-2xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] focus-within:border-[#7FAF9B] focus-within:ring-4 focus-within:ring-[#7FAF9B]/20 transition-all duration-150">
+            <Search className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4] ml-4.5 flex-shrink-0" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search presentation, drug, or 2WW criteria..."
               aria-label="Search presentation, drug, or 2WW criteria"
-              className="w-full min-h-[52px] px-3 pr-10 sm:pr-16 bg-transparent text-[15px] text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] dark:placeholder:text-[#7D9189] outline-none"
+              className="w-full min-h-[58px] py-1 px-3.5 pr-10 sm:pr-16 bg-transparent text-[15.5px] text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] dark:placeholder:text-[#7D9189] outline-none"
             />
             {query ? (
               <button
@@ -302,7 +302,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
               <button
                 key={tool.id}
                 onClick={tool.onClick}
-                className={`group flex-shrink-0 md:flex-1 md:min-w-[126px] min-h-[46px] rounded-xl border transition px-3 py-2 flex items-center justify-center md:justify-start gap-2 text-left cursor-pointer ${tool.tileClass}`}
+                className={`group flex-shrink-0 md:flex-1 md:min-w-[126px] min-h-[48px] rounded-xl border shadow-[0_2px_12px_rgba(42,51,48,0.04)] hover:-translate-y-0.5 transition-all duration-150 px-3 py-2 flex items-center justify-center md:justify-start gap-2 text-left cursor-pointer ${tool.tileClass}`}
               >
                 <Icon className={`w-4 h-4 flex-shrink-0 ${tool.iconTint}`} />
                 <span className="text-[13px] font-medium text-[#2A3330] dark:text-[#E8EFEC] whitespace-nowrap">
@@ -409,7 +409,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                 <Link
                   key={recent.id}
                   href={`/doc/${recent.id}`}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-xl bg-white dark:bg-[#1C2421] border border-[#DCE7E2] dark:border-[#2C3833] hover:border-[#7FAF9B] hover:bg-[#E6F3EE]/50 dark:hover:bg-[#22332C] text-[13px] font-medium text-[#2A3330] dark:text-[#E8EFEC] transition max-w-[240px] flex-shrink-0"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-xl bg-white dark:bg-[#1C2421] border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] hover:border-[#7FAF9B] hover:bg-[#E6F3EE]/50 hover:-translate-y-0.5 dark:hover:bg-[#22332C] text-[13px] font-medium text-[#2A3330] dark:text-[#E8EFEC] transition-all duration-150 max-w-[240px] flex-shrink-0"
                 >
                   <span className={`${meta.textColorClass} flex-shrink-0`}>
                     <SpecialtyGlyph specialtyId={recent.specialtyId} className="w-3.5 h-3.5" />
@@ -467,7 +467,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
 
         {/* Hairline-Divided Vertical Rows */}
         {loading ? (
-          <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2]/70 dark:border-[#2C3833] divide-y divide-[#E9F0ED] dark:divide-[#26312D] shadow-xs">
+          <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#E4EDE8] dark:border-[#2A3631] divide-y divide-[#EDF3F0] dark:divide-[#26312D] shadow-[0_2px_12px_rgba(42,51,48,0.04)]">
             {Array.from({ length: 10 }).map((_, idx) => (
               <div key={idx} className="h-[52px] px-4 flex items-center animate-pulse">
                 <div className="h-4 w-48 rounded bg-[#E6F3EE] dark:bg-[#22332C]" />
@@ -475,7 +475,7 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
             ))}
           </div>
         ) : filteredPresentations.length === 0 ? (
-          <div className="py-12 text-center space-y-2 bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833]">
+          <div className="py-12 text-center space-y-2 bg-white dark:bg-[#1C2421] rounded-2xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)]">
             <p className="text-[15px] font-medium text-[#2A3330] dark:text-[#E8EFEC]">
               No presentations match your filter
             </p>
@@ -494,14 +494,14 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
             </button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2]/80 dark:border-[#2C3833] shadow-xs overflow-hidden divide-y divide-[#E9F0ED] dark:divide-[#26312D]">
+          <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] overflow-hidden divide-y divide-[#EDF3F0] dark:divide-[#26312D]">
             {filteredPresentations.map((item) => {
               const status: MasteryStatus = masteryMap[item.id] || 'not_started';
               return (
                 <Link
                   key={item.id}
                   href={`/doc/${item.id}`}
-                  className="group px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 hover:bg-[#F1F6F3]/80 dark:hover:bg-[#222C28] transition-colors"
+                  className="group px-4 py-3 min-h-[54px] flex items-center justify-between gap-3 hover:bg-[#F3F8F5] dark:hover:bg-[#222C28] hover:-translate-y-0.5 transition-all duration-150"
                 >
                   {/* Left: Soft pastel-coded specialty icon + clean Title */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">

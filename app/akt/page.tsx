@@ -288,7 +288,7 @@ export default function AktRevisionPage() {
               {queueItems.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] hover:border-[#7FAF9B] shadow-xs p-3.5 flex items-center gap-3 transition"
+                  className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#E4EDE8] dark:border-[#2A3631] hover:border-[#7FAF9B] hover:-translate-y-0.5 shadow-[0_2px_12px_rgba(42,51,48,0.04)] p-3.5 flex items-center gap-3 transition-all duration-150"
                 >
                   <SpecialtyIconBox specialtyId={item.specialtyId} size="sm" />
                   <Link

@@ -49,15 +49,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Cardio',
     iconName: 'HeartPulse',
     badgeClass:
-      'bg-[#F8E1E7] text-[#2A3330] border-[#EAC6D0] dark:bg-[#3A252B] dark:text-[#F4CFD9] dark:border-[#57353F]',
+      'bg-[#F8E1E7] text-[#7A3446] border-[#EED0D8] dark:bg-[#3A252B] dark:text-[#F4CFD9] dark:border-[#57353F]',
     iconBgClass:
-      'bg-[#F8E1E7] text-[#8F4358] dark:bg-[#3A252B] dark:text-[#EFAFC0]',
+      'bg-[#F8E1E7] text-[#7A3446] dark:bg-[#3A252B] dark:text-[#EFAFC0]',
     activeTileClass:
-      'bg-[#F8E1E7] text-[#2A3330] border-[#D7A2B1] dark:bg-[#4B2F37] dark:text-[#F8E1E7] dark:border-[#7A4B59]',
+      'bg-[#F8E1E7] text-[#7A3446] border-[#D7A2B1] dark:bg-[#4B2F37] dark:text-[#F8E1E7] dark:border-[#7A4B59]',
     barColorClass: 'bg-[#D792A6]',
-    textColorClass: 'text-[#8F4358] dark:text-[#E8A5B8]',
-    activeTabClass: 'border-[#C97B92] dark:border-[#E8A5B8] text-[#2A3330] dark:text-[#F4CFD9] font-semibold',
-    dotColorClass: 'bg-[#D792A6] dark:bg-[#E8A5B8]',
+    textColorClass: 'text-[#7A3446] dark:text-[#E8A5B8]',
+    activeTabClass: 'border-[#C97B92] dark:border-[#E8A5B8] text-[#7A3446] dark:text-[#F4CFD9] font-semibold',
+    dotColorClass: 'bg-[#C97B92] dark:bg-[#E8A5B8]',
   },
   {
     id: 'respiratory',
@@ -65,15 +65,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Resp',
     iconName: 'Wind',
     badgeClass:
-      'bg-[#E0F0FA] text-[#2A3330] border-[#C1DDF0] dark:bg-[#1F2E39] dark:text-[#CFE6F7] dark:border-[#32495A]',
+      'bg-[#E0F0FA] text-[#2B5472] border-[#CBE3F2] dark:bg-[#1F2E39] dark:text-[#CFE6F7] dark:border-[#32495A]',
     iconBgClass:
-      'bg-[#E0F0FA] text-[#356480] dark:bg-[#1F2E39] dark:text-[#9FCBE8]',
+      'bg-[#E0F0FA] text-[#2B5472] dark:bg-[#1F2E39] dark:text-[#9FCBE8]',
     activeTileClass:
-      'bg-[#E0F0FA] text-[#2A3330] border-[#96C2DF] dark:bg-[#273B4A] dark:text-[#E0F0FA] dark:border-[#496F8A]',
+      'bg-[#E0F0FA] text-[#2B5472] border-[#96C2DF] dark:bg-[#273B4A] dark:text-[#E0F0FA] dark:border-[#496F8A]',
     barColorClass: 'bg-[#86B6D6]',
-    textColorClass: 'text-[#356480] dark:text-[#9CC8E6]',
-    activeTabClass: 'border-[#6EA4C9] dark:border-[#9CC8E6] text-[#2A3330] dark:text-[#CFE6F7] font-semibold',
-    dotColorClass: 'bg-[#86B6D6] dark:bg-[#9CC8E6]',
+    textColorClass: 'text-[#2B5472] dark:text-[#9CC8E6]',
+    activeTabClass: 'border-[#6EA4C9] dark:border-[#9CC8E6] text-[#2B5472] dark:text-[#CFE6F7] font-semibold',
+    dotColorClass: 'bg-[#6EA4C9] dark:bg-[#9CC8E6]',
   },
   {
     id: 'gi',
@@ -81,15 +81,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'GI',
     iconName: 'Activity',
     badgeClass:
-      'bg-[#FDF3D7] text-[#2A3330] border-[#EBDBAD] dark:bg-[#362F1E] dark:text-[#F5E5B8] dark:border-[#52462B]',
+      'bg-[#E3F2EC] text-[#2B5446] border-[#CBE4DA] dark:bg-[#22332C] dark:text-[#CFE6DC] dark:border-[#355246]',
     iconBgClass:
-      'bg-[#FDF3D7] text-[#7A5E22] dark:bg-[#362F1E] dark:text-[#E8CE82]',
+      'bg-[#E3F2EC] text-[#2B5446] dark:bg-[#22332C] dark:text-[#98C7B4]',
     activeTileClass:
-      'bg-[#FDF3D7] text-[#2A3330] border-[#DCC17B] dark:bg-[#463C25] dark:text-[#FDF3D7] dark:border-[#78653A]',
-    barColorClass: 'bg-[#D6B869]',
-    textColorClass: 'text-[#7A5E22] dark:text-[#E5CA7E]',
-    activeTabClass: 'border-[#C7A54F] dark:border-[#E5CA7E] text-[#2A3330] dark:text-[#F5E5B8] font-semibold',
-    dotColorClass: 'bg-[#D6B869] dark:bg-[#E5CA7E]',
+      'bg-[#E3F2EC] text-[#2B5446] border-[#7FAF9B] dark:bg-[#2D453B] dark:text-[#E3F2EC] dark:border-[#7FAF9B]',
+    barColorClass: 'bg-[#7FAF9B]',
+    textColorClass: 'text-[#2B5446] dark:text-[#94C4B0]',
+    activeTabClass: 'border-[#7FAF9B] dark:border-[#8EC0AC] text-[#2B5446] dark:text-[#CFE6DC] font-semibold',
+    dotColorClass: 'bg-[#7FAF9B] dark:bg-[#8EC0AC]',
   },
   {
     id: 'dermatology',
@@ -97,15 +97,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Derm',
     iconName: 'ScanFace',
     badgeClass:
-      'bg-[#F8E1E7] text-[#2A3330] border-[#ECC8D2] dark:bg-[#38232C] dark:text-[#F2CBD8] dark:border-[#553442]',
+      'bg-[#EDE8F8] text-[#4E3F73] border-[#DCD4F0] dark:bg-[#2C263B] dark:text-[#DFD7F5] dark:border-[#463C5E]',
     iconBgClass:
-      'bg-[#F8E1E7] text-[#8E4761] dark:bg-[#38232C] dark:text-[#E8A7BF]',
+      'bg-[#EDE8F8] text-[#4E3F73] dark:bg-[#2C263B] dark:text-[#BFB1E6]',
     activeTileClass:
-      'bg-[#F8E1E7] text-[#2A3330] border-[#D9A2B6] dark:bg-[#4A2E3B] dark:text-[#F8E1E7] dark:border-[#78495E]',
-    barColorClass: 'bg-[#D491AB]',
-    textColorClass: 'text-[#8E4761] dark:text-[#E6A3BC]',
-    activeTabClass: 'border-[#C47C98] dark:border-[#E6A3BC] text-[#2A3330] dark:text-[#F2CBD8] font-semibold',
-    dotColorClass: 'bg-[#D491AB] dark:bg-[#E6A3BC]',
+      'bg-[#EDE8F8] text-[#4E3F73] border-[#B6A5DE] dark:bg-[#39304E] dark:text-[#EDE8F8] dark:border-[#635587]',
+    barColorClass: 'bg-[#A695CE]',
+    textColorClass: 'text-[#4E3F73] dark:text-[#C1B3E8]',
+    activeTabClass: 'border-[#8D7BC0] dark:border-[#C1B3E8] text-[#4E3F73] dark:text-[#DFD7F5] font-semibold',
+    dotColorClass: 'bg-[#8D7BC0] dark:bg-[#C1B3E8]',
   },
   {
     id: 'msk',
@@ -113,15 +113,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'MSK',
     iconName: 'Bone',
     badgeClass:
-      'bg-[#EDE8F8] text-[#2A3330] border-[#D6CCEE] dark:bg-[#2C263B] dark:text-[#DFD7F5] dark:border-[#463C5E]',
+      'bg-[#E3F2EC] text-[#2B5446] border-[#CBE4DA] dark:bg-[#21332C] dark:text-[#CEE6DC] dark:border-[#345045]',
     iconBgClass:
-      'bg-[#EDE8F8] text-[#5B4B85] dark:bg-[#2C263B] dark:text-[#BFB1E6]',
+      'bg-[#E3F2EC] text-[#2B5446] dark:bg-[#21332C] dark:text-[#96C7B1]',
     activeTileClass:
-      'bg-[#EDE8F8] text-[#2A3330] border-[#B6A5DE] dark:bg-[#39304E] dark:text-[#EDE8F8] dark:border-[#635587]',
-    barColorClass: 'bg-[#A695CE]',
-    textColorClass: 'text-[#5B4B85] dark:text-[#C1B3E8]',
-    activeTabClass: 'border-[#8D7BC0] dark:border-[#C1B3E8] text-[#2A3330] dark:text-[#DFD7F5] font-semibold',
-    dotColorClass: 'bg-[#A695CE] dark:bg-[#C1B3E8]',
+      'bg-[#E3F2EC] text-[#2B5446] border-[#7FAF9B] dark:bg-[#2B433A] dark:text-[#E3F2EC] dark:border-[#7FAF9B]',
+    barColorClass: 'bg-[#7FAF9B]',
+    textColorClass: 'text-[#2B5446] dark:text-[#93C4AE]',
+    activeTabClass: 'border-[#6A9B87] dark:border-[#93C4AE] text-[#2B5446] dark:text-[#CEE6DC] font-semibold',
+    dotColorClass: 'bg-[#6A9B87] dark:bg-[#93C4AE]',
   },
   {
     id: 'paediatrics',
@@ -129,15 +129,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Paeds',
     iconName: 'Baby',
     badgeClass:
-      'bg-[#E6F3EE] text-[#2A3330] border-[#C4DDD3] dark:bg-[#22332C] dark:text-[#CFE6DC] dark:border-[#355246]',
+      'bg-[#FDF3D7] text-[#6E561C] border-[#EFE2BB] dark:bg-[#362F1E] dark:text-[#F5E5B8] dark:border-[#52462B]',
     iconBgClass:
-      'bg-[#E6F3EE] text-[#3D6A58] dark:bg-[#22332C] dark:text-[#98C7B4]',
+      'bg-[#FDF3D7] text-[#6E561C] dark:bg-[#362F1E] dark:text-[#E8CE82]',
     activeTileClass:
-      'bg-[#E6F3EE] text-[#2A3330] border-[#7FAF9B] dark:bg-[#2D453B] dark:text-[#E6F3EE] dark:border-[#7FAF9B]',
-    barColorClass: 'bg-[#7FAF9B]',
-    textColorClass: 'text-[#3D6A58] dark:text-[#94C4B0]',
-    activeTabClass: 'border-[#7FAF9B] dark:border-[#8EC0AC] text-[#2A3330] dark:text-[#CFE6DC] font-semibold',
-    dotColorClass: 'bg-[#7FAF9B] dark:bg-[#8EC0AC]',
+      'bg-[#FDF3D7] text-[#6E561C] border-[#DCC17B] dark:bg-[#463C25] dark:text-[#FDF3D7] dark:border-[#78653A]',
+    barColorClass: 'bg-[#D6B869]',
+    textColorClass: 'text-[#6E561C] dark:text-[#E5CA7E]',
+    activeTabClass: 'border-[#C7A54F] dark:border-[#E5CA7E] text-[#6E561C] dark:text-[#F5E5B8] font-semibold',
+    dotColorClass: 'bg-[#C7A54F] dark:bg-[#E5CA7E]',
   },
   {
     id: 'womens_health',
@@ -145,15 +145,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Women',
     iconName: 'Flower2',
     badgeClass:
-      'bg-[#FBEAE4] text-[#2A3330] border-[#EED0C4] dark:bg-[#3A2823] dark:text-[#F5D6CA] dark:border-[#583C34]',
+      'bg-[#FCE8DF] text-[#7A4230] border-[#F0D3C6] dark:bg-[#3A2823] dark:text-[#F5D6CA] dark:border-[#583C34]',
     iconBgClass:
-      'bg-[#FBEAE4] text-[#8E5340] dark:bg-[#3A2823] dark:text-[#E6B19D]',
+      'bg-[#FCE8DF] text-[#7A4230] dark:bg-[#3A2823] dark:text-[#E6B19D]',
     activeTileClass:
-      'bg-[#FBEAE4] text-[#2A3330] border-[#DCAFA0] dark:bg-[#4B342D] dark:text-[#FBEAE4] dark:border-[#7A5448]',
+      'bg-[#FCE8DF] text-[#7A4230] border-[#DCAFA0] dark:bg-[#4B342D] dark:text-[#FCE8DF] dark:border-[#7A5448]',
     barColorClass: 'bg-[#D6A08E]',
-    textColorClass: 'text-[#8E5340] dark:text-[#E3AF9B]',
-    activeTabClass: 'border-[#C68976] dark:border-[#E3AF9B] text-[#2A3330] dark:text-[#F5D6CA] font-semibold',
-    dotColorClass: 'bg-[#D6A08E] dark:bg-[#E3AF9B]',
+    textColorClass: 'text-[#7A4230] dark:text-[#E3AF9B]',
+    activeTabClass: 'border-[#C68976] dark:border-[#E3AF9B] text-[#7A4230] dark:text-[#F5D6CA] font-semibold',
+    dotColorClass: 'bg-[#C68976] dark:bg-[#E3AF9B]',
   },
   {
     id: 'mental_health',
@@ -161,15 +161,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Mental',
     iconName: 'Brain',
     badgeClass:
-      'bg-[#EDE8F8] text-[#2A3330] border-[#D5CBEB] dark:bg-[#2A2438] dark:text-[#DDD4F3] dark:border-[#443B5C]',
+      'bg-[#EDE8F8] text-[#4E3F73] border-[#DBD2EF] dark:bg-[#2A2438] dark:text-[#DDD4F3] dark:border-[#443B5C]',
     iconBgClass:
-      'bg-[#EDE8F8] text-[#5D4C8A] dark:bg-[#2A2438] dark:text-[#C1B2E8]',
+      'bg-[#EDE8F8] text-[#4E3F73] dark:bg-[#2A2438] dark:text-[#C1B2E8]',
     activeTileClass:
-      'bg-[#EDE8F8] text-[#2A3330] border-[#B4A3DB] dark:bg-[#38304B] dark:text-[#EDE8F8] dark:border-[#605283]',
+      'bg-[#EDE8F8] text-[#4E3F73] border-[#B4A3DB] dark:bg-[#38304B] dark:text-[#EDE8F8] dark:border-[#605283]',
     barColorClass: 'bg-[#A190CE]',
-    textColorClass: 'text-[#5D4C8A] dark:text-[#C3B5E8]',
-    activeTabClass: 'border-[#8A77BC] dark:border-[#C3B5E8] text-[#2A3330] dark:text-[#DDD4F3] font-semibold',
-    dotColorClass: 'bg-[#A190CE] dark:bg-[#C3B5E8]',
+    textColorClass: 'text-[#4E3F73] dark:text-[#C3B5E8]',
+    activeTabClass: 'border-[#8A77BC] dark:border-[#C3B5E8] text-[#4E3F73] dark:text-[#DDD4F3] font-semibold',
+    dotColorClass: 'bg-[#8A77BC] dark:bg-[#C3B5E8]',
   },
   {
     id: 'ent',
@@ -177,15 +177,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'ENT',
     iconName: 'Ear',
     badgeClass:
-      'bg-[#E0F0FA] text-[#2A3330] border-[#BFDCED] dark:bg-[#1E2E37] dark:text-[#CBE5F4] dark:border-[#314A58]',
+      'bg-[#E0F0FA] text-[#2B5472] border-[#C8E1F0] dark:bg-[#1E2E37] dark:text-[#CBE5F4] dark:border-[#314A58]',
     iconBgClass:
-      'bg-[#E0F0FA] text-[#2F647B] dark:bg-[#1E2E37] dark:text-[#97C7DF]',
+      'bg-[#E0F0FA] text-[#2B5472] dark:bg-[#1E2E37] dark:text-[#97C7DF]',
     activeTileClass:
-      'bg-[#E0F0FA] text-[#2A3330] border-[#93C0D9] dark:bg-[#273B47] dark:text-[#E0F0FA] dark:border-[#476C80]',
+      'bg-[#E0F0FA] text-[#2B5472] border-[#93C0D9] dark:bg-[#273B47] dark:text-[#E0F0FA] dark:border-[#476C80]',
     barColorClass: 'bg-[#7FB4CF]',
-    textColorClass: 'text-[#2F647B] dark:text-[#94C4DC]',
-    activeTabClass: 'border-[#659DBB] dark:border-[#94C4DC] text-[#2A3330] dark:text-[#CBE5F4] font-semibold',
-    dotColorClass: 'bg-[#7FB4CF] dark:bg-[#94C4DC]',
+    textColorClass: 'text-[#2B5472] dark:text-[#94C4DC]',
+    activeTabClass: 'border-[#659DBB] dark:border-[#94C4DC] text-[#2B5472] dark:text-[#CBE5F4] font-semibold',
+    dotColorClass: 'bg-[#659DBB] dark:bg-[#94C4DC]',
   },
   {
     id: 'prescribing',
@@ -193,15 +193,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Rx',
     iconName: 'Pill',
     badgeClass:
-      'bg-[#E6F3EE] text-[#2A3330] border-[#C5DDD3] dark:bg-[#21332C] dark:text-[#CEE6DC] dark:border-[#345045]',
+      'bg-[#E3F2EC] text-[#2B5446] border-[#CBE4DA] dark:bg-[#21332C] dark:text-[#CEE6DC] dark:border-[#345045]',
     iconBgClass:
-      'bg-[#E6F3EE] text-[#3B6955] dark:bg-[#21332C] dark:text-[#96C7B1]',
+      'bg-[#E3F2EC] text-[#2B5446] dark:bg-[#21332C] dark:text-[#96C7B1]',
     activeTileClass:
-      'bg-[#E6F3EE] text-[#2A3330] border-[#7FAF9B] dark:bg-[#2B433A] dark:text-[#E6F3EE] dark:border-[#7FAF9B]',
+      'bg-[#E3F2EC] text-[#2B5446] border-[#7FAF9B] dark:bg-[#2B433A] dark:text-[#E3F2EC] dark:border-[#7FAF9B]',
     barColorClass: 'bg-[#7FAF9B]',
-    textColorClass: 'text-[#3B6955] dark:text-[#93C4AE]',
-    activeTabClass: 'border-[#6A9B87] dark:border-[#93C4AE] text-[#2A3330] dark:text-[#CEE6DC] font-semibold',
-    dotColorClass: 'bg-[#7FAF9B] dark:bg-[#93C4AE]',
+    textColorClass: 'text-[#2B5446] dark:text-[#93C4AE]',
+    activeTabClass: 'border-[#6A9B87] dark:border-[#93C4AE] text-[#2B5446] dark:text-[#CEE6DC] font-semibold',
+    dotColorClass: 'bg-[#6A9B87] dark:bg-[#93C4AE]',
   },
 ];
 

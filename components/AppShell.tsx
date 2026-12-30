@@ -239,7 +239,7 @@ export function AppShell({
               <span className="w-8 h-8 rounded-lg bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C8DED5] dark:border-[#355246] text-[#2A3330] dark:text-[#A8D4C2] flex items-center justify-center shadow-xs flex-shrink-0">
                 <Cross className="w-4 h-4 stroke-[2.5]" />
               </span>
-              <span className="font-semibold tracking-tight text-[15px] text-[#2A3330] dark:text-[#E8EFEC] whitespace-nowrap">
+              <span className="font-display font-semibold tracking-tight text-[15.5px] text-[#2A3330] dark:text-[#E8EFEC] whitespace-nowrap">
                 Laksha&apos;s{' '}
                 <span className="text-[#3D6A58] dark:text-[#98C7B4] font-medium">
                   GP Workplace

@@ -89,7 +89,7 @@ function ExternalLinkCard({ link }: { link: ExternalGpLink }) {
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm hover:border-[#7FAF9B] hover:shadow-md transition px-4 py-3.5 min-h-[60px] flex items-center gap-3"
+      className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#E4EDE8] dark:border-[#2A3631] shadow-[0_2px_12px_rgba(42,51,48,0.04)] hover:border-[#7FAF9B] hover:-translate-y-0.5 transition-all duration-150 px-4 py-3.5 min-h-[60px] flex items-center gap-3"
     >
       <span
         className={`w-9 h-9 rounded-lg ${link.tintClass} inline-flex items-center justify-center flex-shrink-0`}
