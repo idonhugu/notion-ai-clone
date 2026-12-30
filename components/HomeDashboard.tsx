@@ -24,6 +24,7 @@ import {
   getSpecialtyMeta,
   matchesPresentationSearch,
   stripEmojis,
+  deduplicatePresentations,
   MasteryStatus,
   getAllMasteryMap,
   getMasteryDotClass,
@@ -37,8 +38,6 @@ interface HomeDashboardProps {
   documents: Document[];
   loading?: boolean;
 }
-
-const QUICK_ABBRS = ['HTN', 'GORD', 'PMR', 'UTI', '2WW', 'AF', 'COPD', 'CKD'];
 
 export function HomeDashboard({ documents, loading = false }: HomeDashboardProps) {
   const [query, setQuery] = useState('');
@@ -64,8 +63,10 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
   }, []);
 
   const presentations = useMemo(() => {
-    return documents
-      .filter((d) => !d.is_archived && d.parent_id === GP_HUB_ID)
+    const activeChildren = documents.filter(
+      (d) => !d.is_archived && d.parent_id === GP_HUB_ID
+    );
+    return deduplicatePresentations(activeChildren)
       .map((d) => {
         const cleanTitle = stripEmojis(d.title || 'Untitled');
         const specialtyId = classifySpecialty(d.title || '');
@@ -216,27 +217,6 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
               </button>
             )}
           </div>
-
-          {/* Borderless Plain-Text Abbreviation Links */}
-          <div className="flex items-center justify-center flex-wrap gap-x-3.5 gap-y-1 mt-2.5 text-[12.5px]">
-            <span className="text-slate-400 dark:text-slate-500">Quick search:</span>
-            {QUICK_ABBRS.map((abbr) => {
-              const active = query.toLowerCase() === abbr.toLowerCase();
-              return (
-                <button
-                  key={abbr}
-                  onClick={() => setQuery(active ? '' : abbr)}
-                  className={`py-1 min-h-[32px] transition cursor-pointer ${
-                    active
-                      ? 'text-[#0F766E] dark:text-teal-300 font-semibold underline underline-offset-4'
-                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 font-medium'
-                  }`}
-                >
-                  {abbr}
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -319,11 +299,16 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                 onClick={() => setSelectedSpecialty(isActive ? 'all' : spec.id)}
                 className={`relative flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] text-[13.5px] transition whitespace-nowrap border-b-2 -mb-px cursor-pointer ${
                   isActive
-                    ? 'border-[#0F766E] dark:border-teal-400 text-[#0F766E] dark:text-teal-300 font-semibold'
+                    ? spec.activeTabClass
                     : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
                 }`}
               >
-                <SpecialtyGlyph specialtyId={spec.id} className="w-3.5 h-3.5 opacity-80" />
+                <SpecialtyGlyph
+                  specialtyId={spec.id}
+                  className={`w-3.5 h-3.5 ${
+                    isActive ? spec.textColorClass : 'opacity-70'
+                  }`}
+                />
                 <span>{spec.label}</span>
                 {count > 0 && (
                   <span className="text-[11.5px] text-slate-400 dark:text-slate-500 font-normal ml-0.5">
@@ -417,9 +402,9 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                   href={`/doc/${item.id}`}
                   className="group px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors"
                 >
-                  {/* Left: Subtle icon + clean Title */}
+                  {/* Left: Color-coded specialty icon + clean Title */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span className="text-slate-400 dark:text-slate-500 group-hover:text-[#0F766E] dark:group-hover:text-teal-400 transition-colors flex-shrink-0">
+                    <span className={`${item.specialtyMeta.textColorClass} flex-shrink-0 opacity-90 group-hover:opacity-100 transition-opacity`}>
                       <SpecialtyGlyph specialtyId={item.specialtyId} className="w-4 h-4" />
                     </span>
                     <span className="text-[15px] font-medium text-slate-900 dark:text-slate-100 group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors truncate">
@@ -427,9 +412,10 @@ export function HomeDashboard({ documents, loading = false }: HomeDashboardProps
                     </span>
                   </div>
 
-                  {/* Right: Muted specialty text + clean status dot/label */}
+                  {/* Right: Subtle color-coded specialty label + clean status dot/label */}
                   <div className="flex items-center gap-4 flex-shrink-0">
-                    <span className="hidden sm:inline text-[12.5px] text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <span className={`hidden sm:inline-flex items-center gap-1.5 text-[12.5px] font-medium opacity-85 whitespace-nowrap ${item.specialtyMeta.textColorClass}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${item.specialtyMeta.dotColorClass}`} />
                       {item.specialtyMeta.label}
                     </span>
                     <span

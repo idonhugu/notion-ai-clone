@@ -168,6 +168,14 @@ export const EXTERNAL_TOOL_GROUPS: ExternalLinkGroup[] = [
         tintClass: 'text-violet-700 bg-violet-50 dark:text-violet-300 dark:bg-violet-950/60',
       },
       {
+        id: 'passmedicine',
+        label: 'Passmedicine',
+        subtitle: 'AKT question bank & revision',
+        href: 'https://www.passmedicine.com/',
+        iconName: 'BookOpen',
+        tintClass: 'text-teal-700 bg-teal-50 dark:text-teal-300 dark:bg-teal-950/60',
+      },
+      {
         id: 'rcgp',
         label: 'RCGP',
         subtitle: 'Curriculum, training & guidelines',

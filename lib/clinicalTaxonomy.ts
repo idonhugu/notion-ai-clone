@@ -37,6 +37,9 @@ export interface SpecialtyMeta {
   iconBgClass: string;
   activeTileClass: string;
   barColorClass: string;
+  textColorClass: string;
+  activeTabClass: string;
+  dotColorClass: string;
 }
 
 export const SPECIALTIES: SpecialtyMeta[] = [
@@ -52,6 +55,9 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     activeTileClass:
       'bg-rose-600 text-white border-rose-600 dark:bg-rose-500 dark:border-rose-500',
     barColorClass: 'bg-rose-500',
+    textColorClass: 'text-rose-600 dark:text-rose-400',
+    activeTabClass: 'border-rose-600 dark:border-rose-400 text-rose-700 dark:text-rose-300 font-semibold',
+    dotColorClass: 'bg-rose-500 dark:bg-rose-400',
   },
   {
     id: 'respiratory',
@@ -65,6 +71,9 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     activeTileClass:
       'bg-sky-600 text-white border-sky-600 dark:bg-sky-500 dark:border-sky-500',
     barColorClass: 'bg-sky-500',
+    textColorClass: 'text-sky-600 dark:text-sky-400',
+    activeTabClass: 'border-sky-600 dark:border-sky-400 text-sky-700 dark:text-sky-300 font-semibold',
+    dotColorClass: 'bg-sky-500 dark:bg-sky-400',
   },
   {
     id: 'gi',
@@ -78,6 +87,9 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     activeTileClass:
       'bg-amber-600 text-white border-amber-600 dark:bg-amber-500 dark:border-amber-500',
     barColorClass: 'bg-amber-500',
+    textColorClass: 'text-amber-600 dark:text-amber-400',
+    activeTabClass: 'border-amber-600 dark:border-amber-400 text-amber-700 dark:text-amber-300 font-semibold',
+    dotColorClass: 'bg-amber-500 dark:bg-amber-400',
   },
   {
     id: 'dermatology',
@@ -85,12 +97,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Derm',
     iconName: 'ScanFace',
     badgeClass:
-      'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60',
+      'bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/50 dark:text-pink-300 dark:border-pink-800/60',
     iconBgClass:
-      'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400',
+      'bg-pink-50 text-pink-600 dark:bg-pink-950/60 dark:text-pink-400',
     activeTileClass:
-      'bg-orange-600 text-white border-orange-600 dark:bg-orange-500 dark:border-orange-500',
-    barColorClass: 'bg-orange-500',
+      'bg-pink-600 text-white border-pink-600 dark:bg-pink-500 dark:border-pink-500',
+    barColorClass: 'bg-pink-500',
+    textColorClass: 'text-pink-600 dark:text-pink-400',
+    activeTabClass: 'border-pink-600 dark:border-pink-400 text-pink-700 dark:text-pink-300 font-semibold',
+    dotColorClass: 'bg-pink-500 dark:bg-pink-400',
   },
   {
     id: 'msk',
@@ -104,6 +119,9 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     activeTileClass:
       'bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500 dark:border-indigo-500',
     barColorClass: 'bg-indigo-500',
+    textColorClass: 'text-indigo-600 dark:text-indigo-400',
+    activeTabClass: 'border-indigo-600 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 font-semibold',
+    dotColorClass: 'bg-indigo-500 dark:bg-indigo-400',
   },
   {
     id: 'paediatrics',
@@ -111,12 +129,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Paeds',
     iconName: 'Baby',
     badgeClass:
-      'bg-cyan-50 text-cyan-800 border-cyan-200 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800/60',
+      'bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60',
     iconBgClass:
-      'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400',
+      'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-400',
     activeTileClass:
-      'bg-cyan-600 text-white border-cyan-600 dark:bg-cyan-500 dark:border-cyan-500',
-    barColorClass: 'bg-cyan-500',
+      'bg-teal-700 text-white border-teal-700 dark:bg-teal-500 dark:border-teal-500',
+    barColorClass: 'bg-teal-600',
+    textColorClass: 'text-teal-600 dark:text-teal-400',
+    activeTabClass: 'border-teal-600 dark:border-teal-400 text-teal-700 dark:text-teal-300 font-semibold',
+    dotColorClass: 'bg-teal-500 dark:bg-teal-400',
   },
   {
     id: 'womens_health',
@@ -124,12 +145,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Women',
     iconName: 'Flower2',
     badgeClass:
-      'bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/50 dark:text-pink-300 dark:border-pink-800/60',
+      'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60',
     iconBgClass:
-      'bg-pink-50 text-pink-600 dark:bg-pink-950/60 dark:text-pink-400',
+      'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400',
     activeTileClass:
-      'bg-pink-600 text-white border-pink-600 dark:bg-pink-500 dark:border-pink-500',
-    barColorClass: 'bg-pink-500',
+      'bg-orange-600 text-white border-orange-600 dark:bg-orange-500 dark:border-orange-500',
+    barColorClass: 'bg-orange-500',
+    textColorClass: 'text-orange-600 dark:text-orange-400',
+    activeTabClass: 'border-orange-600 dark:border-orange-400 text-orange-700 dark:text-orange-300 font-semibold',
+    dotColorClass: 'bg-orange-500 dark:bg-orange-400',
   },
   {
     id: 'mental_health',
@@ -143,6 +167,9 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     activeTileClass:
       'bg-violet-600 text-white border-violet-600 dark:bg-violet-500 dark:border-violet-500',
     barColorClass: 'bg-violet-500',
+    textColorClass: 'text-violet-600 dark:text-violet-400',
+    activeTabClass: 'border-violet-600 dark:border-violet-400 text-violet-700 dark:text-violet-300 font-semibold',
+    dotColorClass: 'bg-violet-500 dark:bg-violet-400',
   },
   {
     id: 'ent',
@@ -150,12 +177,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'ENT',
     iconName: 'Ear',
     badgeClass:
-      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
+      'bg-cyan-50 text-cyan-800 border-cyan-200 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800/60',
     iconBgClass:
-      'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400',
+      'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400',
     activeTileClass:
-      'bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500 dark:border-emerald-500',
-    barColorClass: 'bg-emerald-500',
+      'bg-cyan-600 text-white border-cyan-600 dark:bg-cyan-500 dark:border-cyan-500',
+    barColorClass: 'bg-cyan-500',
+    textColorClass: 'text-cyan-600 dark:text-cyan-400',
+    activeTabClass: 'border-cyan-600 dark:border-cyan-400 text-cyan-700 dark:text-cyan-300 font-semibold',
+    dotColorClass: 'bg-cyan-500 dark:bg-cyan-400',
   },
   {
     id: 'prescribing',
@@ -163,12 +193,15 @@ export const SPECIALTIES: SpecialtyMeta[] = [
     shortLabel: 'Rx',
     iconName: 'Pill',
     badgeClass:
-      'bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60',
+      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
     iconBgClass:
-      'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-400',
+      'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400',
     activeTileClass:
-      'bg-teal-700 text-white border-teal-700 dark:bg-teal-500 dark:border-teal-500',
-    barColorClass: 'bg-teal-600',
+      'bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500 dark:border-emerald-500',
+    barColorClass: 'bg-emerald-500',
+    textColorClass: 'text-emerald-600 dark:text-emerald-400',
+    activeTabClass: 'border-emerald-600 dark:border-emerald-400 text-emerald-700 dark:text-emerald-300 font-semibold',
+    dotColorClass: 'bg-emerald-500 dark:bg-emerald-400',
   },
 ];
 
@@ -184,6 +217,9 @@ export const GENERAL_SPECIALTY: SpecialtyMeta = {
   activeTileClass:
     'bg-teal-700 text-white border-teal-700 dark:bg-teal-500 dark:border-teal-500',
   barColorClass: 'bg-slate-500',
+  textColorClass: 'text-slate-500 dark:text-slate-400',
+  activeTabClass: 'border-[#0F766E] dark:border-teal-400 text-[#0F766E] dark:text-teal-300 font-semibold',
+  dotColorClass: 'bg-slate-400 dark:bg-slate-500',
 };
 
 export function getSpecialtyMeta(id: SpecialtyId): SpecialtyMeta {
@@ -416,6 +452,43 @@ export function matchesPresentationSearch(
   }
 
   return false;
+}
+
+/**
+ * Deduplicates presentation documents that share the same normalized title.
+ * Prefers known canonical enriched IDs (with conference pearls) and otherwise
+ * keeps the most recently updated record — without mutating Supabase data.
+ */
+const PREFERRED_CANONICAL_IDS = new Set([
+  '613479f0-3ad5-42e0-8687-c3b183c39095', // Actinic Keratosis (with 21 conference pearls)
+  '14d4f3fe-eff2-4ed9-88f8-0bd1ed4e4ea7', // Perioral Dermatitis (with 21 conference pearls)
+  '63721fef-548a-4563-9f34-005bbd2cf96d', // Polymyalgia Rheumatica (Claude-updated)
+]);
+
+export function deduplicatePresentations(docs: Document[]): Document[] {
+  const bestByTitle = new Map<string, Document>();
+  for (const doc of docs) {
+    const key = stripEmojis(doc.title || '').toLowerCase();
+    if (!key) continue;
+    const existing = bestByTitle.get(key);
+    if (!existing) {
+      bestByTitle.set(key, doc);
+      continue;
+    }
+    if (PREFERRED_CANONICAL_IDS.has(doc.id)) {
+      bestByTitle.set(key, doc);
+      continue;
+    }
+    if (PREFERRED_CANONICAL_IDS.has(existing.id)) {
+      continue;
+    }
+    const existingTs = new Date(existing.updated_at || existing.created_at || 0).getTime();
+    const docTs = new Date(doc.updated_at || doc.created_at || 0).getTime();
+    if (docTs > existingTs) {
+      bestByTitle.set(key, doc);
+    }
+  }
+  return Array.from(bestByTitle.values());
 }
 
 /**

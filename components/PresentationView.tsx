@@ -42,6 +42,7 @@ import {
   stripEmojis,
 } from '@/lib/clinicalTaxonomy';
 import { SpecialtyIconBox } from './SpecialtyIcon';
+import { AktPearlsCard } from './AktPearlsCard';
 import { useClinicalTools } from './ClinicalToolsContext';
 
 interface PresentationViewProps {
@@ -190,6 +191,7 @@ export function PresentationView({
   const [cardIndex, setCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [mcqAnswers, setMcqAnswers] = useState<Record<string, number>>({});
+  const [passmedCopied, setPassmedCopied] = useState(false);
 
   const {
     openEvidence,
@@ -226,6 +228,22 @@ export function PresentationView({
   const handleSetMastery = (status: MasteryStatus) => {
     setMastery(status);
     setMasteryStatus(doc.id, status);
+  };
+
+  const handlePracticePassmed = async () => {
+    try {
+      await navigator.clipboard.writeText(parsed.title);
+    } catch {
+      const ta = window.document.createElement('textarea');
+      ta.value = parsed.title;
+      window.document.body.appendChild(ta);
+      ta.select();
+      window.document.execCommand('copy');
+      window.document.body.removeChild(ta);
+    }
+    setPassmedCopied(true);
+    window.open('https://www.passmedicine.com/', '_blank', 'noopener,noreferrer');
+    setTimeout(() => setPassmedCopied(false), 2200);
   };
 
   const currentFlashcard = parsed.flashcards[cardIndex];
@@ -785,33 +803,58 @@ export function PresentationView({
               </div>
             </div>
 
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
-              {(
-                [
-                  { id: 'not_started', label: 'Not started', icon: Circle, active: 'bg-white dark:bg-[#131C2E] text-slate-900 dark:text-white shadow-sm' },
-                  { id: 'reviewing', label: 'Reviewing', icon: Clock, active: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shadow-sm border border-amber-200/80 dark:border-amber-800' },
-                  { id: 'confident', label: 'Confident', icon: CheckCircle2, active: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 shadow-sm border border-emerald-200/80 dark:border-emerald-800' },
-                ] as const
-              ).map((opt) => {
-                const Icon = opt.icon;
-                const active = mastery === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    onClick={() => handleSetMastery(opt.id)}
-                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-lg text-xs font-semibold transition ${
-                      active
-                        ? opt.active
-                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{opt.label}</span>
-                  </button>
-                );
-              })}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
+              <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
+                {(
+                  [
+                    { id: 'not_started', label: 'Not started', icon: Circle, active: 'bg-white dark:bg-[#131C2E] text-slate-900 dark:text-white shadow-sm' },
+                    { id: 'reviewing', label: 'Reviewing', icon: Clock, active: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shadow-sm border border-amber-200/80 dark:border-amber-800' },
+                    { id: 'confident', label: 'Confident', icon: CheckCircle2, active: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 shadow-sm border border-emerald-200/80 dark:border-emerald-800' },
+                  ] as const
+                ).map((opt) => {
+                  const Icon = opt.icon;
+                  const active = mastery === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      onClick={() => handleSetMastery(opt.id)}
+                      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-lg text-xs font-semibold transition ${
+                        active
+                          ? opt.active
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handlePracticePassmed}
+                className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[42px] rounded-xl bg-teal-50/90 hover:bg-teal-100/90 dark:bg-teal-950/50 dark:hover:bg-teal-900/50 text-[#0F766E] dark:text-teal-300 text-xs font-semibold transition whitespace-nowrap cursor-pointer"
+                title={`Copy "${parsed.title}" to clipboard and open Passmedicine`}
+              >
+                {passmedCopied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    Copied — opening
+                  </>
+                ) : (
+                  <>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    Practice on Passmed
+                    <ExternalLink className="w-3 h-3 opacity-70" />
+                  </>
+                )}
+              </button>
             </div>
           </section>
+
+          {/* Personal AKT Pearls & Weak Spots (Private Supabase Mistake Log) */}
+          <AktPearlsCard documentId={doc.id} documentTitle={parsed.title} />
 
           {/* Amber Contraindications & Monitoring Traps Box */}
           {parsed.traps.length > 0 && (
