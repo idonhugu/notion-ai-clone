@@ -111,11 +111,11 @@ export function SubPagesList({
   };
 
   return (
-    <div className="my-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+    <div className="my-6 pt-4 border-t border-[#DCE7E2] dark:border-[#2C3833]">
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <FolderOpen className="w-4 h-4 text-[#0F766E] dark:text-teal-400" />
+          <FolderOpen className="w-4 h-4 text-[#3D6A58] dark:text-[#98C7B4]" />
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
             Linked Notes ({subpages.length})
           </span>
@@ -126,7 +126,7 @@ export function SubPagesList({
             onClick={() => {
               window.dispatchEvent(new CustomEvent('notion:open_ai_presentation_modal'));
             }}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0F766E] dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-200 dark:border-teal-800 transition"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#3D6A58] dark:text-[#98C7B4] bg-[#E6F3EE] dark:bg-[#22332C] hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-[#C4DDD3] dark:border-[#355246] transition"
             title="Use AI to generate a clinical presentation with NICE CKS guidance"
           >
             <Stethoscope className="w-3.5 h-3.5" />
@@ -136,7 +136,7 @@ export function SubPagesList({
           <button
             onClick={handleCreateSubpage}
             disabled={isCreating}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-[#DCE7E2] dark:border-[#2C3833] transition"
           >
             {isCreating ? (
               <Loader2 className="w-3 h-3 animate-spin" />
@@ -199,7 +199,7 @@ export function SubPagesList({
                   <FileText className="w-3.5 h-3.5" />
                 </span>
                 <div className="truncate">
-                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition truncate">
+                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#3D6A58] dark:group-hover:text-teal-300 transition truncate">
                     {(sub.title || 'Untitled').replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, '').trim() || 'Untitled'}
                   </div>
                   <div className="text-[10px] text-neutral-400">

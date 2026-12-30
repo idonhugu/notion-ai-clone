@@ -131,30 +131,30 @@ export function TrustGuidelineUploadModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-50 bg-[#141A18]/45 dark:bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
       onClick={resetAndClose}
       role="dialog"
       aria-modal="true"
       aria-label="Upload Trust Guideline PDF"
     >
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#DCE7E2] dark:border-[#2C3833]">
           <div>
-            <h2 className="text-[16px] font-bold text-slate-900 dark:text-white">
+            <h2 className="text-[16px] font-bold text-[#2A3330] dark:text-[#E8EFEC]">
               Upload Trust Guideline PDF
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#424D49] dark:text-[#A3B3AC] mt-0.5">
               Stored privately in encrypted Supabase Storage (RLS protected)
             </p>
           </div>
           <button
             type="button"
             onClick={resetAndClose}
-            className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#5C6B66] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] transition cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -181,10 +181,10 @@ export function TrustGuidelineUploadModal({
             }}
             className={`rounded-xl border-2 border-dashed p-6 text-center cursor-pointer transition ${
               isDragging
-                ? 'border-[#0F766E] bg-teal-50/70 dark:bg-teal-950/40'
+                ? 'border-[#7FAF9B] bg-[#E6F3EE]/80 dark:bg-[#22332C]'
                 : file
-                ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20'
-                : 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/30 hover:border-[#0F766E]/60'
+                ? 'border-[#7FAF9B] bg-[#E6F3EE]/50 dark:bg-[#22332C]/60'
+                : 'border-[#C4DDD3] dark:border-[#355246] bg-[#F8FAF9] dark:bg-[#222C28]/60 hover:border-[#7FAF9B]'
             }`}
           >
             <input
@@ -196,27 +196,27 @@ export function TrustGuidelineUploadModal({
             />
             {file ? (
               <div className="flex items-center justify-center gap-3 text-left">
-                <span className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 inline-flex items-center justify-center flex-shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0">
                   <CheckCircle2 className="w-5 h-5" />
                 </span>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-slate-900 dark:text-white truncate max-w-[300px]">
+                  <div className="text-sm font-semibold text-[#2A3330] dark:text-[#E8EFEC] truncate max-w-[300px]">
                     {file.name}
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-[#424D49] dark:text-[#A3B3AC]">
                     {formatFileSize(file.size)} · Click to replace PDF
                   </div>
                 </div>
               </div>
             ) : (
               <div className="space-y-1.5">
-                <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 inline-flex items-center justify-center mx-auto">
+                <div className="w-11 h-11 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center mx-auto">
                   <Upload className="w-5 h-5" />
                 </div>
-                <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                <p className="text-sm font-semibold text-[#2A3330] dark:text-[#E8EFEC]">
                   Drop your BUZZ PDF here, or click to browse
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#424D49] dark:text-[#A3B3AC]">
                   PDF only · up to 50 MB
                 </p>
               </div>
@@ -227,12 +227,12 @@ export function TrustGuidelineUploadModal({
           <div>
             <label
               htmlFor="tg-title"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-semibold text-[#2A3330] dark:text-[#CFE0D9] mb-1.5"
             >
               Guideline Title
             </label>
             <div className="relative">
-              <FileText className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <FileText className="w-4 h-4 text-[#7FAF9B] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 id="tg-title"
                 type="text"
@@ -240,7 +240,7 @@ export function TrustGuidelineUploadModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Management of Acute Hyperkalaemia"
-                className="w-full min-h-[44px] pl-9 pr-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[14.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+                className="w-full min-h-[44px] pl-9 pr-3 rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-[14.5px] text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B]"
               />
             </div>
           </div>
@@ -249,7 +249,7 @@ export function TrustGuidelineUploadModal({
           <div>
             <label
               htmlFor="tg-department"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-semibold text-[#2A3330] dark:text-[#CFE0D9] mb-1.5"
             >
               Department
             </label>
@@ -257,7 +257,7 @@ export function TrustGuidelineUploadModal({
               id="tg-department"
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
-              className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[14.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-[14.5px] text-[#2A3330] dark:text-[#E8EFEC] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B]"
             >
               {TRUST_DEPARTMENTS.map((dept) => (
                 <option key={dept} value={dept}>
@@ -272,9 +272,9 @@ export function TrustGuidelineUploadModal({
             <div>
               <label
                 htmlFor="tg-ref"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#2A3330] dark:text-[#CFE0D9] mb-1.5"
               >
-                Ref Code <span className="text-slate-400 font-normal">(optional)</span>
+                Ref Code <span className="text-[#6E7D77] font-normal">(optional)</span>
               </label>
               <input
                 id="tg-ref"
@@ -282,29 +282,29 @@ export function TrustGuidelineUploadModal({
                 value={refCode}
                 onChange={(e) => setRefCode(e.target.value)}
                 placeholder="e.g. WHHT:MM001"
-                className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[14px] font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-sans focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-[14px] font-mono text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] placeholder:font-sans focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="tg-review"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#2A3330] dark:text-[#CFE0D9] mb-1.5"
               >
-                Review Date <span className="text-slate-400 font-normal">(optional)</span>
+                Review Date <span className="text-[#6E7D77] font-normal">(optional)</span>
               </label>
               <input
                 id="tg-review"
                 type="date"
                 value={reviewDate}
                 onChange={(e) => setReviewDate(e.target.value)}
-                className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[14px] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-[14px] text-[#2A3330] dark:text-[#E8EFEC] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B]"
               />
             </div>
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
+            <div className="flex items-start gap-2 p-3 rounded-xl bg-[#F8E1E7]/70 dark:bg-[#3A252B] border border-[#EAC6D0] dark:border-[#57353F] text-xs text-[#8F4358] dark:text-[#F4CFD9]">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -316,14 +316,14 @@ export function TrustGuidelineUploadModal({
               type="button"
               onClick={resetAndClose}
               disabled={submitting}
-              className="px-4 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+              className="px-4 min-h-[44px] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] text-sm font-medium text-[#424D49] dark:text-[#A3B3AC] hover:bg-[#F1F6F3] dark:hover:bg-[#222C28] transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || !file}
-              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 text-sm font-semibold shadow-sm transition disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-xl bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:hover:bg-[#2B433A] dark:border-[#7FAF9B]/70 dark:text-[#E8EFEC] text-sm font-semibold shadow-xs transition disabled:opacity-50 cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -332,7 +332,7 @@ export function TrustGuidelineUploadModal({
                 </>
               ) : (
                 <>
-                  <Upload className="w-4 h-4" />
+                  <Upload className="w-4 h-4 text-[#3D6A58] dark:text-[#98C7B4]" />
                   Save Guideline
                 </>
               )}

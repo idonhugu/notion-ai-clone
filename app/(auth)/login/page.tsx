@@ -70,18 +70,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1120] px-4 py-12">
-      <div className="w-full max-w-md bg-white dark:bg-[#131C2E] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-8">
+    <div className="min-h-screen flex items-center justify-center bg-[#F8FAF9] dark:bg-[#141A18] px-4 py-12">
+      <div className="w-full max-w-md bg-white dark:bg-[#1C2421] rounded-2xl shadow-sm border border-[#DCE7E2] dark:border-[#2C3833] p-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#0F766E] text-white font-bold text-xl shadow-sm mb-3">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C8DED5] dark:border-[#355246] text-[#2A3330] dark:text-[#A8D4C2] font-bold text-xl shadow-xs mb-3">
             +
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-2">
-            GP Clinic &amp; AKT
+          <h1 className="text-2xl font-bold tracking-tight text-[#2A3330] dark:text-[#E8EFEC] flex items-center justify-center gap-2">
+            Laksha&apos;s GP Workplace
           </h1>
-          <p className="text-[14px] text-slate-500 dark:text-slate-400 mt-1">
-            Sign in to access UK clinical presentations and revision tools
+          <p className="text-[14px] text-[#424D49] dark:text-[#A3B3AC] mt-1">
+            West Herts &middot; NICE CKS presentations, prescribing &amp; AKT revision
           </p>
         </div>
 
@@ -118,17 +118,17 @@ export default function LoginPage() {
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="laksha"
                 autoComplete="username"
-                className="w-full pl-9 pr-3 py-2.5 min-h-[44px] text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-[#0F766E] transition"
+                className="w-full pl-9 pr-3 py-2.5 min-h-[44px] text-sm rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B] transition"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-[#2A3330] dark:text-[#CFE0D9] mb-1.5">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#7FAF9B] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 required
@@ -136,7 +136,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••"
                 autoComplete="current-password"
-                className="w-full pl-9 pr-3 py-2.5 min-h-[44px] text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-[#0F766E] transition"
+                className="w-full pl-9 pr-3 py-2.5 min-h-[44px] text-sm rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B] transition"
               />
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-2.5 px-4 min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition disabled:opacity-50"
+            className="w-full mt-2 py-2.5 px-4 min-h-[44px] rounded-xl bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:hover:bg-[#2B433A] dark:border-[#7FAF9B]/70 dark:text-[#E8EFEC] font-semibold text-sm flex items-center justify-center gap-2 shadow-xs transition disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -158,12 +158,12 @@ export default function LoginPage() {
         </form>
 
         {/* One-Tap Sign In Helper for Mobile & Desktop */}
-        <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center space-y-2">
+        <div className="mt-6 pt-5 border-t border-[#E9F0ED] dark:border-[#2C3833] text-center space-y-2">
           <button
             type="button"
             onClick={handleInstantSignIn}
             disabled={loading}
-            className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-[#0F766E] dark:text-teal-300 border border-teal-200 dark:border-teal-800 font-semibold text-xs flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
+            className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-[#EDE8F8]/75 hover:bg-[#EDE8F8] dark:bg-[#2C263B] dark:hover:bg-[#38304B] text-[#2A3330] dark:text-[#DFD7F5] border border-[#D8CEEE] dark:border-[#463C5E] font-semibold text-xs flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>Quick Access as Laksha</span>

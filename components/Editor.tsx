@@ -1097,7 +1097,7 @@ export default function Editor({
   };
 
   return (
-    <div className="relative min-h-[80vh] bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 flex flex-col transition-colors">
+    <div className="relative min-h-[80vh] bg-[#F8FAF9] dark:bg-[#141A18] text-[#0F172A] dark:text-slate-100 flex flex-col transition-colors">
       {/* Compact Page Utility Bar */}
       <TopNav
         document={{ ...doc, title, icon, is_favorite: isFavorite }}
@@ -1145,7 +1145,7 @@ export default function Editor({
             isFullWidth ? 'max-w-full px-4 sm:px-8' : 'max-w-4xl px-3 sm:px-6'
           } pt-5 pb-24`}
         >
-          <div className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-7">
+          <div className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-4 sm:p-7">
             {/* Title Input (clean, emoji-free) */}
             <input
               ref={titleInputRef}
@@ -1314,9 +1314,9 @@ export default function Editor({
                     <button
                       type="button"
                       onClick={() => setIsAttachmentsEnabled(true)}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F766E] dark:hover:text-teal-300 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#3D6A58] dark:hover:text-teal-300 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 border border-[#DCE7E2] dark:border-[#2C3833] transition cursor-pointer"
                     >
-                      <Folder className="w-3.5 h-3.5 text-[#0F766E] dark:text-teal-400" />
+                      <Folder className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" />
                       <span>+ Folders &amp; PDFs</span>
                     </button>
                   )}

@@ -152,7 +152,7 @@ export function AktPearlsCard({ documentId, documentTitle }: AktPearlsCardProps)
   };
 
   return (
-    <section className="bg-white dark:bg-[#131C2E] rounded-xl shadow-xs overflow-hidden">
+    <section className="bg-white dark:bg-[#1C2421] rounded-xl shadow-xs overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -160,7 +160,7 @@ export function AktPearlsCard({ documentId, documentTitle }: AktPearlsCardProps)
         aria-expanded={open}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <NotebookPen className="w-4 h-4 text-[#0F766E] dark:text-teal-400 flex-shrink-0" />
+          <NotebookPen className="w-4 h-4 text-[#3D6A58] dark:text-[#98C7B4] flex-shrink-0" />
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white truncate">
             My AKT Pearls &amp; Weak Spots
           </h2>
@@ -191,7 +191,7 @@ export function AktPearlsCard({ documentId, documentTitle }: AktPearlsCardProps)
               </span>
               <Link
                 href="/guidelines"
-                className="text-xs font-semibold text-[#0F766E] dark:text-teal-400 hover:underline whitespace-nowrap"
+                className="text-xs font-semibold text-[#3D6A58] dark:text-[#98C7B4] hover:underline whitespace-nowrap"
               >
                 Sign in →
               </Link>
@@ -211,7 +211,7 @@ export function AktPearlsCard({ documentId, documentTitle }: AktPearlsCardProps)
                 <button
                   type="submit"
                   disabled={saving || !draft.trim()}
-                  className="inline-flex items-center gap-1 px-3.5 min-h-[42px] rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 text-xs font-semibold transition disabled:opacity-45 flex-shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3.5 min-h-[42px] rounded-lg bg-[#3D6A58] hover:bg-[#2F5647] dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 text-xs font-semibold transition disabled:opacity-45 flex-shrink-0 cursor-pointer"
                 >
                   {saving ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

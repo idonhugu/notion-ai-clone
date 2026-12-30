@@ -83,7 +83,7 @@ function CopyButton({
       className={`inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-lg text-xs font-semibold border transition flex-shrink-0 ${
         copied
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
-          : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300'
+          : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-[#DCE7E2] dark:border-[#2C3833] hover:border-[#3D6A58] hover:text-[#3D6A58] dark:hover:text-teal-300'
       } ${className}`}
     >
       {copied ? (
@@ -119,14 +119,14 @@ function AccordionCard({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <section className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+    <section className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
         className="w-full px-4 sm:px-5 py-3.5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition"
         aria-expanded={open}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 inline-flex items-center justify-center flex-shrink-0">
+          <span className="w-9 h-9 rounded-lg bg-[#E6F3EE] dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0">
             <Icon className="w-[18px] h-[18px]" />
           </span>
           <div className="min-w-0">
@@ -168,7 +168,7 @@ function DosePills({ doses }: { doses: string[] }) {
       {doses.map((dose) => (
         <span
           key={dose}
-          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[12px] font-bold bg-teal-50 text-[#0F766E] border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[12px] font-bold bg-teal-50 text-[#3D6A58] border border-teal-200 dark:bg-teal-950/60 dark:text-[#98C7B4] dark:border-teal-800"
         >
           <Pill className="w-3 h-3" />
           {dose}
@@ -274,7 +274,7 @@ export function PresentationView({
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
       {/* Sticky Dual-Mode Header Bar */}
-      <div className="sticky top-14 z-20 -mx-3 px-3 sm:-mx-6 sm:px-6 py-2.5 bg-[#F8FAFC]/95 dark:bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2">
+      <div className="sticky top-14 z-20 -mx-3 px-3 sm:-mx-6 sm:px-6 py-2.5 bg-[#F8FAF9]/95 dark:bg-[#141A18]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 px-2.5 min-h-[40px] rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition"
@@ -285,7 +285,7 @@ export function PresentationView({
 
         {/* Segmented Toggle: Clinic Mode | AKT Mode */}
         <div
-          className="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+          className="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-[#DCE7E2] dark:border-[#2C3833]"
           role="tablist"
           aria-label="Presentation view mode"
         >
@@ -295,7 +295,7 @@ export function PresentationView({
             onClick={() => setMode('clinic')}
             className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[36px] rounded-lg text-[13.5px] font-semibold transition ${
               mode === 'clinic'
-                ? 'bg-white dark:bg-[#131C2E] text-[#0F766E] dark:text-teal-300 shadow-sm'
+                ? 'bg-white dark:bg-[#1C2421] text-[#3D6A58] dark:text-[#98C7B4] shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -308,7 +308,7 @@ export function PresentationView({
             onClick={() => setMode('akt')}
             className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[36px] rounded-lg text-[13.5px] font-semibold transition ${
               mode === 'akt'
-                ? 'bg-white dark:bg-[#131C2E] text-[#0F766E] dark:text-teal-300 shadow-sm'
+                ? 'bg-white dark:bg-[#1C2421] text-[#3D6A58] dark:text-[#98C7B4] shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -320,7 +320,7 @@ export function PresentationView({
         {/* Edit / Notes toggle */}
         <button
           onClick={onOpenEditor}
-          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C2E] text-[13px] font-medium text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] rounded-lg border border-[#DCE7E2] dark:border-[#2C3833] bg-white dark:bg-[#1C2421] text-[13px] font-medium text-slate-700 dark:text-slate-200 hover:border-[#3D6A58] hover:text-[#3D6A58] dark:hover:text-teal-300 transition"
           title="Edit notes, add conference pearls, or manage PDFs"
         >
           <Pencil className="w-3.5 h-3.5" />
@@ -329,7 +329,7 @@ export function PresentationView({
       </div>
 
       {/* Title Card */}
-      <header className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
+      <header className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-4 sm:p-6 space-y-4">
         <div className="flex items-start gap-3.5">
           <SpecialtyIconBox specialtyId={specialtyId} size="lg" />
           <div className="flex-1 min-w-0">
@@ -357,21 +357,21 @@ export function PresentationView({
         <div className="flex flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
           <button
             onClick={openInteractions}
-            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition"
+            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-[#DCE7E2] dark:border-[#2C3833] text-slate-700 dark:text-slate-200 hover:border-[#3D6A58] hover:text-[#3D6A58] dark:hover:text-teal-300 transition"
           >
             <FlaskConical className="w-3.5 h-3.5" />
             Drug Interactions
           </button>
           <button
             onClick={openAccurx}
-            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition"
+            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-[#DCE7E2] dark:border-[#2C3833] text-slate-700 dark:text-slate-200 hover:border-[#3D6A58] hover:text-[#3D6A58] dark:hover:text-teal-300 transition"
           >
             <MessageSquareText className="w-3.5 h-3.5" />
             Accurx Library
           </button>
           <button
             onClick={openPatientExplainer}
-            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition"
+            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-[#DCE7E2] dark:border-[#2C3833] text-slate-700 dark:text-slate-200 hover:border-[#3D6A58] hover:text-[#3D6A58] dark:hover:text-teal-300 transition"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             Patient Explainer
@@ -412,7 +412,7 @@ export function PresentationView({
             aria-label="Quick-glance summary"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
           >
-            <div className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-3.5">
+            <div className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-3.5">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                 <FlaskConical className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                 First-Line Test
@@ -422,14 +422,14 @@ export function PresentationView({
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-3.5">
+            <div className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-3.5">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                <Pill className="w-3.5 h-3.5 text-[#0F766E] dark:text-teal-400" />
+                <Pill className="w-3.5 h-3.5 text-[#3D6A58] dark:text-[#98C7B4]" />
                 First-Line Rx
               </div>
               {parsed.quickGlance.firstLineDose && (
                 <div className="mb-1.5">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11.5px] font-bold bg-teal-50 text-[#0F766E] border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11.5px] font-bold bg-teal-50 text-[#3D6A58] border border-teal-200 dark:bg-teal-950/60 dark:text-[#98C7B4] dark:border-teal-800">
                     {parsed.quickGlance.firstLineDose}
                   </span>
                 </div>
@@ -439,7 +439,7 @@ export function PresentationView({
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-3.5">
+            <div className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-3.5">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                 <CalendarClock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 Follow-Up
@@ -449,7 +449,7 @@ export function PresentationView({
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-3.5">
+            <div className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-3.5">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                 <Share2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
                 Refer Threshold
@@ -476,7 +476,7 @@ export function PresentationView({
             <div className="space-y-4 pt-1">
               {parsed.history.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] dark:text-teal-400 mb-2">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
                     History
                   </h4>
                   <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
@@ -492,13 +492,13 @@ export function PresentationView({
 
               {parsed.examination.length > 0 && (
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800/70">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] dark:text-teal-400 mb-2">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
                     Examination
                   </h4>
                   <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
                     {parsed.examination.map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-2.5 flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#E0F0FA]/800 mt-2.5 flex-shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -508,13 +508,13 @@ export function PresentationView({
 
               {parsed.investigations.length > 0 && (
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800/70">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] dark:text-teal-400 mb-2">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
                     Investigations
                   </h4>
                   <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
                     {parsed.investigations.map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2.5 flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#EDE8F8]/800 mt-2.5 flex-shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -524,14 +524,14 @@ export function PresentationView({
 
               {parsed.differentials.length > 0 && (
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800/70">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] dark:text-teal-400 mb-2">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
                     Differentials
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {parsed.differentials.map((ddx, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1.5 rounded-lg text-[13.5px] bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                        className="px-3 py-1.5 rounded-lg text-[13.5px] bg-slate-50 dark:bg-slate-800/70 border border-[#DCE7E2] dark:border-[#2C3833] text-slate-700 dark:text-slate-200"
                       >
                         {ddx}
                       </span>
@@ -567,11 +567,11 @@ export function PresentationView({
                             aria-hidden="true"
                           />
                         )}
-                        <span className="absolute left-0 top-0.5 w-8 h-8 rounded-full bg-[#0F766E] dark:bg-teal-500 text-white dark:text-slate-950 font-bold text-xs flex items-center justify-center shadow-xs">
+                        <span className="absolute left-0 top-0.5 w-8 h-8 rounded-full bg-[#E6F3EE] dark:bg-[#22332C] border border-[#7FAF9B] dark:border-[#7FAF9B]/70 text-[#2A3330] dark:text-[#E8EFEC] font-bold text-xs flex items-center justify-center shadow-xs">
                           {s.step}
                         </span>
                         <div className="bg-slate-50/80 dark:bg-slate-800/40 rounded-xl border border-slate-200/80 dark:border-slate-700/70 p-3.5">
-                          <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#0F766E] dark:text-teal-400 mb-1">
+                          <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-1">
                             Step {s.step} · {s.label}
                           </div>
                           <p className="text-[15px] text-slate-800 dark:text-slate-100 leading-relaxed">
@@ -610,7 +610,7 @@ export function PresentationView({
                 ))}
                 <button
                   onClick={openInteractions}
-                  className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-teal-50 dark:bg-teal-950/50 text-[#0F766E] dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-900/50 transition"
+                  className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-[#E6F3EE]/85 dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] border border-[#C4DDD3] dark:border-[#355246] text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-900/50 transition"
                 >
                   <FlaskConical className="w-4 h-4" />
                   Check drug interactions in Stockley&apos;s / BNF
@@ -636,7 +636,7 @@ export function PresentationView({
                     <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
                       {parsed.safetyNetting.map((s, i) => (
                         <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2.5 flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FDF3D7]/800 mt-2.5 flex-shrink-0" />
                           <span>{s}</span>
                         </li>
                       ))}
@@ -651,7 +651,7 @@ export function PresentationView({
                     <ul className="space-y-2 text-[15px] text-slate-800 dark:text-slate-200">
                       {parsed.followUp.map((f, i) => (
                         <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E] mt-2.5 flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#3D6A58] mt-2.5 flex-shrink-0" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -674,7 +674,7 @@ export function PresentationView({
               <ul className="space-y-2 pt-1 text-[15px] text-slate-800 dark:text-slate-200">
                 {parsed.referral.map((r, i) => (
                   <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2.5 flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F8E1E7]/800 mt-2.5 flex-shrink-0" />
                     <span>{r}</span>
                   </li>
                 ))}
@@ -694,7 +694,7 @@ export function PresentationView({
               <div className="space-y-4 pt-1">
                 {parsed.customSections.map((cs, i) => (
                   <div key={i} className={i > 0 ? 'pt-3 border-t border-slate-100 dark:border-slate-800' : ''}>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F766E] dark:text-teal-400 mb-2">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#3D6A58] dark:text-[#98C7B4] mb-2">
                       {cs.heading}
                     </h4>
                     <ul className="space-y-2 text-[14.5px] text-slate-800 dark:text-slate-200">
@@ -713,17 +713,17 @@ export function PresentationView({
 
           {/* 1-Tap Copy Accurx SMS / Patient Advice Snippets */}
           {(parsed.matchingAccurx.length > 0 || fallbackAdviceSnippet) && (
-            <section className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+            <section className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <MessageSquareText className="w-5 h-5 text-[#0F766E] dark:text-teal-400" />
+                  <MessageSquareText className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4]" />
                   <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white">
                     Accurx SMS &amp; Patient Advice
                   </h2>
                 </div>
                 <button
                   onClick={openAccurx}
-                  className="text-xs font-medium text-[#0F766E] dark:text-teal-400 hover:underline"
+                  className="text-xs font-medium text-[#3D6A58] dark:text-[#98C7B4] hover:underline"
                 >
                   Browse all
                 </button>
@@ -733,7 +733,7 @@ export function PresentationView({
                 {parsed.matchingAccurx.map((snip) => (
                   <div
                     key={snip.id}
-                    className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-3.5 space-y-2"
+                    className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-[#DCE7E2] dark:border-[#2C3833] p-3.5 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
@@ -745,7 +745,7 @@ export function PresentationView({
                             href={snip.pilUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs text-[#0F766E] dark:text-teal-400 hover:underline mt-0.5"
+                            className="inline-flex items-center gap-1 text-xs text-[#3D6A58] dark:text-[#98C7B4] hover:underline mt-0.5"
                           >
                             {snip.pilTitle}
                             <ExternalLink className="w-3 h-3" />
@@ -761,7 +761,7 @@ export function PresentationView({
                 ))}
 
                 {parsed.matchingAccurx.length === 0 && fallbackAdviceSnippet && (
-                  <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
+                  <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-[#DCE7E2] dark:border-[#2C3833] p-3.5 space-y-2">
                     <div className="flex items-center justify-between gap-3">
                       <div className="text-[13.5px] font-semibold text-slate-900 dark:text-white">
                         Safety-netting summary snippet
@@ -785,7 +785,7 @@ export function PresentationView({
       {mode === 'akt' && (
         <div className="space-y-4">
           {/* Personal Mastery Status Toggle */}
-          <section className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <section className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-[13.5px] font-semibold text-slate-900 dark:text-white">
                 Personal AKT Mastery Status
@@ -796,11 +796,11 @@ export function PresentationView({
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
-              <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
+              <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-[#DCE7E2] dark:border-[#2C3833] w-full sm:w-auto">
                 {(
                   [
-                    { id: 'not_started', label: 'Not started', icon: Circle, active: 'bg-white dark:bg-[#131C2E] text-slate-900 dark:text-white shadow-sm' },
-                    { id: 'reviewing', label: 'Reviewing', icon: Clock, active: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shadow-sm border border-amber-200/80 dark:border-amber-800' },
+                    { id: 'not_started', label: 'Not started', icon: Circle, active: 'bg-white dark:bg-[#1C2421] text-slate-900 dark:text-white shadow-sm' },
+                    { id: 'reviewing', label: 'Reviewing', icon: Clock, active: 'bg-[#FDF3D7]/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shadow-sm border border-amber-200/80 dark:border-amber-800' },
                     { id: 'confident', label: 'Confident', icon: CheckCircle2, active: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 shadow-sm border border-emerald-200/80 dark:border-emerald-800' },
                   ] as const
                 ).map((opt) => {
@@ -826,7 +826,7 @@ export function PresentationView({
               <button
                 type="button"
                 onClick={handlePracticePassmed}
-                className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[42px] rounded-xl bg-teal-50/90 hover:bg-teal-100/90 dark:bg-teal-950/50 dark:hover:bg-teal-900/50 text-[#0F766E] dark:text-teal-300 text-xs font-semibold transition whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[42px] rounded-xl bg-teal-50/90 hover:bg-teal-100/90 dark:bg-teal-950/50 dark:hover:bg-teal-900/50 text-[#3D6A58] dark:text-[#98C7B4] text-xs font-semibold transition whitespace-nowrap cursor-pointer"
                 title={`Copy "${parsed.title}" to clipboard and open Passmedicine`}
               >
                 {passmedCopied ? (
@@ -851,7 +851,7 @@ export function PresentationView({
           {/* Amber Contraindications & Monitoring Traps Box */}
           {parsed.traps.length > 0 && (
             <section
-              className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 border-l-4 border-l-amber-500 rounded-xl p-4 sm:p-5 shadow-sm"
+              className="bg-[#FDF3D7]/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 border-l-4 border-l-amber-500 rounded-xl p-4 sm:p-5 shadow-sm"
               aria-label="Contraindications and monitoring traps"
             >
               <div className="flex items-center gap-2 mb-2.5">
@@ -863,7 +863,7 @@ export function PresentationView({
               <ul className="space-y-2 text-[14.5px] leading-relaxed text-amber-950/90 dark:text-amber-100/90">
                 {parsed.traps.map((t, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2.5 flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FDF3D7]/800 mt-2.5 flex-shrink-0" />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -872,9 +872,9 @@ export function PresentationView({
           )}
 
           {/* High-Yield Exam Pearls */}
-          <section className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+          <section className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-4 sm:p-5 space-y-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#0F766E] dark:text-teal-400" />
+              <Sparkles className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4]" />
               <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white">
                 High-Yield Exam Pearls
               </h2>
@@ -895,9 +895,9 @@ export function PresentationView({
 
           {/* Key Cut-Offs & Numbers */}
           {parsed.keyCutOffs.length > 0 && (
-            <section className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+            <section className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-4 sm:p-5 space-y-3">
               <div className="flex items-center gap-2">
-                <Hash className="w-5 h-5 text-[#0F766E] dark:text-teal-400" />
+                <Hash className="w-5 h-5 text-[#3D6A58] dark:text-[#98C7B4]" />
                 <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white">
                   Key Cut-Offs &amp; Numbers
                 </h2>
@@ -908,7 +908,7 @@ export function PresentationView({
                     key={i}
                     className="flex items-start gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/45 border border-slate-200/70 dark:border-slate-700/60"
                   >
-                    <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-teal-50 text-[#0F766E] border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800 whitespace-nowrap flex-shrink-0">
+                    <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-teal-50 text-[#3D6A58] border border-teal-200 dark:bg-teal-950/60 dark:text-[#98C7B4] dark:border-teal-800 whitespace-nowrap flex-shrink-0">
                       {k.value}
                     </span>
                     <span className="text-[13px] text-slate-700 dark:text-slate-300 leading-snug">
@@ -922,17 +922,17 @@ export function PresentationView({
 
           {/* Flashcards / Mini-MCQ Tab */}
           {(parsed.flashcards.length > 0 || parsed.mcqs.length > 0) && (
-            <section className="bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+            <section className="bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-sm p-4 sm:p-5 space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white">
                   Active Recall
                 </h2>
-                <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-[#DCE7E2] dark:border-[#2C3833]">
                   <button
                     onClick={() => setActivePracticeTab('flashcards')}
                     className={`px-3 min-h-[34px] rounded-md text-xs font-semibold transition ${
                       activePracticeTab === 'flashcards'
-                        ? 'bg-white dark:bg-[#131C2E] text-[#0F766E] dark:text-teal-300 shadow-sm'
+                        ? 'bg-white dark:bg-[#1C2421] text-[#3D6A58] dark:text-[#98C7B4] shadow-sm'
                         : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -942,7 +942,7 @@ export function PresentationView({
                     onClick={() => setActivePracticeTab('mcq')}
                     className={`px-3 min-h-[34px] rounded-md text-xs font-semibold transition ${
                       activePracticeTab === 'mcq'
-                        ? 'bg-white dark:bg-[#131C2E] text-[#0F766E] dark:text-teal-300 shadow-sm'
+                        ? 'bg-white dark:bg-[#1C2421] text-[#3D6A58] dark:text-[#98C7B4] shadow-sm'
                         : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -955,10 +955,10 @@ export function PresentationView({
                 <div className="space-y-3">
                   <button
                     onClick={() => setIsFlipped((f) => !f)}
-                    className="w-full min-h-[180px] rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-[#0F766E]/60 bg-slate-50/70 dark:bg-slate-800/40 p-6 text-left transition flex flex-col justify-between gap-4"
+                    className="w-full min-h-[180px] rounded-xl border-2 border-[#DCE7E2] dark:border-[#2C3833] hover:border-[#3D6A58]/60 bg-slate-50/70 dark:bg-slate-800/40 p-6 text-left transition flex flex-col justify-between gap-4"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E6F3EE] dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] border border-[#C4DDD3] dark:border-[#355246]">
                         {currentFlashcard.tag}
                       </span>
                       <span className="text-xs text-slate-500">
@@ -970,7 +970,7 @@ export function PresentationView({
                       {isFlipped ? currentFlashcard.back : currentFlashcard.front}
                     </div>
 
-                    <div className="text-xs font-medium text-[#0F766E] dark:text-teal-400 inline-flex items-center gap-1.5">
+                    <div className="text-xs font-medium text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center gap-1.5">
                       <RotateCcw className="w-3.5 h-3.5" />
                       {isFlipped ? 'Tap to show question' : 'Tap to reveal answer'}
                     </div>
@@ -979,13 +979,13 @@ export function PresentationView({
                   <div className="flex items-center justify-between gap-2">
                     <button
                       onClick={handlePrevCard}
-                      className="px-4 min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+                      className="px-4 min-h-[42px] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
                     >
                       Previous
                     </button>
                     <button
                       onClick={handleNextCard}
-                      className="px-4 min-h-[42px] rounded-xl bg-[#0F766E] dark:bg-teal-500 text-white dark:text-slate-950 text-sm font-semibold hover:bg-[#115E59] dark:hover:bg-teal-400 transition"
+                      className="px-4 min-h-[42px] rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] border border-[#7FAF9B] dark:border-[#7FAF9B]/70 text-[#2A3330] dark:text-[#E8EFEC] text-sm font-semibold hover:bg-[#2F5647] dark:hover:bg-teal-400 transition"
                     >
                       Next card
                     </button>
@@ -1001,7 +1001,7 @@ export function PresentationView({
                     return (
                       <div
                         key={q.id}
-                        className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3"
+                        className="rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] p-4 space-y-3"
                       >
                         <p className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug">
                           Q{qIdx + 1}. {q.question}
@@ -1011,7 +1011,7 @@ export function PresentationView({
                             const isSelected = chosen === optIdx;
                             const isCorrect = optIdx === q.correctIndex;
                             let cls =
-                              'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-[#0F766E]';
+                              'bg-slate-50 dark:bg-slate-800/50 border-[#DCE7E2] dark:border-[#2C3833] text-slate-800 dark:text-slate-200 hover:border-[#3D6A58]';
                             if (answered) {
                               if (isCorrect) {
                                 cls =
@@ -1035,7 +1035,7 @@ export function PresentationView({
                           })}
                         </div>
                         {answered && (
-                          <div className="text-[13.5px] p-3 rounded-lg bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-950 dark:text-teal-100 leading-relaxed">
+                          <div className="text-[13.5px] p-3 rounded-lg bg-teal-50/80 dark:bg-teal-950/40 border border-[#C4DDD3] dark:border-[#355246] text-teal-950 dark:text-teal-100 leading-relaxed">
                             <span className="font-semibold">
                               {chosen === q.correctIndex ? 'Correct. ' : 'Review: '}
                             </span>

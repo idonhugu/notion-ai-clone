@@ -37,7 +37,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       desc: "Stockley's & BNF-aligned interaction checks with clinical severity and monitoring.",
       shortcut: '⌘I',
       icon: FlaskConical,
-      tint: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300',
+      tint: 'bg-[#EDE8F8] text-[#5B4B85] dark:bg-[#2C263B] dark:text-[#C1B3E8]',
       onClick: openInteractions,
     },
     {
@@ -45,7 +45,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       desc: 'BSG / NICE triage for LFTs (FIB-4), iron studies, CKD/ACR, TFTs, and 1-click filing text.',
       shortcut: 'Path',
       icon: TestTubes,
-      tint: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+      tint: 'bg-[#E0F0FA] text-[#2F647B] dark:bg-[#1F2E39] dark:text-[#9CC8E6]',
       onClick: openPathology,
     },
     {
@@ -53,7 +53,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       desc: 'Structured lesion descriptor builder and dermatology image review assistant.',
       shortcut: '⌘⇧D',
       icon: Camera,
-      tint: 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300',
+      tint: 'bg-[#FDF3D7] text-[#7A5E22] dark:bg-[#362F1E] dark:text-[#E5CA7E]',
       onClick: openDermEvidence,
     },
     {
@@ -61,7 +61,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       desc: 'Verified patient SMS templates with official NHS, BAD, RCOG & Asthma+Lung UK links.',
       shortcut: 'SMS',
       icon: MessageSquareText,
-      tint: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+      tint: 'bg-[#E6F3EE] text-[#3D6A58] dark:bg-[#22332C] dark:text-[#98C7B4]',
       onClick: openAccurx,
     },
     {
@@ -69,7 +69,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       desc: 'Clean visual "turn the screen" diagrams and plain-English explanations for clinic.',
       shortcut: 'View',
       icon: Users,
-      tint: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+      tint: 'bg-[#F8E1E7] text-[#8F4358] dark:bg-[#3A252B] dark:text-[#E8A5B8]',
       onClick: openPatientExplainer,
     },
   ];
@@ -86,16 +86,16 @@ function ToolsContent({ documents }: { documents: Document[] }) {
     <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-[#2A3330] dark:text-[#E8EFEC]">
             Clinic Tools
           </h1>
-          <p className="text-[15px] text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-[15px] text-[#424D49] dark:text-[#A3B3AC] mt-1">
             Fast prescribing, pathology triage, and patient communication utilities
           </p>
         </div>
         <button
           onClick={openShortcuts}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-xl bg-white dark:bg-[#131C2E] border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-teal-500 transition"
+          className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-xl bg-white dark:bg-[#1C2421] border border-[#DCE7E2] dark:border-[#2C3833] text-xs font-medium text-[#424D49] dark:text-[#A3B3AC] hover:border-[#7FAF9B] hover:text-[#2A3330] dark:hover:text-[#E8EFEC] transition cursor-pointer"
         >
           <Keyboard className="w-4 h-4" />
           Shortcuts
@@ -105,25 +105,25 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       {/* Private Trust Guidelines (BUZZ PDFs) Card */}
       <Link
         href="/guidelines"
-        className="group bg-white dark:bg-[#131C2E] rounded-xl border border-teal-200/80 dark:border-teal-800/70 shadow-sm hover:border-[#0F766E] hover:shadow-md transition p-4 sm:p-5 flex items-center gap-4"
+        className="group bg-[#E6F3EE]/65 dark:bg-[#22332C]/80 rounded-2xl border border-[#C4DDD3] dark:border-[#355246] shadow-xs hover:border-[#7FAF9B] hover:shadow-md transition p-4 sm:p-5 flex items-center gap-4"
       >
-        <span className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 inline-flex items-center justify-center flex-shrink-0">
+        <span className="w-11 h-11 rounded-xl bg-white dark:bg-[#1C2421] border border-[#DCE7E2] dark:border-[#355246] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0">
           <Lock className="w-5 h-5" />
         </span>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors">
+            <h2 className="text-[15.5px] font-semibold text-[#2A3330] dark:text-[#E8EFEC] group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] transition-colors">
               Trust Guidelines
             </h2>
-            <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+            <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-[#1C2421] text-[#2A3330] dark:text-[#CBE6DA] border border-[#C4DDD3] dark:border-[#355246]">
               Private
             </span>
           </div>
-          <p className="text-[13.5px] text-slate-600 dark:text-slate-400 mt-0.5">
+          <p className="text-[13.5px] text-[#424D49] dark:text-[#B5C9C0] mt-0.5">
             Upload, tag &amp; browse hospital department PDFs (BUZZ) with ref codes &amp; signed-URL access
           </p>
         </div>
-        <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-[#0F766E] dark:group-hover:text-teal-400 flex-shrink-0" />
+        <ChevronRight className="w-5 h-5 text-[#7FAF9B] group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] flex-shrink-0" />
       </Link>
 
       {/* Bento Grid of Clinical Tools */}
@@ -134,7 +134,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
             <button
               key={tool.title}
               onClick={tool.onClick}
-              className="group bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#0F766E]/60 hover:shadow-md transition p-5 text-left flex flex-col gap-3 min-h-[132px]"
+              className="group bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs hover:border-[#7FAF9B] hover:shadow-md transition p-5 text-left flex flex-col gap-3 min-h-[132px] cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span
@@ -142,15 +142,15 @@ function ToolsContent({ documents }: { documents: Document[] }) {
                 >
                   <Icon className="w-5 h-5" />
                 </span>
-                <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#F1F6F3] dark:bg-[#222C28] text-[#424D49] dark:text-[#A3B3AC] border border-[#DCE7E2] dark:border-[#2C3833]">
                   {tool.shortcut}
                 </span>
               </div>
               <div>
-                <h2 className="text-[15.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors">
+                <h2 className="text-[15.5px] font-semibold text-[#2A3330] dark:text-[#E8EFEC] group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] transition-colors">
                   {tool.title}
                 </h2>
-                <p className="text-[13.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                <p className="text-[13.5px] text-[#424D49] dark:text-[#A3B3AC] mt-1 leading-relaxed">
                   {tool.desc}
                 </p>
               </div>
@@ -159,13 +159,13 @@ function ToolsContent({ documents }: { documents: Document[] }) {
         })}
       </div>
 
-      {/* Quick External GP Links (Heidi Pro, Claude, Medwise AI, BNF, NICE CKS / Guidance) */}
+      {/* Quick External GP Links */}
       <QuickExternalLinksGrid />
 
-      {/* Companion Resource Pages (One Day Essentials, Admin, Pearls, etc.) */}
+      {/* Companion Resource Pages */}
       {companionDocs.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#424D49] dark:text-[#A3B3AC]">
             Folders, Handouts &amp; Study Files
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -173,15 +173,15 @@ function ToolsContent({ documents }: { documents: Document[] }) {
               <Link
                 key={doc.id}
                 href={`/doc/${doc.id}`}
-                className="group bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#0F766E]/60 transition px-4 py-3.5 min-h-[56px] flex items-center gap-3"
+                className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs hover:border-[#7FAF9B] transition px-4 py-3.5 min-h-[56px] flex items-center gap-3"
               >
-                <span className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 inline-flex items-center justify-center flex-shrink-0">
+                <span className="w-9 h-9 rounded-lg bg-[#F1F6F3] dark:bg-[#222C28] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0">
                   <FolderOpen className="w-4 h-4" />
                 </span>
-                <span className="text-[14.5px] font-medium text-slate-800 dark:text-slate-100 truncate flex-1 group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors">
+                <span className="text-[14.5px] font-medium text-[#2A3330] dark:text-[#E8EFEC] truncate flex-1 group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] transition-colors">
                   {stripEmojis(doc.title) || 'Untitled'}
                 </span>
-                <ChevronRight className="w-4 h-4 text-slate-300 dark:text-slate-600" />
+                <ChevronRight className="w-4 h-4 text-[#7FAF9B]" />
               </Link>
             ))}
           </div>

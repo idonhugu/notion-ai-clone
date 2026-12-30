@@ -22,7 +22,7 @@ const Editor = nextDynamic(() => import('@/components/Editor'), {
   ssr: false,
   loading: () => (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <Loader2 className="w-6 h-6 animate-spin text-[#0F766E]" />
+      <Loader2 className="w-6 h-6 animate-spin text-[#3D6A58]" />
     </div>
   ),
 });
@@ -91,7 +91,7 @@ function DocumentContent() {
     return (
       <AppShell activeDocId={id}>
         <div className="flex min-h-[60vh] items-center justify-center">
-          <Loader2 className="w-6 h-6 animate-spin text-[#0F766E]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#3D6A58]" />
         </div>
       </AppShell>
     );
@@ -112,7 +112,7 @@ function DocumentContent() {
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0F766E] text-white text-sm font-medium hover:bg-[#115E59] transition"
+            className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#E6F3EE] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:text-[#E8EFEC] text-sm font-medium hover:bg-[#2F5647] transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
@@ -143,7 +143,7 @@ function DocumentContent() {
             <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-3">
               <button
                 onClick={() => setIsEditingNotes(false)}
-                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-xs font-semibold text-[#0F766E] dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition"
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C4DDD3] dark:border-[#355246] text-xs font-semibold text-[#3D6A58] dark:text-[#98C7B4] hover:bg-teal-100 dark:hover:bg-teal-900/60 transition"
               >
                 <Eye className="w-4 h-4" />
                 Back to Clinic / AKT view
@@ -176,8 +176,8 @@ export default function DocumentPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1120]">
-          <Loader2 className="w-6 h-6 animate-spin text-[#0F766E]" />
+        <div className="flex h-screen items-center justify-center bg-[#F8FAF9] dark:bg-[#141A18]">
+          <Loader2 className="w-6 h-6 animate-spin text-[#3D6A58]" />
         </div>
       }
     >

@@ -127,13 +127,13 @@ export function TopNav({
   };
 
   return (
-    <header className="sticky top-14 z-20 flex flex-col bg-[#F8FAFC]/95 dark:bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <header className="sticky top-14 z-20 flex flex-col bg-[#F8FAF9]/95 dark:bg-[#141A18]/95 backdrop-blur-md border-b border-[#DCE7E2] dark:border-[#2C3833] transition-colors">
       <div className="flex items-center justify-between px-3 md:px-6 py-2">
         {/* Left: Minimal Back & Save Indicator (No Notion Workspace Breadcrumbs) */}
         <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 min-w-0 shrink pr-2">
         <Link
           href="/"
-          className="hover:text-[#0F766E] dark:hover:text-teal-300 font-medium transition truncate inline-flex items-center gap-1"
+          className="hover:text-[#3D6A58] dark:hover:text-teal-300 font-medium transition truncate inline-flex items-center gap-1"
         >
           <FileText className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Notes</span>
@@ -156,8 +156,8 @@ export function TopNav({
         >
           {saveStatus === 'saving' && (
             <>
-              <Loader2 className="w-3 h-3 animate-spin text-[#0F766E] dark:text-teal-400" />
-              <span className="text-[#0F766E] dark:text-teal-400 font-medium">Saving...</span>
+              <Loader2 className="w-3 h-3 animate-spin text-[#3D6A58] dark:text-[#98C7B4]" />
+              <span className="text-[#3D6A58] dark:text-[#98C7B4] font-medium">Saving...</span>
             </>
           )}
           {(saveStatus === 'saved' || saveStatus === 'local') && (
@@ -201,7 +201,7 @@ export function TopNav({
         {onOpenInteractions && (
           <button
             onClick={onOpenInteractions}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200/60 dark:border-amber-800/60 transition shadow-xs flex-shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-300 bg-[#FDF3D7]/80 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200/60 dark:border-amber-800/60 transition shadow-xs flex-shrink-0"
             title="Open Stockley's Drug Interactions Checker (Cmd+I)"
           >
             <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -213,7 +213,7 @@ export function TopNav({
         {onOpenPathology && (
           <button
             onClick={onOpenPathology}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 border border-sky-200/60 dark:border-sky-800/60 transition shadow-xs flex-shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-sky-700 dark:text-sky-300 bg-[#E0F0FA]/80 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 border border-sky-200/60 dark:border-sky-800/60 transition shadow-xs flex-shrink-0"
             title="Open 🧪 Pathology Analyser BSG / NICE (Cmd+Shift+B)"
           >
             <FlaskConical className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
@@ -226,7 +226,7 @@ export function TopNav({
         {onOpenDermEvidence && (
           <button
             onClick={onOpenDermEvidence}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200/60 dark:border-rose-800/60 transition shadow-xs flex-shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-rose-700 dark:text-rose-300 bg-[#F8E1E7]/80 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200/60 dark:border-rose-800/60 transition shadow-xs flex-shrink-0"
             title="Derm AI & Photo Analysis (Cmd+Shift+D)"
           >
             <Eye className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
@@ -251,7 +251,7 @@ export function TopNav({
         {onOpenPatientExplainer && (
           <button
             onClick={onOpenPatientExplainer}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border border-indigo-200/60 dark:border-indigo-800/60 transition shadow-xs flex-shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-[#EDE8F8]/80 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border border-indigo-200/60 dark:border-indigo-800/60 transition shadow-xs flex-shrink-0"
             title="Turn Screen to Patient: High-Res Visual Explainer Mode (Cmd+Shift+P)"
           >
             <Monitor className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -483,7 +483,7 @@ export function TopNav({
                     onOpenPatientExplainer();
                     setIsMoreOpen(false);
                   }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 transition text-left"
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-[#EDE8F8]/80 dark:hover:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 transition text-left"
                 >
                   <div className="flex items-center gap-2">
                     <Monitor className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -521,7 +521,7 @@ export function TopNav({
                     onOpenInteractions();
                     setIsMoreOpen(false);
                   }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-800 dark:text-amber-300 transition text-left"
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-[#FDF3D7]/80 dark:hover:bg-amber-950/40 text-amber-800 dark:text-amber-300 transition text-left"
                 >
                   <div className="flex items-center gap-2">
                     <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -540,7 +540,7 @@ export function TopNav({
                     onOpenPathology();
                     setIsMoreOpen(false);
                   }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-sky-50 dark:hover:bg-sky-950/40 text-sky-700 dark:text-sky-300 transition text-left"
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-[#E0F0FA]/80 dark:hover:bg-sky-950/40 text-sky-700 dark:text-sky-300 transition text-left"
                 >
                   <div className="flex items-center gap-2">
                     <FlaskConical className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
@@ -559,7 +559,7 @@ export function TopNav({
                     onOpenDermEvidence();
                     setIsMoreOpen(false);
                   }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-700 dark:text-rose-300 transition text-left"
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-[#F8E1E7]/80 dark:hover:bg-rose-950/40 text-rose-700 dark:text-rose-300 transition text-left"
                 >
                   <div className="flex items-center gap-2">
                     <Eye className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
@@ -645,7 +645,7 @@ export function TopNav({
           <button
             type="button"
             onClick={onOpenInteractions}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-[#FDF3D7]/80 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
           >
             <ShieldAlert className="w-3 h-3 text-amber-600 dark:text-amber-400" />
             <span>Interactions</span>
@@ -655,7 +655,7 @@ export function TopNav({
           <button
             type="button"
             onClick={onOpenPathology}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-sky-700 dark:text-sky-300 bg-[#E0F0FA]/80 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
           >
             <FlaskConical className="w-3 h-3 text-sky-600 dark:text-sky-400" />
             <span>🧪 Bloods</span>
@@ -665,7 +665,7 @@ export function TopNav({
           <button
             type="button"
             onClick={onOpenDermEvidence}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-rose-700 dark:text-rose-300 bg-[#F8E1E7]/80 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
           >
             <Eye className="w-3 h-3 text-rose-600 dark:text-rose-400" />
             <span>Derm AI</span>
@@ -685,7 +685,7 @@ export function TopNav({
           <button
             type="button"
             onClick={onOpenPatientExplainer}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 bg-[#EDE8F8]/80 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 whitespace-nowrap shrink-0 shadow-2xs cursor-pointer"
           >
             <Monitor className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
             <span>Turn Screen</span>

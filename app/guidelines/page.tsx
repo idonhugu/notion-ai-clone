@@ -209,20 +209,20 @@ export default function TrustGuidelinesPage() {
           <div>
             <Link
               href="/tools"
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-[#0F766E] dark:hover:text-teal-400 mb-2"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#424D49] dark:text-[#A3B3AC] hover:text-[#3D6A58] dark:hover:text-[#98C7B4] mb-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to Tools
             </Link>
             <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 inline-flex items-center justify-center flex-shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] border border-[#C8DED5] dark:border-[#355246] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0">
                 <Lock className="w-4 h-4" />
               </span>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                <h1 className="text-2xl font-bold tracking-tight text-[#2A3330] dark:text-[#E8EFEC] leading-tight">
                   Trust Guidelines
                 </h1>
-                <p className="text-[13.5px] text-slate-600 dark:text-slate-400">
+                <p className="text-[13.5px] text-[#424D49] dark:text-[#A3B3AC]">
                   Private hospital department PDFs (BUZZ) · authenticated signed-URL access
                 </p>
               </div>
@@ -234,7 +234,7 @@ export default function TrustGuidelinesPage() {
               href="https://buzz.westhertshospitals.nhs.uk/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C2E] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-white dark:bg-[#1C2421] text-xs font-medium text-[#2A3330] dark:text-[#E8EFEC] hover:border-[#7FAF9B] hover:text-[#3D6A58] dark:hover:text-[#98C7B4] transition whitespace-nowrap"
               title="Open West Herts Trust Guidelines (BUZZ) in a new tab"
             >
               <span>West Herts BUZZ</span>
@@ -245,14 +245,14 @@ export default function TrustGuidelinesPage() {
               <>
                 <button
                   onClick={() => setIsUploadOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 text-sm font-semibold shadow-sm transition"
+                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:hover:bg-[#2B433A] dark:border-[#7FAF9B]/70 dark:text-[#E8EFEC] text-sm font-semibold shadow-xs transition cursor-pointer"
                 >
-                  <Upload className="w-4 h-4" />
+                  <Upload className="w-4 h-4 text-[#3D6A58] dark:text-[#98C7B4]" />
                   Upload PDF
                 </button>
                 <button
                   onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C2E] text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-red-300 hover:text-red-600 transition"
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-white dark:bg-[#1C2421] text-xs font-medium text-[#424D49] dark:text-[#A3B3AC] hover:border-[#D792A6] hover:text-[#8F4358] transition cursor-pointer"
                   title={`Signed in as ${session.user.email || 'user'}`}
                 >
                   <LogOut className="w-4 h-4" />
@@ -265,35 +265,35 @@ export default function TrustGuidelinesPage() {
 
         {/* Auth Loading */}
         {authLoading && (
-          <div className="bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-slate-800 p-12 flex items-center justify-center">
-            <Loader2 className="w-6 h-6 animate-spin text-[#0F766E]" />
+          <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833] p-12 flex items-center justify-center">
+            <Loader2 className="w-6 h-6 animate-spin text-[#7FAF9B]" />
           </div>
         )}
 
         {/* Setup Notice (if NEXT_PUBLIC_SUPABASE_ANON_KEY is not configured yet) */}
         {!authLoading && !hasPublicAnonKey && (
-          <section className="bg-white dark:bg-[#131C2E] rounded-2xl border border-amber-200 dark:border-amber-900/60 border-l-4 border-l-amber-500 shadow-sm p-6 space-y-3">
-            <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
-              <ShieldCheck className="w-5 h-5" />
+          <section className="bg-[#FDF3D7]/60 dark:bg-[#362F1E]/60 rounded-2xl border border-[#EBDBAD] dark:border-[#52462B] border-l-4 border-l-[#D6B869] shadow-xs p-6 space-y-3">
+            <div className="flex items-center gap-2 text-[#2A3330] dark:text-[#F5E5B8]">
+              <ShieldCheck className="w-5 h-5 text-[#7A5E22] dark:text-[#E8CE82]" />
               <h2 className="text-[16px] font-bold">
                 Supabase Auth Configuration Required
               </h2>
             </div>
-            <p className="text-[14.5px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="text-[14.5px] text-[#424D49] dark:text-[#D5C392] leading-relaxed">
               Trust Guidelines are strictly protected with Row-Level Security (RLS) so no
               secret key is ever sent to the browser. To unlock private uploads and viewing:
             </p>
-            <ol className="list-decimal list-inside space-y-1.5 text-[14px] text-slate-700 dark:text-slate-300">
+            <ol className="list-decimal list-inside space-y-1.5 text-[14px] text-[#2A3330] dark:text-[#E8DCBA]">
               <li>
                 Run{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono">
+                <code className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#1C2421] text-xs font-mono">
                   supabase/migrations/20261230_trust_guidelines.sql
                 </code>{' '}
                 in <strong>Supabase Dashboard → SQL Editor</strong>.
               </li>
               <li>
                 Add your <strong>Publishable / Anon key</strong> as{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono">
+                <code className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#1C2421] text-xs font-mono">
                   NEXT_PUBLIC_SUPABASE_ANON_KEY
                 </code>{' '}
                 in <code>.env.local</code> and Vercel Environment Variables.
@@ -308,16 +308,16 @@ export default function TrustGuidelinesPage() {
 
         {/* Authenticated Sign-In Card */}
         {!authLoading && hasPublicAnonKey && !session && (
-          <section className="max-w-md mx-auto bg-white dark:bg-[#131C2E] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-7 space-y-5">
+          <section className="max-w-md mx-auto bg-white dark:bg-[#1C2421] rounded-2xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs p-6 sm:p-7 space-y-5">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F766E] dark:text-teal-400">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3D6A58] dark:text-[#98C7B4]">
                 <ShieldCheck className="w-4 h-4" />
                 Private RLS-Protected Vault
               </div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-bold text-[#2A3330] dark:text-[#E8EFEC]">
                 Sign in to Trust Guidelines
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#424D49] dark:text-[#A3B3AC]">
                 Use your Supabase Auth email &amp; password to browse or upload hospital PDFs.
               </p>
             </div>
@@ -326,7 +326,7 @@ export default function TrustGuidelinesPage() {
               <div>
                 <label
                   htmlFor="tg-email"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                  className="block text-xs font-semibold text-[#2A3330] dark:text-[#CFE0D9] mb-1"
                 >
                   Email
                 </label>
@@ -338,14 +338,14 @@ export default function TrustGuidelinesPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-sm text-[#2A3330] dark:text-[#E8EFEC] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="tg-password"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                  className="block text-xs font-semibold text-[#2A3330] dark:text-[#CFE0D9] mb-1"
                 >
                   Password
                 </label>
@@ -357,12 +357,12 @@ export default function TrustGuidelinesPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-[#F8FAF9] dark:bg-[#222C28] text-sm text-[#2A3330] dark:text-[#E8EFEC] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B]"
                 />
               </div>
 
               {authError && (
-                <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
+                <div className="flex items-start gap-2 p-3 rounded-xl bg-[#F8E1E7]/70 dark:bg-[#3A252B] border border-[#EAC6D0] dark:border-[#57353F] text-xs text-[#8F4358] dark:text-[#F4CFD9]">
                   <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <span>{authError}</span>
                 </div>
@@ -371,7 +371,7 @@ export default function TrustGuidelinesPage() {
               <button
                 type="submit"
                 disabled={signingIn}
-                className="w-full min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 text-sm font-semibold inline-flex items-center justify-center gap-2 transition disabled:opacity-50"
+                className="w-full min-h-[44px] rounded-xl bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:hover:bg-[#2B433A] dark:border-[#7FAF9B]/70 dark:text-[#E8EFEC] text-sm font-semibold inline-flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
               >
                 {signingIn ? (
                   <>
@@ -380,7 +380,7 @@ export default function TrustGuidelinesPage() {
                   </>
                 ) : (
                   <>
-                    <Lock className="w-4 h-4" />
+                    <Lock className="w-4 h-4 text-[#3D6A58] dark:text-[#98C7B4]" />
                     Unlock Guidelines
                   </>
                 )}
@@ -394,19 +394,19 @@ export default function TrustGuidelinesPage() {
           <div className="space-y-4">
             {/* Search Input + Full A–Z Department Filter Dropdown */}
             <div className="flex flex-col sm:flex-row gap-2.5">
-              <div className="relative flex-1 flex items-center bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm focus-within:border-[#0F766E] focus-within:ring-4 focus-within:ring-teal-500/10 transition">
-                <Search className="w-4 h-4 text-[#0F766E] dark:text-teal-400 ml-3.5 flex-shrink-0" />
+              <div className="relative flex-1 flex items-center bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs focus-within:border-[#7FAF9B] focus-within:ring-4 focus-within:ring-[#7FAF9B]/15 transition">
+                <Search className="w-4 h-4 text-[#3D6A58] dark:text-[#98C7B4] ml-3.5 flex-shrink-0" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search title, department, or ref code (e.g. WHHT:MM001)..."
-                  className="w-full min-h-[48px] px-3 pr-10 bg-transparent text-[15px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none"
+                  className="w-full min-h-[48px] px-3 pr-10 bg-transparent text-[15px] text-[#2A3330] dark:text-[#E8EFEC] placeholder:text-[#6E7D77] outline-none"
                 />
                 {query && (
                   <button
                     onClick={() => setQuery('')}
-                    className="absolute right-2.5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    className="absolute right-2.5 p-1.5 rounded-lg text-[#5C6B66] hover:text-[#2A3330] dark:hover:text-[#E8EFEC]"
                     aria-label="Clear search"
                   >
                     <X className="w-4 h-4" />
@@ -418,7 +418,7 @@ export default function TrustGuidelinesPage() {
                 value={selectedDept}
                 onChange={(e) => setSelectedDept(e.target.value)}
                 aria-label="Filter by department"
-                className="sm:w-64 min-h-[48px] px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131C2E] shadow-sm text-[14px] text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+                className="sm:w-64 min-h-[48px] px-3 rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] bg-white dark:bg-[#1C2421] shadow-xs text-[14px] text-[#2A3330] dark:text-[#E8EFEC] focus:outline-none focus:ring-2 focus:ring-[#7FAF9B]/25 focus:border-[#7FAF9B]"
               >
                 <option value="All">All Departments ({guidelines.length})</option>
                 {TRUST_DEPARTMENTS.map((dept) => (
@@ -441,18 +441,18 @@ export default function TrustGuidelinesPage() {
                   <button
                     key={dept}
                     onClick={() => setSelectedDept(active && dept !== 'All' ? 'All' : dept)}
-                    className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl border text-xs font-medium transition whitespace-nowrap ${
+                    className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl border text-xs font-medium transition whitespace-nowrap cursor-pointer ${
                       active
-                        ? 'bg-[#0F766E] text-white border-[#0F766E] dark:bg-teal-500 dark:text-slate-950 dark:border-teal-500 shadow-xs'
-                        : 'bg-white dark:bg-[#131C2E] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600'
+                        ? 'bg-[#E6F3EE] text-[#2A3330] border-[#7FAF9B] dark:bg-[#22332C] dark:text-[#E8EFEC] dark:border-[#7FAF9B] shadow-xs font-semibold'
+                        : 'bg-white dark:bg-[#1C2421] text-[#424D49] dark:text-[#A3B3AC] border-[#DCE7E2] dark:border-[#2C3833] hover:border-[#7FAF9B]'
                     }`}
                   >
                     <span>{dept}</span>
                     <span
                       className={`text-[10.5px] px-1.5 py-0.5 rounded-full ${
                         active
-                          ? 'bg-white/20 text-white dark:bg-slate-950/20 dark:text-slate-950'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                          ? 'bg-white/80 text-[#2A3330] dark:bg-[#141A18]/50 dark:text-[#CBE6DA]'
+                          : 'bg-[#F1F6F3] dark:bg-[#222C28] text-[#424D49] dark:text-[#A3B3AC]'
                       }`}
                     >
                       {count}
@@ -463,7 +463,7 @@ export default function TrustGuidelinesPage() {
             </div>
 
             {listError && (
-              <div className="flex items-start gap-2 p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
+              <div className="flex items-start gap-2 p-3.5 rounded-xl bg-[#F8E1E7]/70 dark:bg-[#3A252B] border border-[#EAC6D0] dark:border-[#57353F] text-xs text-[#8F4358] dark:text-[#F4CFD9]">
                 <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <span>{listError}</span>
               </div>
@@ -475,21 +475,21 @@ export default function TrustGuidelinesPage() {
                 {Array.from({ length: 4 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-[74px] rounded-xl bg-white dark:bg-[#131C2E] border border-slate-200 dark:border-slate-800 animate-pulse"
+                    className="h-[74px] rounded-xl bg-white dark:bg-[#1C2421] border border-[#DCE7E2] dark:border-[#2C3833] animate-pulse"
                   />
                 ))}
               </div>
             ) : filteredGuidelines.length === 0 ? (
-              <div className="bg-white dark:bg-[#131C2E] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-2.5">
-                <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 inline-flex items-center justify-center mx-auto">
+              <div className="bg-white dark:bg-[#1C2421] rounded-2xl border border-dashed border-[#BBD1C7] dark:border-[#355246] p-10 text-center space-y-2.5">
+                <div className="w-11 h-11 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center mx-auto">
                   <FileText className="w-5 h-5" />
                 </div>
-                <p className="text-[15px] font-semibold text-slate-900 dark:text-white">
+                <p className="text-[15px] font-semibold text-[#2A3330] dark:text-[#E8EFEC]">
                   {guidelines.length === 0
                     ? 'No Trust Guidelines uploaded yet'
                     : 'No guidelines match your search'}
                 </p>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-[#424D49] dark:text-[#A3B3AC]">
                   {guidelines.length === 0
                     ? 'Drop a BUZZ department PDF to store it privately with ref code & review date.'
                     : 'Try clearing the search query or switching department filter.'}
@@ -497,9 +497,9 @@ export default function TrustGuidelinesPage() {
                 {guidelines.length === 0 && (
                   <button
                     onClick={() => setIsUploadOpen(true)}
-                    className="mt-2 inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0F766E] text-white text-sm font-semibold hover:bg-[#115E59] transition"
+                    className="mt-2 inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#E6F3EE] hover:bg-[#D4EADF] border border-[#7FAF9B] text-[#2A3330] dark:bg-[#22332C] dark:text-[#E8EFEC] text-sm font-semibold transition cursor-pointer"
                   >
-                    <Upload className="w-4 h-4" />
+                    <Upload className="w-4 h-4 text-[#3D6A58] dark:text-[#98C7B4]" />
                     Upload First PDF
                   </button>
                 )}
@@ -515,14 +515,14 @@ export default function TrustGuidelinesPage() {
                   return (
                     <div
                       key={item.id}
-                      className="group bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#0F766E]/60 transition px-4 py-3.5 flex items-center gap-3.5"
+                      className="group bg-white dark:bg-[#1C2421] rounded-xl border border-[#DCE7E2] dark:border-[#2C3833] shadow-xs hover:border-[#7FAF9B] transition px-4 py-3.5 flex items-center gap-3.5"
                     >
                       <button
                         onClick={() => handleOpenGuideline(item)}
                         disabled={isOpening}
-                        className="flex-1 min-w-0 flex items-start gap-3 text-left"
+                        className="flex-1 min-w-0 flex items-start gap-3 text-left cursor-pointer"
                       >
-                        <span className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 inline-flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="w-10 h-10 rounded-xl bg-[#E6F3EE] dark:bg-[#22332C] text-[#3D6A58] dark:text-[#98C7B4] inline-flex items-center justify-center flex-shrink-0 mt-0.5">
                           {isOpening ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
                           ) : (
@@ -530,16 +530,16 @@ export default function TrustGuidelinesPage() {
                           )}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <div className="text-[15px] font-semibold text-slate-900 dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-300 transition-colors leading-snug">
+                          <div className="text-[15px] font-semibold text-[#2A3330] dark:text-[#E8EFEC] group-hover:text-[#3D6A58] dark:group-hover:text-[#98C7B4] transition-colors leading-snug">
                             {item.title}
                           </div>
                           <div className="flex items-center flex-wrap gap-1.5 mt-1.5">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#EDE8F8] dark:bg-[#2C263B] text-[#2A3330] dark:text-[#DFD7F5] border border-[#D8CEEE] dark:border-[#463C5E]">
                               {item.department}
                             </span>
 
                             {item.ref_code && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-teal-50 dark:bg-teal-950/50 text-[#0F766E] dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[#E0F0FA] dark:bg-[#1F2E39] text-[#2A3330] dark:text-[#CFE6F7] border border-[#C1DDF0] dark:border-[#32495A]">
                                 <Tag className="w-2.5 h-2.5" />
                                 {item.ref_code}
                               </span>
@@ -549,8 +549,8 @@ export default function TrustGuidelinesPage() {
                               <span
                                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${
                                   overdue
-                                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800'
-                                    : 'bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                                    ? 'bg-[#FDF3D7] dark:bg-[#362F1E] text-[#2A3330] dark:text-[#F5E5B8] border-[#EBDBAD] dark:border-[#52462B]'
+                                    : 'bg-[#F1F6F3] dark:bg-[#222C28] text-[#424D49] dark:text-[#A3B3AC] border-[#DCE7E2] dark:border-[#2C3833]'
                                 }`}
                               >
                                 <CalendarClock className="w-2.5 h-2.5" />
@@ -565,7 +565,7 @@ export default function TrustGuidelinesPage() {
                         <button
                           onClick={() => handleOpenGuideline(item)}
                           disabled={isOpening}
-                          className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-slate-500 hover:text-[#0F766E] hover:bg-teal-50 dark:hover:bg-teal-950/50 transition"
+                          className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#5C6B66] hover:text-[#3D6A58] hover:bg-[#E6F3EE] dark:hover:bg-[#22332C] transition cursor-pointer"
                           title="Open PDF in new tab (signed link)"
                           aria-label={`Open ${item.title}`}
                         >
@@ -574,7 +574,7 @@ export default function TrustGuidelinesPage() {
                         <button
                           onClick={() => handleDeleteGuideline(item)}
                           disabled={isDeleting}
-                          className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+                          className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#7D8C87] hover:text-[#8F4358] hover:bg-[#F8E1E7]/70 dark:hover:bg-[#3A252B] transition cursor-pointer"
                           title="Delete guideline"
                           aria-label={`Delete ${item.title}`}
                         >
