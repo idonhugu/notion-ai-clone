@@ -79,6 +79,14 @@ export const EXTERNAL_GP_LINKS: ExternalGpLink[] = [
     iconName: 'FileCheck2',
     tintClass: 'text-slate-700 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
   },
+  {
+    id: 'west-herts-buzz',
+    label: 'West Herts BUZZ',
+    subtitle: 'Trust Guidelines portal',
+    href: 'https://buzz.westhertshospitals.nhs.uk/',
+    iconName: 'ShieldCheck',
+    tintClass: 'text-cyan-700 bg-cyan-50 dark:text-cyan-300 dark:bg-cyan-950/60',
+  },
 ];
 
 /**

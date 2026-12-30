@@ -229,25 +229,38 @@ export default function TrustGuidelinesPage() {
             </div>
           </div>
 
-          {session && (
-            <div className="flex items-center gap-2 self-start">
-              <button
-                onClick={() => setIsUploadOpen(true)}
-                className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 text-sm font-semibold shadow-sm transition"
-              >
-                <Upload className="w-4 h-4" />
-                Upload PDF
-              </button>
-              <button
-                onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C2E] text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-red-300 hover:text-red-600 transition"
-                title={`Signed in as ${session.user.email || 'user'}`}
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="hidden sm:inline">Sign out</span>
-              </button>
-            </div>
-          )}
+          <div className="flex items-center flex-wrap gap-2 self-start">
+            <a
+              href="https://buzz.westhertshospitals.nhs.uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C2E] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-teal-300 transition whitespace-nowrap"
+              title="Open West Herts Trust Guidelines (BUZZ) in a new tab"
+            >
+              <span>West Herts BUZZ</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-75" />
+            </a>
+
+            {session && (
+              <>
+                <button
+                  onClick={() => setIsUploadOpen(true)}
+                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] dark:bg-teal-500 dark:hover:bg-teal-400 text-white dark:text-slate-950 text-sm font-semibold shadow-sm transition"
+                >
+                  <Upload className="w-4 h-4" />
+                  Upload PDF
+                </button>
+                <button
+                  onClick={handleSignOut}
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C2E] text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-red-300 hover:text-red-600 transition"
+                  title={`Signed in as ${session.user.email || 'user'}`}
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span className="hidden sm:inline">Sign out</span>
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
         {/* Auth Loading */}
