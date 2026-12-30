@@ -379,34 +379,49 @@ export default function TrustGuidelinesPage() {
         {/* Authenticated Guidelines Browser */}
         {!authLoading && session && (
           <div className="space-y-4">
-            {/* Search Input */}
-            <div className="relative flex items-center bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm focus-within:border-[#0F766E] focus-within:ring-4 focus-within:ring-teal-500/10 transition">
-              <Search className="w-4 h-4 text-[#0F766E] dark:text-teal-400 ml-3.5 flex-shrink-0" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search title, department, or ref code (e.g. WHHT:MM001)..."
-                className="w-full min-h-[48px] px-3 pr-10 bg-transparent text-[15px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none"
-              />
-              {query && (
-                <button
-                  onClick={() => setQuery('')}
-                  className="absolute right-2.5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                  aria-label="Clear search"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
+            {/* Search Input + Full A–Z Department Filter Dropdown */}
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <div className="relative flex-1 flex items-center bg-white dark:bg-[#131C2E] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm focus-within:border-[#0F766E] focus-within:ring-4 focus-within:ring-teal-500/10 transition">
+                <Search className="w-4 h-4 text-[#0F766E] dark:text-teal-400 ml-3.5 flex-shrink-0" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search title, department, or ref code (e.g. WHHT:MM001)..."
+                  className="w-full min-h-[48px] px-3 pr-10 bg-transparent text-[15px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none"
+                />
+                {query && (
+                  <button
+                    onClick={() => setQuery('')}
+                    className="absolute right-2.5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <select
+                value={selectedDept}
+                onChange={(e) => setSelectedDept(e.target.value)}
+                aria-label="Filter by department"
+                className="sm:w-64 min-h-[48px] px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131C2E] shadow-sm text-[14px] text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0F766E]"
+              >
+                <option value="All">All Departments ({guidelines.length})</option>
+                {TRUST_DEPARTMENTS.map((dept) => (
+                  <option key={dept} value={dept}>
+                    {dept} {deptCounts[dept] ? `(${deptCounts[dept]})` : ''}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            {/* Department Filter Pills */}
+            {/* Department Filter Pills (shows All, active department, and departments with PDFs) */}
             <div className="flex gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 -mx-3 px-3 sm:mx-0 sm:px-0">
               {(['All', ...TRUST_DEPARTMENTS] as const).map((dept) => {
                 const count = deptCounts[dept] || 0;
                 const active = selectedDept === dept;
-                // Always show All and active, plus any department with uploads (or all when list is empty)
-                if (dept !== 'All' && !active && count === 0 && guidelines.length > 0) {
+                if (dept !== 'All' && !active && count === 0) {
                   return null;
                 }
                 return (
