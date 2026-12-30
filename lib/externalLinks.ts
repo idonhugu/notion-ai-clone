@@ -10,6 +10,7 @@ export interface ExternalGpLink {
     | 'Pill'
     | 'BookMarked'
     | 'FileCheck2'
+    | 'Camera'
     | 'ScanFace'
     | 'Baby'
     | 'ShieldCheck'
@@ -90,7 +91,7 @@ export const EXTERNAL_GP_LINKS: ExternalGpLink[] = [
 ];
 
 /**
- * Grouped external reference, prescribing, leaflets, and training links for the /tools page.
+ * Grouped external reference, prescribing, and training links for the /tools page.
  */
 export const EXTERNAL_TOOL_GROUPS: ExternalLinkGroup[] = [
   {
@@ -130,35 +131,35 @@ export const EXTERNAL_TOOL_GROUPS: ExternalLinkGroup[] = [
         tintClass: 'text-teal-700 bg-teal-50 dark:text-teal-300 dark:bg-teal-950/60',
       },
       {
-        id: 'qrisk3',
-        label: 'QRISK3',
-        subtitle: '10-year CVD risk calculator',
-        href: 'https://qrisk.org/',
-        iconName: 'HeartPulse',
+        id: 'beautiful-cervix',
+        label: 'Beautiful Cervix Project',
+        subtitle: 'Cervical photo galleries, cycle changes & variations of normal',
+        href: 'https://www.beautifulcervix.com/',
+        iconName: 'Camera',
         tintClass: 'text-rose-700 bg-rose-50 dark:text-rose-300 dark:bg-rose-950/60',
+      },
+      {
+        id: 'gp-paeds-tips',
+        label: 'GP Paeds Tips',
+        subtitle: 'Paediatrics for primary care',
+        href: 'https://gppaedstips.blogspot.com/',
+        iconName: 'Baby',
+        tintClass: 'text-sky-700 bg-sky-50 dark:text-sky-300 dark:bg-sky-950/60',
+      },
+      {
+        id: 'dftb',
+        label: "Don't Forget the Bubbles",
+        subtitle: 'Paediatric emergency & primary care FOAMed resource',
+        href: 'https://dontforgetthebubbles.com/',
+        iconName: 'Sparkles',
+        tintClass: 'text-violet-700 bg-violet-50 dark:text-violet-300 dark:bg-violet-950/60',
       },
     ],
   },
   {
-    id: 'leaflets-training',
-    title: 'Patient Leaflets & Training',
+    id: 'training-revision',
+    title: 'Training & Revision',
     links: [
-      {
-        id: 'patient-info',
-        label: 'Patient.info',
-        subtitle: 'UK patient information leaflets',
-        href: 'https://patient.info/',
-        iconName: 'BookOpen',
-        tintClass: 'text-sky-700 bg-sky-50 dark:text-sky-300 dark:bg-sky-950/60',
-      },
-      {
-        id: 'bad-pil',
-        label: 'BAD Patient Leaflets',
-        subtitle: 'Skin Health Info A–Z leaflets',
-        href: 'https://www.skinhealthinfo.org.uk/a-z-conditions-treatments/',
-        iconName: 'FileCheck2',
-        tintClass: 'text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/60',
-      },
       {
         id: 'gpnotebook',
         label: 'GPnotebook',
@@ -194,3 +195,20 @@ export const EXTERNAL_TOOL_GROUPS: ExternalLinkGroup[] = [
     ],
   },
 ];
+
+/**
+ * Companion document titles hidden from navigation lists (/tools and Notes dropdown)
+ * without deleting any underlying Supabase data.
+ */
+const HIDDEN_COMPANION_TITLES = new Set([
+  'websites',
+  'leaflets',
+  'websites and leaflets',
+  'websites & leaflets',
+]);
+
+export function isHiddenCompanionDoc(title?: string | null): boolean {
+  if (!title) return false;
+  const cleaned = title.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim().toLowerCase();
+  return HIDDEN_COMPANION_TITLES.has(cleaned);
+}

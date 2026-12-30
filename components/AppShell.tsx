@@ -28,6 +28,7 @@ import {
   toLightDoc,
 } from '@/lib/api/documents';
 import { GP_HUB_ID, stripEmojis } from '@/lib/clinicalTaxonomy';
+import { isHiddenCompanionDoc } from '@/lib/externalLinks';
 import { useTheme } from './ThemeProvider';
 import { ClinicalToolsProvider } from './ClinicalToolsContext';
 import { SearchOverlay } from './SearchOverlay';
@@ -180,7 +181,11 @@ export function AppShell({
   }, [isNotesOpen]);
 
   const companionNotes = documents.filter(
-    (d) => !d.is_archived && !d.parent_id && d.id !== GP_HUB_ID
+    (d) =>
+      !d.is_archived &&
+      !d.parent_id &&
+      d.id !== GP_HUB_ID &&
+      !isHiddenCompanionDoc(d.title)
   );
 
   const handleNewNote = async () => {
@@ -305,7 +310,7 @@ export function AppShell({
                 </kbd>
               </button>
 
-              {/* Notes & Files Dropdown (One Day Essentials, Leaflets, Admin, Pearls, etc.) */}
+              {/* Notes & Files Dropdown (One Day Essentials, Admin, Pearls, etc.) */}
               <div className="relative" ref={notesRef}>
                 <button
                   onClick={() => setIsNotesOpen((o) => !o)}

@@ -20,6 +20,7 @@ import { useClinicalTools } from '@/components/ClinicalToolsContext';
 import { Document } from '@/lib/types';
 import { fetchAllDocuments } from '@/lib/api/documents';
 import { GP_HUB_ID, stripEmojis } from '@/lib/clinicalTaxonomy';
+import { isHiddenCompanionDoc } from '@/lib/externalLinks';
 
 function ToolsContent({ documents }: { documents: Document[] }) {
   const {
@@ -84,7 +85,11 @@ function ToolsContent({ documents }: { documents: Document[] }) {
   ];
 
   const companionDocs = documents.filter(
-    (d) => !d.is_archived && !d.parent_id && d.id !== GP_HUB_ID
+    (d) =>
+      !d.is_archived &&
+      !d.parent_id &&
+      d.id !== GP_HUB_ID &&
+      !isHiddenCompanionDoc(d.title)
   );
 
   return (
@@ -167,7 +172,7 @@ function ToolsContent({ documents }: { documents: Document[] }) {
       {/* Quick External GP Links (Heidi Pro, Claude, Medwise AI, BNF, NICE CKS / Guidance) */}
       <QuickExternalLinksGrid />
 
-      {/* Companion Resource Pages (One Day Essentials, Leaflets, Admin, Pearls, etc.) */}
+      {/* Companion Resource Pages (One Day Essentials, Admin, Pearls, etc.) */}
       {companionDocs.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
