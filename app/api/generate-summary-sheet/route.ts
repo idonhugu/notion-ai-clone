@@ -8,7 +8,7 @@ import {
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const SUMMARY_MODEL = 'claude-sonnet-5-5';
 const MAX_VERCEL_SAFE_BYTES = 4.2 * 1024 * 1024; // stay safely inside Vercel's 4.5 MB body limit
@@ -175,6 +175,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const tStart = Date.now();
   try {
     const formData = await req.formData();
     const presentationId = String(formData.get('presentationId') || '').trim();
@@ -234,12 +235,14 @@ export async function POST(req: NextRequest) {
     const arrayBuffer = await file.arrayBuffer();
     const base64Data = Buffer.from(arrayBuffer).toString('base64');
 
+    const tDbFetchStart = Date.now();
     const supabase = getServerSupabase();
     const { data: doc, error: docErr } = await supabase
       .from('documents')
       .select('id, title, content')
       .eq('id', presentationId)
       .single();
+    const dbFetchMs = Date.now() - tDbFetchStart;
 
     if (docErr || !doc) {
       return NextResponse.json(
@@ -248,50 +251,41 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const existingNotes = extractNotesPlainText(doc.content || []).slice(0, 18000);
+    const existingNotes = extractNotesPlainText(doc.content || []).slice(0, 8000);
     const apiKey = getClaudeApiKey();
 
-    const promptText = `You are a senior UK General Practitioner, MRCGP examiner, and clinical design editor building a concise, scannable, single-page GP Summary Sheet for "${doc.title}".
+    const promptText = `You are a senior UK GP building a concise, scannable, single-page Summary Sheet for "${doc.title}".
 
-You have TWO inputs:
-1. The attached Red Whale GEMS sheet (image or PDF) — extract its visual decision pathway, thresholds, diagnostic cut-offs, dosing bands, special-group caveats, and red flags.
-2. Laksha's existing presentation notes below — merge and deduplicate every unique clinical pearl, conference insight, UK dosing rule, and local referral threshold.
+Merge:
+1. The attached Red Whale GEMS sheet (extract its flowchart, cut-offs, doses, special groups, red flags).
+2. Existing notes below (fold in every unique pearl, dosing detail, and conference note).
 
-STRICT RULES:
-- Merge everything seamlessly into ONE clean, deduplicated JSON structure.
-- NEVER include "Previous / Manual Notes" or "[Previous · ...]" tags anywhere.
-- Use concise, compact inline bracketed citation pills where helpful: [NICE CKS], [NICE NG245], [NICE NG12], [BNF], [BAD], [RCOG], [UKHSA], [Red Whale GEMS], [Personal / Conference Note].
-- Do NOT invent URLs or exact publication dates. Keep every source label short and factual.
-- Ensure exact UK BNF doses, weight/age cut-offs, monitoring points, and NICE NG12 2WW thresholds are accurate.
-- For "flowchart_steps", create 3 to 7 crisp sequential decision/action nodes capturing the core clinical pathway from first presentation through escalation/referral. Use "tone" from: "sage" | "blue" | "butter" | "blush" | "lavender".
-
-Return ONLY valid JSON matching this EXACT schema (no markdown fences, no commentary):
+Rules:
+- Concise & crisp so it fits cleanly on one printable revision sheet:
+  * 2–4 assessment_cards (3–4 short bullets each)
+  * 3–5 examine_for items
+  * 3–6 flowchart_steps (tone: "sage" | "blue" | "butter" | "blush" | "lavender")
+  * 2–4 special_groups bullets
+  * 3–5 red_flags bullets
+  * 3–5 safety_netting_and_pearls bullets
+  * 2–5 short source labels (NO URLs, NO invented dates)
+- ZERO "Previous / Manual Notes" or "[Previous · ...]" tags.
+- Use brief inline tags only where helpful: [NICE CKS], [NICE NG12], [BNF], [BAD], [RCOG], [UKHSA], [Red Whale GEMS], [Personal / Conference Note].
+- Return ONLY valid JSON (no markdown fences, no commentary):
 {
-  "guideline_tag": "Short header tag e.g. BTS/NICE/SIGN 2024 · NG245",
+  "guideline_tag": "e.g. BTS/NICE/SIGN 2024 · NG245",
   "title": "${doc.title}",
-  "assessment_cards": [
-    { "label": "Short Card Title (e.g. Key History, Differential Clues, Investigations)", "points": ["Concise bullet [NICE CKS]", "..."] }
-  ],
-  "examine_for": ["Focused clinical sign or bedside check", "..."],
-  "flowchart_steps": [
-    {
-      "step": 1,
-      "condition": "Decision node or severity tier",
-      "threshold": "Optional cut-off e.g. FeNO ≥50 ppb",
-      "action": "Crisp action/treatment instruction [BNF]",
-      "doses": ["Optional drug + dose pill"],
-      "outcome": "Short outcome pill e.g. Review 4–8 wks",
-      "tone": "sage"
-    }
-  ],
-  "special_groups": ["Pregnancy, breastfeeding, paediatrics, renal/hepatic, elderly caveats [BNF]"],
-  "red_flags": ["Immediate 999 / same-day / 2WW suspected cancer criteria [NICE NG12]"],
-  "safety_netting_and_pearls": ["Key safety-net advice, follow-up intervals & conference pearls [Red Whale GEMS]"],
+  "assessment_cards": [{ "label": "Card Title", "points": ["Concise bullet [NICE CKS]"] }],
+  "examine_for": ["Focused bedside sign"],
+  "flowchart_steps": [{ "step": 1, "condition": "Node", "threshold": "Cut-off", "action": "Action [BNF]", "doses": ["Dose pill"], "outcome": "Outcome", "tone": "sage" }],
+  "special_groups": ["Pregnancy/paeds/renal caveat [BNF]"],
+  "red_flags": ["999 / same-day / 2WW [NICE NG12]"],
+  "safety_netting_and_pearls": ["Safety net & key pearl [Red Whale GEMS]"],
   "sources": ["NICE CKS – ...", "BNF (...)", "Red Whale GEMS"]
 }
 
-EXISTING PRESENTATION NOTES:
-${existingNotes || '(No existing notes yet — build cleanly from the attached Red Whale GEMS sheet.)'}`;
+EXISTING NOTES:
+${existingNotes || '(None yet — build from attached Red Whale sheet.)'}`;
 
     const mediaBlock =
       mediaType === 'application/pdf'
@@ -312,6 +306,7 @@ ${existingNotes || '(No existing notes yet — build cleanly from the attached R
             },
           };
 
+    const tClaudeStart = Date.now();
     const claudeRes = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -321,7 +316,10 @@ ${existingNotes || '(No existing notes yet — build cleanly from the attached R
       },
       body: JSON.stringify({
         model: SUMMARY_MODEL,
-        max_tokens: 16000,
+        max_tokens: 3500,
+        output_config: {
+          effort: 'low',
+        },
         messages: [
           {
             role: 'user',
@@ -330,6 +328,7 @@ ${existingNotes || '(No existing notes yet — build cleanly from the attached R
         ],
       }),
     });
+    const claudeMs = Date.now() - tClaudeStart;
 
     if (!claudeRes.ok) {
       const errText = await claudeRes.text();
@@ -379,6 +378,7 @@ ${existingNotes || '(No existing notes yet — build cleanly from the attached R
 
     const summarySheet = normalizeSummarySheet(parsed);
 
+    const tDbSaveStart = Date.now();
     const { error: saveErr } = await supabase
       .from('documents')
       .update({
@@ -386,6 +386,21 @@ ${existingNotes || '(No existing notes yet — build cleanly from the attached R
         updated_at: new Date().toISOString(),
       })
       .eq('id', presentationId);
+    const dbSaveMs = Date.now() - tDbSaveStart;
+    const totalMs = Date.now() - tStart;
+
+    console.log('[generate-summary-sheet] timing', {
+      presentationId,
+      mediaType,
+      fileBytes: file.size,
+      dbFetchMs,
+      claudeMs,
+      dbSaveMs,
+      totalMs,
+      stopReason,
+      inputTokens: claudeJson?.usage?.input_tokens ?? null,
+      outputTokens: claudeJson?.usage?.output_tokens ?? null,
+    });
 
     if (saveErr) {
       if (isMissingColumnError(saveErr)) {

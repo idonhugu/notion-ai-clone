@@ -129,9 +129,9 @@ async function compressImageForUpload(file: File): Promise<File> {
     });
 
     const attempts: Array<{ maxDim: number; quality: number }> = [
-      { maxDim: 1600, quality: 0.8 },
-      { maxDim: 1280, quality: 0.72 },
-      { maxDim: 1024, quality: 0.65 },
+      { maxDim: 1320, quality: 0.8 },
+      { maxDim: 1120, quality: 0.72 },
+      { maxDim: 960, quality: 0.65 },
     ];
 
     let lastBlob: Blob | null = null;
