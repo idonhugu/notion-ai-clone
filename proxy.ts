@@ -9,6 +9,7 @@ export default async function proxy(request: NextRequest) {
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
     pathname === '/favicon.ico' ||
+    pathname === '/manifest.webmanifest' ||
     pathname === '/manifest.json' ||
     pathname.endsWith('.mjs') ||
     pathname.endsWith('.js')
@@ -70,6 +71,6 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|manifest.json|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mjs|js)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|manifest.json|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mjs|js)$).*)',
   ],
 };
